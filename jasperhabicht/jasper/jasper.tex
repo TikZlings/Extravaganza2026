@@ -1,0 +1,81 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikzlings}
+\usetikzlibrary{calc,decorations.markings}
+
+\setbeamertemplate{navigation symbols}{}
+\graphicspath{{include/}}
+
+\ExplSyntaxOn
+    \NewExpandableDocumentCommand { \flipornot } { m } {
+        \int_eval:n {
+            \int_mod:nn {
+                \int_div_truncate:nn {#1} { 10 }
+            } { 2 }
+            * -2 + 1
+        }
+    }
+\ExplSyntaxOff
+
+\begin{document}
+
+\begin{frame}<1,50,100,150,200,250,300,350,400,450,500>
+  \begin{tikzpicture}[
+    remember picture,
+    overlay
+  ]
+  
+    \node[yshift={2.125cm}] at (current page.center) {
+        \includegraphics[scale=0.125]{sneha-chandrashekar-qA8TSE-0BoU-unsplash.jpg}
+    };
+
+    \begin{scope}[rotate={-2.5}, transform shape]
+        \node[
+            draw={brown!50!black}, fill={brown!50}, ultra thick,
+            inner sep=5pt, rounded corners={2pt},
+            text width={2.5cm}, align=center
+        ]   (sign)
+            at (current page.center) {%
+                \sffamily\large\bfseries\color{brown!50!black}%
+                JASPER NATIONAL PARK%
+            };
+        \draw[brown!50!black, line width=3.5pt] (sign.south) -- +(0,-1cm);
+    \end{scope}
+
+    \node[
+        rotate={5*\flipornot{\insertoverlaynumber}}
+    ] at (0.75,-2.75) {
+        \includegraphics[scale=0.75]{bear-happy.pdf}
+    };
+
+    \node<100->[
+        rotate={5*\flipornot{\insertoverlaynumber}}
+    ] at (2.25,-3) {
+        \includegraphics[scale=0.75]{bear-happy.pdf}
+    };
+
+    \node<200->[
+        rotate={5*\flipornot{\insertoverlaynumber}}
+    ] at (9.75,-3) {
+        \includegraphics[scale=0.75]{bear-happy.pdf}
+    };
+    
+    \node<300->[
+        rotate={5*\flipornot{\insertoverlaynumber}}
+    ] at (11.5,-3.5) {
+        \includegraphics[scale=0.75]{bear-happy.pdf}
+    };
+
+    \node<400->[
+        rotate={5*\flipornot{\insertoverlaynumber}}
+    ] at (13.5,-2.75) {
+        \includegraphics[scale=0.75]{bear-happy.pdf}
+    };
+
+    % credit for background image
+    \node[white,text width=\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://unsplash.com/de/fotos/baren-spazieren-im-wald-qA8TSE-0BoU} (by Sneha Chandrashekar, Unsplash Licence};
+
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}
