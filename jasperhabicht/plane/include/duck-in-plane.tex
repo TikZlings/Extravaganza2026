@@ -1,0 +1,44 @@
+\DocumentMetadata{}
+\documentclass[border=10pt]{standalone}
+\usepackage{hawkdraw,tikzducks}
+
+\begin{document}
+
+\begin{hawkdraw}
+        \path[
+            stroke,
+            shading={linear},
+            shading colors={red,red,{yellow!50!red}},
+        ]
+        (100pt,60pt) -- (100pt,61pt) -- (100pt,110pt) --
+        (130pt,110pt) -- (130pt,61pt) -- (130pt,60pt)  (100pt,60pt)!;
+
+        \path[
+            stroke,
+            shading={linear},
+            shading colors={red,red!80,red!60,yellow},
+            shading rotate = 90,
+        ]
+        (180pt,40pt) --
+        (160pt,60pt) -- (60pt,60pt) --
+        (50pt,100pt) --
+        (30pt,100pt) -- (30pt,40pt) -- (180pt,40pt) !;
+
+        \path[
+            stroke,
+            shading={linear},
+            shading colors={{yellow!50!red},red,red},
+        ]
+        (100pt,50pt) -- (100pt,-30pt)  -- (130pt,-30pt) --
+        (130pt,50pt)  (100pt,50pt) !;
+
+        \begin{scope}
+            \clip (90pt,52.5pt) rectangle[relative, corner={(60pt,40pt)}];
+            \node[at={(120pt,57.5pt)}] {%
+                \tikz\duck[xscale=-1,sunglasses];%
+            };
+        \end{scope}
+
+\end{hawkdraw}
+
+\end{document}

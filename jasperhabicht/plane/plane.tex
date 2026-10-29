@@ -1,0 +1,50 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikzlings}
+\usetikzlibrary{calc,decorations.markings}
+
+\setbeamertemplate{navigation symbols}{}
+\graphicspath{{include/}}
+
+\begin{document}
+
+\begin{frame}<1,50,100,150,200,250,300,350,400,450,500>
+  \begin{tikzpicture}[
+    remember picture,
+    overlay
+  ]
+
+    \node[
+        xshift={\insertoverlaynumber*-0.1},
+    ] at (current page.center) {
+        \includegraphics[scale=0.15]{ronin-4Ute18PFivs-unsplash.jpg}
+    };
+
+    \node[
+        xshift={\insertoverlaynumber*1.1},
+        scale={(550-\insertoverlaynumber)/500*0.95},
+    ] at (-3,2) {
+        \includegraphics[scale=0.75]{duck-in-plane.pdf}
+    };
+
+    \node[
+        xshift={\insertoverlaynumber*1.2},
+        scale={(550-\insertoverlaynumber)/500*0.95},
+    ] at (-8,1.75) {
+        \includegraphics[scale=0.75]{duck-in-plane.pdf}
+    };
+
+    \node[
+        xshift={\insertoverlaynumber*1.5},
+        scale={(550-\insertoverlaynumber)/500*0.95},
+    ] at (-12,2.75) {
+        \includegraphics[scale=0.75]{duck-in-plane.pdf}
+    };
+
+    % credit for background image
+    \node[white,text width=\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://unsplash.com/de/fotos/ein-sandstrand-mit-wellen-die-ans-ufer-kommen-4Ute18PFivs} (by Ronin, Unsplash Licence};
+
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}
