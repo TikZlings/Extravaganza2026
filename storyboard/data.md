@@ -65,3 +65,20 @@
 * It's a Heartache
 * Bonnie Tyler
 * https://www.youtube.com/watch?v=bEOl38y8Nj8
+
+
+## Africa
+* 0:28 - 0:48
+* Africa
+* Toto
+* https://www.youtube.com/watch?v=aJ_awpUOhDk
+* Background background-africa.jpeg (Fischer)
+
+## 12. Cats n' Cauldrons
+* 0:25 - 0:40
+* The Witch
+* The Rattles
+* https://www.youtube.com/watch?v=pqmr8hjYqIQ
+* banner: banner-cats.png
+* Background tobbo-bunker-554239_1920 
+https://pixabay.com/de/photos/bunker-dunkel-untergeschoss-soprum-554239/
