@@ -82,3 +82,16 @@
 * banner: banner-cats.png
 * Background tobbo-bunker-554239_1920 
 https://pixabay.com/de/photos/bunker-dunkel-untergeschoss-soprum-554239/
+
+## 13. Odyssey
+* 0:40-1:02
+* I am sailing
+* Rod Stewart
+* https://www.youtube.com/watch?v=kAoLEHHU6rI
+
+## 14. Band of Brothers
+*  ﻿1:25 - 1:43
+* Abba
+* Fernando
+* https://www.youtube.com/watch?v=40Z5cWP4IqQ
+* Background; alanajordan-ai-generated-8474831_1920 (pixabay.com)
