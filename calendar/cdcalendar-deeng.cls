@@ -1,6 +1,8 @@
 \ProvidesClass{cdcalendar-deeng}[2023/10/19 CD Calendar 1.5 by LianTze LIM (liantze@gmail.com)]
 
 
+\RequirePackage{xstring}
+
 \newif\if@smallcal\@smallcalfalse
 \newif\if@giantcal\@giantcalfalse
 \newif\if@prevnext\@prevnextfalse
@@ -438,7 +440,7 @@
     \begin{tikzpicture}[remember picture]
     \node[rotate=-90,transform shape,inner sep=\CalPageMargin,monthTitleOptions] (mainMonthHead)
     % {\pgfcalendarmonthname{#2} #1};
-      {\cdc@printmonthname{#2} #1};
+      {\cdc@printmonthname{#2} '\StrRight{#1}{2}};
     \if@giantcal\if@prevnext\begingroup%
     \tikzset{every calendar/.append style={
         day yshift=1.5em,month label above centered,
