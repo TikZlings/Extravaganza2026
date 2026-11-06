@@ -51,3 +51,9 @@ license: Creative Commons Attribution 2.0 Generic
 artist: Maurizio Fecchio
 source: https://www.pexels.com/photo/dramatic-evening-at-st-mark-s-square-venice-37157694/
 license: https://www.pexels.com/license/
+
+# Josephine Baker
+
+artist: cottonbro studio
+source: https://www.pexels.com/photo/man-and-woman-standing-behind-a-red-curtain-6899771/
+license: https://www.pexels.com/license/
