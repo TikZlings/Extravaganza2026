@@ -1,6 +1,6 @@
 % modified from https://tex.my/category/calendar/
 % many thanks to LianTze Lim for creating the template!
-\documentclass[20pt,british,giant]{cdcalendar}% https://github.com/liantze/cdcalendar
+\documentclass[20pt,german,giant]{cdcalendar-deeng}% https://github.com/liantze/cdcalendar
 
 \usetikzlibrary{matrix}
 \usepackage[rm,t]{roboto}
@@ -16,7 +16,7 @@
 \tikzset{every calendar/.append style={day yshift=2.25em}}
 \captionStyle{align=flush left,font={\fontsize{48pt}{50pt}\bfseries\color{red!60!black}}}
 \eventStyle{\tiny}
-
+%
 \tikzset{
   page/.style={}
 }
@@ -62,76 +62,83 @@
 
 \newcommand{\nextyear}{\number\numexpr\the\year+1\relax}
 
+\newcommand{\selectlang}[2]{%
+  \iflanguage{german}{#1}{#2}%
+}
+
+\usepackage{dantelogo}
+
 \begin{document}
 
 \begin{tikzpicture}[remember picture,overlay]
-\node at (current page.center) {\includegraphics[width=1.4\paperwidth,height=1.22\paperheight]{./extravaganza-calendar-background.pdf}};
-\node[font=\bfseries\Huge\sffamily\scshape,text width=.8\paperwidth,align=flush center] at ([yshift=4cm]current page.center) {The \\Great \\ Tikzlings \\ Calendar \\ \nextyear\relax };
-\node[text width=\paperwidth,font=\tiny,anchor=south,align=center] at (current page.south) {Whilst every care was taken to ensure the accuracy of the information, we cannot take any responsibility for  errors.};
-\bat[rotate=-30,xshift=14cm,yshift=5cm,scale=1.5]
-%\node[anchor=north west,align=center,font=\tiny,inner sep=0.75cm,white] at (current page.north west) {
-%  \fancyqr[
-%    color=white,
-%    size=3.7cm
-%  ]{https://vimeo.com/1038963018}
-%  \\ \url{vimeo.com/1038963018}
-%};
+\node at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{dante}};
+\node[font=\fontsize{48}{56}\bfseries\sffamily\scshape,text width=.8\paperwidth,align=flush center,white] at ([yshift=9cm]current page.center) {Tikzlings Kalender \nextyear\relax};
+\node[text width=.8\paperwidth,align=flush center,anchor=south, white, font=\scriptsize] at (current page.south) (text) {Zusammengestellt vom Team der TikZlings Extravaganza. Alle Videos verfügbar unter \url{https://github.com/TikZlings}. Alle Angaben ohne Gewähr};
+\node[anchor=south east,white,font=\bfseries] at ([xshift=.05\paperwidth]text.north east) {\dantelogo[40pt]}; 
+\node[anchor=south west,white,font=\bfseries] at ([xshift=-.05\paperwidth]text.north west) {
+  \fancyqr[
+    color=white,
+    size=3.7cm
+  ]{https://github.com/TikZlings}\\
+};
 \end{tikzpicture}
-\mbox{}\vfill
 
-\begin{minipage}{\linewidth}
-\setlength{\baselineskip}{3.1cm}
-\centering
-\inserttikzlings\par
-\end{minipage}
-\vspace{0.15cm}\mbox
-
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Tigerente]{\textwidth}{panama}
 \begin{monthCalendar}{\nextyear}{01}
+\oneDayEvent{2027-01-10}{Geburtstag Donald E. Knuth}{Birthday Donal E. Knuth}
+\oneDayEvent{2027-01-13}{Badeententag}{Rubber Ducky Day}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Da Vinci]{\textwidth}{davinci}
 \begin{monthCalendar}{\nextyear}{02}
+\oneDayEvent{2027-02-02}{Murmeltiertag}{Groundhog Day}
+\oneDayEvent{2027-02-16}{Geburtstag Island of TeX}{Birthday Island of TeX}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Marie Curie]{\textwidth}{paris}
 \begin{monthCalendar}{\nextyear}{03}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Schneider von Ulm]{\textwidth}{ulm}
 \begin{monthCalendar}{\nextyear}{04}
-\event{2027-04-07}{2027-04-10}{Dante Frühjahrstagung, Universität Ulm}
+\event{2027-04-07}{2027-04-10}{%
+  \selectlang{%
+    Dante Frühjahrstagung, Universität Ulm  
+  }{
+    Dante Spring Meeting, Ulm, Germany
+  }
+}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[William Shakespear]{\textwidth}{globe}
 \begin{monthCalendar}{\nextyear}{05}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Julius Caesar]{\textwidth}{pont}
 \begin{monthCalendar}{\nextyear}{06}
 \end{monthCalendar}
-
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\end{document}
+\illustration[Quack]{\textwidth,page=1}{example-image-16x9}
 \begin{monthCalendar}{\nextyear}{07}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Quack]{\textwidth,page=1}{example-image-16x9}
 \begin{monthCalendar}{\nextyear}{08}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Quack]{\textwidth,page=1}{example-image-16x9}
 \begin{monthCalendar}{\nextyear}{09}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Quack]{\textwidth,page=1}{example-image-16x9}
 \begin{monthCalendar}{\nextyear}{10}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Quack]{\textwidth,page=1}{example-image-16x9}
 \begin{monthCalendar}{\nextyear}{11}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Quack]{\textwidth,page=1}{example-image-16x9}
 \begin{monthCalendar}{\nextyear}{12}
 \end{monthCalendar}
 
