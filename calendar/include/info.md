@@ -79,4 +79,10 @@ license: https://pixabay.com/service/license-summary/
 
 artist: Eva Fessler, University of Innsbruck
 source: https://commons.wikimedia.org/wiki/File:20251022_Hesshuette_mit_teleskop.jpg
-license: CC BY 4.0, 
+license: CC BY 4.0
+
+# Florence
+
+artist: Pere Romero Alonso
+source: https://www.pexels.com/photo/white-bed-in-a-white-room-9352088
+license: https://www.pexels.com/license/
