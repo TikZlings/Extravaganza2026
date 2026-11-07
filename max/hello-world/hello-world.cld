@@ -6,24 +6,34 @@
 
 local X <const> = require("common")
 local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
+local sin <const> = math.sin
+local cos <const> = math.cos
+local two_pi <const> = 2 * math.pi
+local ht <const> = X.height
+local wd <const> = X.width
 
 local cow = X.include_image("sys:///cow.pdf", X.width, X.height, true)
 X.set_background(cow)
 
+X.var.duck = X.latex([[\duck;]])
+
 X.main(function()
-    for i = 1, 10 do
-        local duck = X.latex([[\randuck %]] .. i)
+    for x, y, scale in X.zip(
+        X.animate(10, function(t) return 0.5 * ht * cos(two_pi * t) end),
+        X.animate(10, function(t) return 0.4 * ht * sin(two_pi * t) end),
+        X.chain(
+            X.animate(5, X.constant(1)),
+            X.animate(5, X.range(1, 3, "cosine"))
+        )
+    ) do
         X.page(function()
-            X.mp(
-                ([[
-                    draw %duck%;
-                    draw textext("This is page %page%") scaled 5 withcolor red;
-                ]]),
-                {
-                    page = tostring(i),
-                    duck = duck,
-                }
-            )
+            X.mp([[
+                draw %duck% scaled %scale% shifted (%x%, %y%);
+            ]], {
+                x = x,
+                y = y,
+                scale = scale,
+            })
         end)
     end
 end)

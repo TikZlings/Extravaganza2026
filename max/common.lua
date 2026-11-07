@@ -105,12 +105,12 @@ function X.include_image(path, width, height, tex)
 end
 
 --- Variables to make available in MetaPost code.
---- @type { [string]: string }
+--- @type { [string]: string|number }
 X.var = {}
 
 --- Draw MetaPost code.
 --- @param code string The MetaPost code to draw.
---- @param extra_vars { [string]: string }? Extra variables.
+--- @param extra_vars { [string]: string|number }? Extra variables.
 --- @return nil
 function X.mp(code, extra_vars)
     code = utilities.templates.replace(

@@ -11,11 +11,12 @@ SHELL := bash
 MAKEFLAGS += --no-builtin-rules
 
 # Configurable variables
-frame_rate ?= 24
-width ?= 1920
-height ?= 1080
-tex_scale ?= 12
-dri ?= /dev/dri/renderD128
+frame_rate ?= 24  # The target frame rate, in FPS.
+width ?= 1920  # The target width of the video, in pixels.
+height ?= 1080  # The target height of the video, in pixels.
+tex_scale ?= 12  # The size of the PDF pages.
+dri ?= /dev/dri/renderD128  # The graphics card to use for encoding.
+codec ?= hevc_vaapi  # The video codec to use for encoding.
 
 # Derived variables
 tex_width := $(shell echo "${width} / ${tex_scale}" | bc --mathlib)
@@ -58,7 +59,8 @@ endef
 define video =
 	# $1: The input PDF file.
 	# $2: The input audio file.
-	# $3: The output video file to generate.
+	# $3: How much to skip in the audio file, in HH:MM:SS.mmm format.
+	# $4: The output video file to generate.
 
 	temp_dir=$$(mktemp -d)
 	trap 'rm -rf "$$temp_dir"' EXIT
@@ -82,14 +84,17 @@ define video =
 		-hwaccel vaapi \
 		-framerate ${frame_rate} \
 		-i "$$temp_dir/out-$$pattern.ppm" \
+		-ss "${3}" \
 		-i "${2}" \
 		-shortest \
 		-c:a copy \
-		-c:v hevc_vaapi -vf "format=nv12|vaapi,hwupload" \
+		-c:v ${codec} \
+		-compression_level 0 \
+		-vf "format=nv12|vaapi,hwupload" \
 		-movflags +faststart \
-		"${3}"
+		"${4}"
 
-	echo "Video generated: ${3}"
+	echo "Video generated: ${4}"
 endef
 
 # Download a file from a URL and verify its integrity using a checksum.
