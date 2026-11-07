@@ -11,7 +11,7 @@ SHELL := bash
 MAKEFLAGS += --no-builtin-rules
 
 # Configurable variables
-frame_rate ?= 24  # The target frame rate, in FPS.
+frame_rate ?= 25  # The target frame rate, in FPS.
 width ?= 1920  # The target width of the video, in pixels.
 height ?= 1080  # The target height of the video, in pixels.
 tex_scale ?= 12  # The size of the PDF pages.
