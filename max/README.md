@@ -20,6 +20,15 @@ how to use this framework; it is not a “real” segment and is therefore
 not intended to be included in the final video.
 
 
+The Greatest of them All
+------------------------
+
+The folder [`greatest-of-them-all/`](greatest-of-them-all/) is based off
+of scene 4 from [Gert's first
+storyboard](../storyboard/storyboard.PDF#page=2). The background picture
+was taken by Ulrike Fischer, and the music is “Heil to the Chief”.
+
+
 Licence
 -------
 

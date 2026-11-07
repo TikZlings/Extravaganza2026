@@ -1,0 +1,25 @@
+#!/usr/bin/env -S context --once --forcecld
+-- The Great TikZlings Christmas Extravaganza 2026 (Max's Files)
+-- https://github.com/TikZlings/Extravaganza2026/tree/main/max
+-- SPDX-License-Identifier: Zlib OR CC-BY-4.0+
+-- SPDX-FileCopyrightText: 2026 Max Chernoff
+
+----------------------
+--- Initialization ---
+----------------------
+
+local X <const> = require("common")
+local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
+local ht <const> = X.height
+local wd <const> = X.width
+
+local background = X.include_image(
+    "greatest-of-them-all.jpg", nil, X.height, true
+)
+X.set_background(background)
+
+X.main(function()
+    X.page(function()
+        print("TODO")
+    end)
+end)
