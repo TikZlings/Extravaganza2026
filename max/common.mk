@@ -1,3 +1,8 @@
+# The Great TikZlings Christmas Extravaganza 2026 (Max's Files)
+# https://github.com/TikZlings/Extravaganza2026/tree/main/max
+# SPDX-License-Identifier: Zlib OR CC-BY-4.0+
+# SPDX-FileCopyrightText: 2026 Max Chernoff
+
 #################
 ### Variables ###
 #################
