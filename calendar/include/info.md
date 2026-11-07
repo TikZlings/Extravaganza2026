@@ -63,3 +63,14 @@ license: https://www.pexels.com/license/
 artist: Giuseppe Milo
 source: https://flickr.com/photos/87690240@N03/17101840068
 license: Creative Commons Attribution 2.0 Generic
+
+# Frida 
+
+artist: Truly_by_me_N
+source https://www.pexels.com/photo/cacti-in-house-garden-14519309
+license: https://www.pexels.com/license/
+
+# Knuth
+artist: WOKANDAPIX
+source: https://pixabay.com/photos/classroom-lecture-hall-college-1699745/
+license: https://pixabay.com/service/license-summary/

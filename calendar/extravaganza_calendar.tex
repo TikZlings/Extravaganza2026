@@ -1,64 +1,58 @@
 % modified from https://tex.my/category/calendar/
 % many thanks to LianTze Lim for creating the template!
-\documentclass[20pt,german,giant]{cdcalendar-deeng}% https://github.com/liantze/cdcalendar
+% https://github.com/liantze/cdcalendar
+\documentclass[20pt,german,giant]{cdcalendar-deeng}% 
 
-\usetikzlibrary{matrix}
 \usepackage[rm,t]{roboto}
 \usepackage{graphicx}
-\usepackage{tikzlings,tikzducks}
+\usepackage{fancyqr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{dantelogo}
+\usetikzlibrary{matrix}
 
-\dayHeadingStyle{font=\sffamily\color{gray!90}}
-\monthTitleStyle{font={\fontsize{48pt}{50pt}\bfseries}, red!50!RedViolet}
 \setlength{\CalPageMargin}{0.75cm}
-\sundayColor{red!60!black}
-\colorlet{titlescolour}{Emerald!30!RoyalBlue}
-\tikzset{monthTitleOptions/.append style={text=titlescolour}}
-\tikzset{every calendar/.append style={day yshift=2.25em}}
-\captionStyle{align=flush left,font={\fontsize{48pt}{50pt}\bfseries\color{red!60!black}}}
-\eventStyle{\tiny}
-%
-\tikzset{
-  page/.style={}
+\dayHeadingStyle{
+  font=\sffamily\color{gray!90}
 }
+\monthTitleStyle{
+  font={\fontsize{48pt}{50pt}\bfseries}, 
+  red!50!RedViolet
+}
+\sundayColor{red!60!black}
+\eventStyle{\tiny}
+\captionStyle{
+  align=flush left,
+  font={\fontsize{48pt}{50pt}\bfseries\color{red!60!black}}
+}
+\colorlet{titlescolour}{Emerald!30!RoyalBlue}
+\makeatletter
+\pretocmd{\cdc@printmonthname}{\strut}{}{}
+\makeatother
 
-\tikzset{default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20}}
+\tikzset{
+  monthTitleOptions/.append style={text=titlescolour},
+  every calendar/.append style={day yshift=2.25em},
+  page/.style={},
+  default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20}
+}
 
 \renewcommand{\illustration}[4][]{%
   \clearpage
   \vspace*{1cm}%
-  \tikz\node[rectangle split, rectangle split parts=2,
-    rectangle split part align={left,left},
-    text width=#2,inner xsep=0pt, inner ysep=1pt, illusCaptionOptions]
-  {#1\strut \nodepart{second}\includegraphics[width=#2]{#3}};\par
+  \begin{tikzpicture}
+    \node[
+      rectangle split, 
+      rectangle split parts=2,
+      rectangle split part align={left,left},
+      text width=#2,
+      inner xsep=0pt, 
+      inner ysep=1pt, 
+      illusCaptionOptions
+    ]{#1\strut \nodepart{second}\includegraphics[width=#2]{#3}};
+  \end{tikzpicture}%
+  \par
   \parbox[t]{\textwidth}{\raggedright\tiny\selectlang{Hintergrundbild:}{Background image:} #4}\par
   \vspace*{0.5cm}%
-}
-
-\makeatletter
-\pretocmd{\cdc@printmonthname}{\strut}{}{}
-\def\battext{bat}
-\newcommand{\inserttikzlings}{%
-  \begin{tikzpicture}[scale=1.1]
-    \duck
-  \end{tikzpicture}\hfill
-  \foreach \x in \tikzlings@names@clist {%
-    \ifx\x\battext
-    \else
-      \begin{tikzpicture}[scale=1.1]
-        \csname\x\endcsname
-      \end{tikzpicture}\hfill
-    \fi
-  }%
-}
-\makeatother
-
-\usepackage{fancyqr}
-\usepackage[hidelinks]{hyperref}
-
-\newcommand{\timestamp}[1]{
-\begin{tikzpicture}[remember picture,overlay]
-\node at ([xshift=5.4cm,yshift=-2.3cm]current page.center) { \fancyqr[color=titlescolour,size=3cm,hyperlink]{https://vimeo.com/1147001506\##1}};
-\end{tikzpicture}
 }
 
 \newcommand{\nextyear}{\number\numexpr\the\year+1\relax}
@@ -67,27 +61,47 @@
   \iflanguage{german}{#1}{#2}%
 }
 
-\usepackage{dantelogo}
-
 \begin{document}
 
 \begin{tikzpicture}[remember picture,overlay]
-\node at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{dante}};
-\node[font=\fontsize{48}{56}\bfseries\sffamily\scshape,text width=.8\paperwidth,align=flush center,white] at ([yshift=9cm]current page.center) {Tikzlings Kalender \nextyear\relax};
-\node[text width=.9\paperwidth,align=flush center,anchor=south, white, font=\scriptsize] at (current page.south) (text) {Zusammengestellt vom Team der TikZlings Extravaganza. Alle Videos verfügbar unter \url{https://github.com/TikZlings}. Vielen Danke an Lim Lian Tze und die Malaysian LaTeX User Group für die Kalendervorlage. Alle Angaben ohne Gewähr};
-\node[anchor=south east,white,font=\bfseries] at (text.north east) {\dantelogo[40pt]}; 
-\node[anchor=south west,white,font=\bfseries] at (text.north west) {
-  \fancyqr[
-    color=white,
-    size=3.7cm
-  ]{https://github.com/TikZlings}\\
-};
-\end{tikzpicture}
+  \node at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{dante}};
+  \node[
+    font=\fontsize{48}{56}\bfseries\sffamily\scshape,
+    text width=.8\paperwidth,
+    align=flush center,white
+  ] at ([yshift=9cm]current page.center) {Tikzlings Kalender \nextyear\relax};
+  \node[
+    text width=.9\paperwidth,
+    align=flush center,
+    anchor=south, 
+    white, 
+    font=\scriptsize
+  ] at (current page.south) (text) {%
+    Zusammengestellt vom Team der TikZlings Extravaganza. 
+    Alle Videos verfügbar unter \url{https://github.com/TikZlings}.
+    Vielen Danke an Lim Lian Tze und die Malaysian LaTeX User Group für die Kalendervorlage. 
+    Alle Angaben ohne Gewähr
+  };
+  \node[
+    anchor=south east,
+    white,font=\bfseries
+  ] at (text.north east) {\dantelogo[40pt]}; 
+  \node[
+    anchor=south west,
+    white,
+    font=\bfseries
+  ] at (text.north west) {%
+    \fancyqr[
+      color=white,
+      size=3.3cm
+    ]{https://github.com/TikZlings}
+  };
+\end{tikzpicture}%
 
 %\illustration[Tigerente]{\textwidth}{panama}{Eisenlicht, \url{https://pixabay.com/photos/spring-bach-nature-water-landscape-4812452}}
 %\illustration[Skisprung Champion]{\textwidth}{Innsbruck}{Andrew Bone, CC BY 2.0, \url{https://commons.wikimedia.org/wiki/File:Bergisel_Ski-Jump_(32053673714).jpg}}
 
-\illustration[Giacomo Casanova]{\textwidth}{Casanova}{Maurizio Fecchio, \url{https://www.pexels.com/photo/dramatic-evening-at-st-mark-s-square-venice-37157694/}}
+\illustration[Don Knuth]{\textwidth,page=1}{knuth}{WOKANDAPIX, \url{https://pixabay.com/photos/classroom-lecture-hall-college-1699745}}
 \begin{monthCalendar}{\nextyear}{01}
 \oneDayEvent{2027-01-03}{Geburtstag J.R.R.\ Tolkien}{Birthday J.R.R.\ Tolkien}
 \oneDayEvent{2027-01-04}{Welt-Braille-Tag}{World Braille Day}
@@ -101,7 +115,7 @@
 \oneDayEvent{2027-02-16}{Geburtstag Island of TeX}{Birthday Island of TeX}
 \oneDayEvent{2027-02-25}{Welttag der Lesezeichen}{World Bookmark Day}
 \end{monthCalendar}
-\illustration[Frida Kahlo]{\textwidth,page=1}{example-image-16x9}{}
+\illustration[Frida Kahlo]{\textwidth}{Frida}{Truly\_by\_me\_N, \url{https://www.pexels.com/photo/cacti-in-house-garden-14519309/}}
 \begin{monthCalendar}{\nextyear}{03}
 \oneDayEvent{2027-03-14}{Pi Tag}{Pi Day}
 \oneDayEvent{2027-03-25}{Dantedì (italinischer Dante Gedenktag)}{Dantedì (Italian Dante commemoration day)}
@@ -116,7 +130,7 @@
 \oneDayEvent{2027-04-23}{Welttag des Buches}{World Book and Copyright Day}
 \oneDayEvent{2027-04-27}{Tag des Morsecodes}{National Morse Code Day}
 \end{monthCalendar}
-\illustration[Don Knuth]{\textwidth,page=1}{example-image-16x9}{}
+\illustration[Giacomo Casanova]{\textwidth}{Casanova}{Maurizio Fecchio, \url{https://www.pexels.com/photo/dramatic-evening-at-st-mark-s-square-venice-37157694/}}
 \begin{monthCalendar}{\nextyear}{05}
 \oneDayEvent{2027-05-22}{Sherlock-Holmes-Tag}{International Sherlock Holmes Day}
 \oneDayEvent{2027-05-25}{Handtuch Tag}{Towel Day}
