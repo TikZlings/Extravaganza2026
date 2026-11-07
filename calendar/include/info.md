@@ -57,3 +57,9 @@ license: https://www.pexels.com/license/
 artist: cottonbro studio
 source: https://www.pexels.com/photo/man-and-woman-standing-behind-a-red-curtain-6899771/
 license: https://www.pexels.com/license/
+
+# William Wallace
+
+artist: Giuseppe Milo
+source: https://flickr.com/photos/87690240@N03/17101840068
+license: Creative Commons Attribution 2.0 Generic
