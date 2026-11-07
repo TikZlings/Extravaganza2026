@@ -1,6 +1,8 @@
-*.qdf
 *.dvi
+*.jpg
+*.oga
+*.png
+*.qdf
 *.svg
 *.tuc
-*.jpg
-*.png
+*.wav

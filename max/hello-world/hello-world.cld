@@ -1,0 +1,23 @@
+#!/usr/bin/env -S context --once --forcecld
+
+----------------------
+--- Initialization ---
+----------------------
+
+local X <const> = require("common")
+local ctx <const> = context
+local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
+local mp <const> = ctx.metafun --- @type fun(s: string, ...: any): nil
+
+local cow = X.include_image("sys:///cow.pdf")
+X.set_background(cow)
+
+X.main(function()
+    for i = 1, 10 do
+        X.page(function()
+            mp(([[
+                draw textext("This is page %i") scaled 5 withcolor red;
+            ]]):format(i))
+        end)
+    end
+end)

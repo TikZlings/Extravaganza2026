@@ -1,0 +1,110 @@
+#################
+### Variables ###
+#################
+
+# Settings
+.SUFFIXES:
+.SILENT:
+.ONESHELL:
+SHELL := bash
+.SHELLFLAGS := -euo pipefail -c
+MAKEFLAGS += --no-builtin-rules
+
+# Configurable variables
+frame_rate ?= 24
+width ?= 1920
+height ?= 1080
+tex_scale ?= 12
+dri ?= /dev/dri/renderD128
+
+# Derived variables
+tex_width := $(shell echo "${width} / ${tex_scale}" | bc --mathlib)
+tex_height := $(shell echo "${height} / ${tex_scale}" | bc --mathlib)
+dpi := $(shell echo "${tex_scale} * 72" | bc --mathlib)
+
+
+##############
+### Macros ###
+##############
+
+# Compile a file using ConTeXt
+define context =
+	# $1: The input ".tex" or ".cld" file.
+	# $2: The output PDF file to generate.
+
+	if [ $(dir ${1}) != $(dir ${2}) ]; then \
+		echo "Error: Input and output files must be in the same directory."
+		exit 1
+	fi
+
+	cd "$(dir ${1})"
+	LUAINPUTS=.. context \
+		--forcecld \
+		--once \
+		"$(notdir ${1})" \
+		--frame-rate=${frame_rate} \
+		--width=${tex_width} \
+		--height=${tex_height} \
+	|| (
+		rm "$(notdir ${2})" 2>/dev/null || true
+		exit 1
+	)
+endef
+
+define video =
+	# $1: The input PDF file.
+	# $2: The input audio file.
+	# $3: The output video file to generate.
+
+	temp_dir=$$(mktemp -d)
+	trap 'rm -rf "$$temp_dir"' EXIT
+
+	pages=$$(pdfinfo "${1}" | grep '^Pages:' | awk '{print $$2}')
+	parallel \
+		"pdftoppm -r ${dpi} -f {1} -l {= \$$_+=10 =} ${1} '$$temp_dir/out'" \
+		::: $$(seq 1 10 $$pages)
+
+	if [ "$$pages" -lt 10 ]; then pattern="%01d"
+	elif [ "$$pages" -lt 100 ]; then pattern="%02d"
+	elif [ "$$pages" -lt 1000 ]; then pattern="%03d"
+	else echo "Error: Too many pages in PDF file."
+		exit 1
+	fi
+
+	DRI_PRIME=1 ffmpeg \
+		-hide_banner -loglevel error \
+		-y \
+		-vaapi_device ${dri} \
+		-hwaccel vaapi \
+		-framerate ${frame_rate} \
+		-i "$$temp_dir/out-$$pattern.ppm" \
+		-i "${2}" \
+		-shortest \
+		-c:a copy \
+		-c:v hevc_vaapi -vf "format=nv12|vaapi,hwupload" \
+		-movflags +faststart \
+		"${3}"
+endef
+
+# Download a file from a URL and verify its integrity using a checksum.
+define download =
+	# $1: The URL to download the file from.
+	# $2: The path to the checksum file.
+	# $3: The path to save the downloaded file to.
+
+	# Save the file to a temporary location to avoid leaving a corrupted
+	# or unverified file at the target location if something goes wrong.
+	temp=$$(mktemp --directory)
+	trap 'rm -rf "$$temp"' EXIT
+	cd "$$temp"
+
+	# Download the file.
+	wget --progress='none' --output-document='$(notdir ${3})' '${1}'
+
+	# Verify the checksum.
+	cksum --ignore-missing --strict --check '$(abspath ${2})'
+
+	# Move the verified file to the target location.
+	mv --force '$(notdir ${3})' '$(abspath ${3})'
+	touch '$(abspath ${3})'
+endef
