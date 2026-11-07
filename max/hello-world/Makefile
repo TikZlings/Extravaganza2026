@@ -1,5 +1,5 @@
 # Variables
-frame_rate := 1
+frame_rate := 2
 width := 1920
 height := 1080
 tex_scale := 12
@@ -9,6 +9,7 @@ include ../common.mk
 
 # Targets
 hello-world.pdf: hello-world.cld
+	echo "Starting compilation"
 	$(call context,${<},${@})
 
 hello-world.wav: checksums.txt

@@ -38,17 +38,21 @@ define context =
 	fi
 
 	cd "$(dir ${1})"
-	LUAINPUTS=.. context \
-		--forcecld \
-		--once \
-		"$(notdir ${1})" \
-		--frame-rate=${frame_rate} \
-		--width=${tex_width} \
-		--height=${tex_height} \
-	|| (
-		rm "$(notdir ${2})" 2>/dev/null || true
-		exit 1
-	)
+	{
+		LUAINPUTS=.. context \
+			--forcecld \
+			--once \
+			"$(notdir ${1})" \
+			--frame-rate=${frame_rate} \
+			--width=${tex_width} \
+			--height=${tex_height} \
+		|| (
+			rm "$(notdir ${2})" 2>/dev/null || true
+			exit 1
+		) ;
+	} | grep -vP '^.{16}>|run luametatex format|^\s*$$'
+
+	echo "PDF generated: ${2}"
 endef
 
 define video =
@@ -84,6 +88,8 @@ define video =
 		-c:v hevc_vaapi -vf "format=nv12|vaapi,hwupload" \
 		-movflags +faststart \
 		"${3}"
+
+	echo "Video generated: ${3}"
 endef
 
 # Download a file from a URL and verify its integrity using a checksum.

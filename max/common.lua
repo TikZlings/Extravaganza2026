@@ -8,7 +8,7 @@ local X <const> = {}
 -- Shorthands
 local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
 local ctx <const> = context
-local mp <const> = ctx.metafun --- @type fun(s: string, ...: any): nil
+local _mp <const> = ctx.metafun --- @type fun(s: string, ...: any): nil
 local unpack <const> = table.unpack
 local yield <const> = coroutine.yield
 
@@ -46,6 +46,9 @@ X.every_page = {  --- @type { before: (fun():nil)[], after: (fun():nil)[] }
     after = {},
 }
 
+--- Render a single page.
+--- @param func fun():nil The function to render the page.
+--- @return nil
 function X.page(func)
     ctx.startMPpage()
         -- Draw the before functions
@@ -57,7 +60,7 @@ function X.page(func)
         func()
 
         -- Align everything properly
-        mp [[
+        _mp [[
             setbounds currentpicture to unitsquare
                 xyscaled (width, height)
                 shifted (-width/2, -height/2)
@@ -71,11 +74,56 @@ function X.page(func)
     ctx.stopMPpage()
 end
 
+local _included_image_counter = 0
+--- Include an image only once, and reuse it thereafter.
+--- @param path string The path to the image file.
+--- @param width number? The width of the image in sp.
+--- @param height number? The height of the image in sp.
+--- @param tex boolean? Whether to return TeX or MetaPost code. Defaults to MP.
+--- @return string cmd A command to include the image.
+function X.include_image(path, width, height, tex)
+    _included_image_counter = _included_image_counter + 1
+
+    ctx.savebox(
+        "included-image",
+        tostring(_included_image_counter),
+        ctx.delayed.externalfigure(
+            { path },
+            {
+                width = width,
+                height = height,
+            }
+        )
+    )
+
+    local cmd = ([[\foundbox{included-image}{%i}]]):format(_included_image_counter)
+    if tex then
+        return ("{%s}"):format(cmd)
+    else
+        return ([[image(draw textext("%s"))]]):format(cmd)
+    end
+end
+
+--- Variables to make available in MetaPost code.
+--- @type { [string]: string }
+X.var = {}
+
+--- Draw MetaPost code.
+--- @param code string The MetaPost code to draw.
+--- @param extra_vars { [string]: string }? Extra variables.
+--- @return nil
+function X.mp(code, extra_vars)
+    code = utilities.templates.replace(
+        code, table.merged(X.var, extra_vars or {})
+    )
+    _mp(code)
+end
+
 -- Set up MetaPost
 ctx.startMPinitializations()
     -- Define the width and height variables
-    mp("numeric width ; width := %0.5f ;", X.width)
-    mp("numeric height ; height := %0.5f ;", X.height)
+    _mp("numeric width ; width := %0.5f ;", X.width)
+    _mp("numeric height ; height := %0.5f ;", X.height)
 ctx.stopMPinitializations()
 
 
@@ -199,33 +247,43 @@ function X.range(start_value, end_value, ease)
     end
 end
 
-local _included_image_counter = 0
---- Include an image only once, and reuse it thereafter.
---- @param path string The path to the image file.
---- @param width number? The width of the image in sp.
---- @param height number? The height of the image in sp.
---- @return string cmd A TeX command to include the image.
-function X.include_image(path, width, height)
-    _included_image_counter = _included_image_counter + 1
-
-    ctx.savebox(
-        "included-image",
-        tostring(_included_image_counter),
-        ctx.delayed.externalfigure(
-            { path },
-            {
-                width = width,
-                height = height,
-            }
-        )
-    )
-    return ([[{\foundbox{included-image}{%i}}]]):format(_included_image_counter)
-end
-
 
 ---------------------
 --- Document Body ---
 ---------------------
+
+sandbox.registerrunner {
+    name     = "pdflatex",
+    program  = "pdflatex",
+    template = "%filename%",
+    checkers = {
+        filename = "readable",
+        path     = "string",
+    }
+}
+
+--- Compiles a LaTeX document with the given body content.
+--- @param body string The content of the document body.
+--- @param width number? The width of the image in sp.
+--- @param height number? The height of the image in sp.
+--- @return string cmd A TeX command to include the image.
+function X.latex(body, width, height)
+    local contents = ([[
+        \documentclass[tikz]{standalone}
+        \usepackage{tikzducks, tikzlings, bearwear}
+
+        \begin{document}
+            \begin{tikzpicture}
+                %s
+            \end{tikzpicture}
+        \end{document}
+    ]]):format(body)
+
+    buffers.assign("latex_body", contents)
+    local path = buffers.run("latex_body", false, "pdflatex", "pdf")
+
+    return X.include_image(path, width, height)
+end
 
 --- Runs the main document body.
 --- @param func fun():nil The function to run for the document body.
@@ -234,7 +292,8 @@ function X.main(func)
     ctx.stepwise(function()
         local ok, err = xpcall(func, debug.traceback)
         if not ok then
-            error(err)
+            print(err)
+            error("Error in main function")
         end
     end)
     ctx.stoptext()

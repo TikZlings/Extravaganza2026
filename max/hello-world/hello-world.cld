@@ -5,19 +5,25 @@
 ----------------------
 
 local X <const> = require("common")
-local ctx <const> = context
 local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
-local mp <const> = ctx.metafun --- @type fun(s: string, ...: any): nil
 
-local cow = X.include_image("sys:///cow.pdf")
+local cow = X.include_image("sys:///cow.pdf", X.width, X.height, true)
 X.set_background(cow)
 
 X.main(function()
     for i = 1, 10 do
+        local duck = X.latex([[\randuck %]] .. i)
         X.page(function()
-            mp(([[
-                draw textext("This is page %i") scaled 5 withcolor red;
-            ]]):format(i))
+            X.mp(
+                ([[
+                    draw %duck%;
+                    draw textext("This is page %page%") scaled 5 withcolor red;
+                ]]),
+                {
+                    page = tostring(i),
+                    duck = duck,
+                }
+            )
         end)
     end
 end)
