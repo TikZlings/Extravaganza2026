@@ -74,3 +74,9 @@ license: https://www.pexels.com/license/
 artist: WOKANDAPIX
 source: https://pixabay.com/photos/classroom-lecture-hall-college-1699745/
 license: https://pixabay.com/service/license-summary/
+
+# Victor
+
+artist: Eva Fessler, University of Innsbruck
+source: https://commons.wikimedia.org/wiki/File:20251022_Hesshuette_mit_teleskop.jpg
+license: CC BY 4.0, 
