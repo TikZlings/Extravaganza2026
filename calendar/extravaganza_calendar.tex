@@ -22,6 +22,9 @@
 % modified from https://tex.my/category/calendar/
 % many thanks to LianTze Lim for creating the template!
 % https://github.com/liantze/cdcalendar
+\unless\ifdefined\mylang
+  \def\mylang{english}
+\fi
 \documentclass[20pt,giant,\mylang]{cdcalendar-deeng}% 
 
 \usepackage[rm,t]{roboto}
@@ -31,6 +34,8 @@
 \usepackage{dantelogo}
 \usetikzlibrary{matrix}
 \usetikzlibrary{fit}
+
+\graphicspath{{include/0_Dante}{include/11_Shakespeare}{include}{include/3_Kahlo}{include/6_daVinci}{include/9_Hess}{include/1_Knuth}{include/12_Baker}{include/4_Ulm}{include/7_Curie}{include/10_Nightingale}{include/2_Wallace}{include/5_Casanova}{include/8_Caesar}}
 
 \setlength{\CalPageMargin}{0.75cm}
 \dayHeadingStyle{
@@ -160,9 +165,9 @@
 \oneDayEvent{2027-04-14}{Gründungstag Dante e.V.}{Birthday Dante e.V.\ (German \TeX user group)}
 \oneDayEvent{2027-04-23}{Welttag des Buches}{World Book and Copyright Day}
 \oneDayEvent{2027-04-27}{Tag des Morsecodes}{National Morse Code Day}
-\begin{scope}[on background layer]
-  \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-5-2027-04-07)(cdCal-5-2027-04-10)] {};
-\end{scope}%
+%\begin{scope}[on background layer]
+%  \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-5-2027-04-07)(cdCal-5-2027-04-10)] {};
+%\end{scope}%
 \end{monthCalendar}
 \illustration[Giacomo Casanova]{\textwidth}{Casanova}{Maurizio Fecchio, \url{https://www.pexels.com/photo/dramatic-evening-at-st-mark-s-square-venice-37157694/}}
 \begin{monthCalendar}{\nextyear}{05}
@@ -189,11 +194,11 @@
 }
 %\oneDayEvent{2027-08-26}{Internationale Hundetag}{International Dog Day}
 \oneDayEvent{2027-08-30}{Frankenstein-Tag}{Frankenstein Day}
-\begin{scope}[on background layer]
-  \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-23)(cdCal-9-2027-08-28)] {};
-  \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-22)] {};  
-  \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-28)] {};    
-\end{scope}%
+%\begin{scope}[on background layer]
+%  \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-23)(cdCal-9-2027-08-28)] {};
+%  \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-22)] {};  
+%  \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-28)] {};    
+%\end{scope}%
 \end{monthCalendar}
 \illustration[Victor Hess]{\textwidth}{victor}{Eva Fessler, University of Innsbruck, CC BY 4.0, \url{https://commons.wikimedia.org/wiki/File:20251022_Hesshuette_mit_teleskop.jpg}}
 \begin{monthCalendar}{\nextyear}{09}
