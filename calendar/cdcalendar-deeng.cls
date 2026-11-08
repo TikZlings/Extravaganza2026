@@ -1,8 +1,5 @@
 \ProvidesClass{cdcalendar-deeng}[2023/10/19 CD Calendar 1.5 by LianTze LIM (liantze@gmail.com)]
 
-
-\RequirePackage{xstring}
-
 \newif\if@smallcal\@smallcalfalse
 \newif\if@giantcal\@giantcalfalse
 \newif\if@prevnext\@prevnextfalse
@@ -68,6 +65,7 @@
   \RequirePackage{babel}
   \RequirePackage{translator}
   \languagealias{british}{English}
+  \languagealias{german}{German}
 \else
   \RequirePackage{translator}
   \providetranslation{Sunday}{S}
@@ -534,7 +532,7 @@
             \protect\node[\event@markstyle,font=\fontsize{1em}{1em},%
             \ifdefempty{\event@marker}{inner sep=0.5ex}{inner sep=0pt},
             ]{\event@marker};}%
-          \printeventname{\iflanguage{ngerman}{##3}{##4}\eventSep}\DTMdate{##2}\par%
+          \printeventname{\iflanguage{german}{##3}{##4}\eventSep}\DTMdate{##2}\par%
         }{}{}
       }{}
     }
