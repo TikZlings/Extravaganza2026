@@ -1,12 +1,11 @@
 % !TeX document-id = {f0bf63ba-5dae-43c8-8a82-1ce4ce878c12}
-% !TeX program = arara --verbose --max-loops 3 --log % | txs:///view-pdf | txs:///view-log
+% !TeX program = arara --verbose --max-loops 3 --log % | txs:///view-pdf "?am)_de.pdf" | txs:///view-log
 % arara: latexmk: {
 % arara: --> engine: pdflatex, 
 % arara: --> options: [
 % arara: -->    '-jobname=@{getBasename(getOriginalReference())}_de',
-% arara: -->    '-synctex=1',
 % arara: -->    '-interaction=nonstopmode',
-% arara: -->    '-pretex="\\def\\mylang{german}"',
+% arara: -->    '-pretex="\\def\\mylang{ngerman}"',
 % arara: -->    '-usepretex'
 % arara: -->  ] 
 % arara: --> }
@@ -34,7 +33,8 @@
 
 \setlength{\CalPageMargin}{0.75cm}
 \dayHeadingStyle{
-  font=\sffamily\color{gray!90}
+  font=\sffamily\color{gray!90},
+  yshift=-0.3cm,
 }
 \monthTitleStyle{
   font={\fontsize{48pt}{50pt}\bfseries}, 
@@ -53,7 +53,7 @@
 
 \tikzset{
   monthTitleOptions/.append style={text=titlescolour},
-  every calendar/.append style={day yshift=2.25em},
+  every calendar/.append style={day yshift=1.9em},
   page/.style={},
   default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20}
 }
@@ -80,7 +80,7 @@
 \newcommand{\nextyear}{\number\numexpr\the\year+1\relax}
 
 \newcommand{\selectlang}[2]{%
-  \iflanguage{german}{#1}{#2}%
+  \iflanguage{ngerman}{#1}{#2}%
 }
 
 \begin{document}
@@ -91,7 +91,7 @@
     font=\fontsize{48}{56}\bfseries\sffamily\scshape,
     text width=.8\paperwidth,
     align=flush center,white
-  ] at ([yshift=9cm]current page.center) {Tikzlings Kalender \nextyear\relax};
+  ] at ([yshift=9.5cm]current page.center) {\selectlang{Der große Tikzlings Kalender}{The Great Tikzlings Calendar} \nextyear\relax};
   \node[
     text width=.9\paperwidth,
     align=flush center,
@@ -99,10 +99,17 @@
     white, 
     font=\scriptsize
   ] at (current page.south) (text) {%
-    Zusammengestellt vom Team der TikZlings Extravaganza. 
-    Alle Videos verfügbar unter \url{https://github.com/TikZlings}.
-    Vielen Danke an Lim Lian Tze und die Malaysian LaTeX User Group für die Kalendervorlage. 
-    Alle Angaben ohne Gewähr
+    \selectlang{
+      Zusammengestellt vom Team der TikZlings Extravaganza. 
+      Alle Videos verfügbar unter \url{https://github.com/TikZlings}.
+      Vielen Danke an Lim Lian Tze und die Malaysian LaTeX User Group für die Kalendervorlage. 
+      Alle Angaben ohne Gewähr.
+    }{
+      Created by the TikZlings Extravaganza Team. 
+      All videos are available from \url{https://github.com/TikZlings}.
+      Many thanks to Lim Lian Tze and the Malaysian LaTeX User Group for the calendar class.
+      We cannot take any responsibility for errors.
+    }
   };
   \node[
     anchor=south east,
@@ -129,7 +136,7 @@
 \oneDayEvent{2027-01-04}{Welt-Braille-Tag}{World Braille Day}
 \oneDayEvent{2027-01-10}{Geburtstag Donald E.\ Knuth}{Birthday Donald E.\ Knuth}
 \oneDayEvent{2027-01-13}{Badeententag}{Rubber Ducky Day}
-\oneDayEvent{2027-01-18}{Winnie-Puuh-Tag}{Winnie the Pooh Day}
+%\oneDayEvent{2027-01-18}{Winnie-Puuh-Tag}{Winnie the Pooh Day}
 \end{monthCalendar}
 \illustration[William Wallace]{\textwidth}{wallace}{Giuseppe Milo, CC BY 2.0, \url{https://flickr.com/photos/87690240@N03/17101840068}}
 \begin{monthCalendar}{\nextyear}{02}
@@ -154,7 +161,7 @@
 \end{monthCalendar}
 \illustration[Giacomo Casanova]{\textwidth}{Casanova}{Maurizio Fecchio, \url{https://www.pexels.com/photo/dramatic-evening-at-st-mark-s-square-venice-37157694/}}
 \begin{monthCalendar}{\nextyear}{05}
-\oneDayEvent{2027-05-22}{Sherlock-Holmes-Tag}{International Sherlock Holmes Day}
+%\oneDayEvent{2027-05-22}{Sherlock-Holmes-Tag}{International Sherlock Holmes Day}
 \oneDayEvent{2027-05-25}{Handtuch Tag}{Towel Day}
 \end{monthCalendar}
 \illustration[Da Vinci]{\textwidth}{davinci}{Jean-Paul Wettstein, \url{https://www.pexels.com/photo/historic-chateau-in-amboise-france-with-blue-sky-31168628}}
@@ -171,12 +178,12 @@
 \begin{monthCalendar}{\nextyear}{08}
 %\oneDayEvent{2027-08-08}{Internationaler Tag der Katze}{World Cat Day}
 \oneDayEvent{2027-08-09}{Tag der Buchliebhaber}{Book Lovers Day}
-\oneDayEvent{2027-08-15}{Internationaler Tag des Apostrophs}{International Apostrophe Day}
+%\oneDayEvent{2027-08-15}{Internationaler Tag des Apostrophs}{International Apostrophe Day}
 \event{2027-08-21}{2027-08-28}{%
   \selectlang{ConTeXt meeting, Rumein, Schweiz}{ConTeXt meeting, Rumein, Switzerland}
 }
 %\oneDayEvent{2027-08-26}{Internationale Hundetag}{International Dog Day}
-\oneDayEvent{2027-08-30}{Frankenstein-Tag}{Frankenstein Day}
+%\oneDayEvent{2027-08-30}{Frankenstein-Tag}{Frankenstein Day}
 \end{monthCalendar}
 \illustration[Victor Hess]{\textwidth}{victor}{Eva Fessler, University of Innsbruck, CC BY 4.0, \url{https://commons.wikimedia.org/wiki/File:20251022_Hesshuette_mit_teleskop.jpg}}
 \begin{monthCalendar}{\nextyear}{09}

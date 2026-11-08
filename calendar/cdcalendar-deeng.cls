@@ -534,7 +534,7 @@
             \protect\node[\event@markstyle,font=\fontsize{1em}{1em},%
             \ifdefempty{\event@marker}{inner sep=0.5ex}{inner sep=0pt},
             ]{\event@marker};}%
-          \printeventname{\iflanguage{german}{##3}{##4}\eventSep}\DTMdate{##2}\par%
+          \printeventname{\iflanguage{ngerman}{##3}{##4}\eventSep}\DTMdate{##2}\par%
         }{}{}
       }{}
     }
