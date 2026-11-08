@@ -13,6 +13,9 @@ audio_url := https://upload.wikimedia.org/wikipedia/commons/9/9c/Four_Ruffles_an
 include ../common.mk
 
 # Targets
+.PHONY: pdf
+pdf: greatest-of-them-all.pdf
+
 greatest-of-them-all.pdf: greatest-of-them-all.cld greatest-of-them-all.jpg
 	$(call context,${<},${@})
 

@@ -13,6 +13,9 @@ audio_skip := 00:00:04.000
 include ../common.mk
 
 # Targets
+.PHONY: pdf
+pdf: hello-world.pdf
+
 hello-world.pdf: hello-world.cld
 	$(call context,${<},${@})
 

@@ -12,6 +12,44 @@ files [`common.lua`](common.lua) and [`common.mk`](common.mk) contain
 the framework used by all the animations.
 
 
+Compiling
+---------
+
+Provided that you have the necessary tools installed (`context` from
+TeX Live 2026, `ffmpeg`, `bc`, and `wget`), you should just need to `cd`
+to the directory for the relevant segment and run `make`. If you're not
+using Max's computer, you may need to manually set the GPU used for
+encoding by setting the `dri` parameter; for example:
+
+```console
+$ make dri=/dev/dri/renderD128
+```
+
+Alternatively, if you want to create the video using your own scripts,
+you can compile only the PDFs by running:
+
+```console
+$ make pdf
+```
+
+Compilation should be relatively fast; for example, I can compile a
+10-second long 1080p/25fps video from its TeX source a bit over
+4 seconds:
+
+```console
+$ touch greatest-of-them-all.cld
+$ make | ts -s -- '%.s'
+0.000008 Compiling example.cld to example.pdf...
+1.009904 system          | total runtime: 0.888 seconds of 1.017 seconds
+1.010141 PDF generated: example.pdf
+1.011576 Encoding video example.mp4 from example.pdf and example.oga...
+4.415492 Video generated: example.mp4
+```
+
+There are a few other variables available; see [`common.mk`](common.mk)
+for further details.
+
+
 Hello world
 -----------
 
@@ -25,8 +63,11 @@ The Greatest of them All
 
 The folder [`greatest-of-them-all/`](greatest-of-them-all/) is based off
 of scene 4 from [Gert's first
-storyboard](../storyboard/storyboard.PDF#page=2). The background picture
-was taken by Ulrike Fischer, and the music is “Heil to the Chief”.
+storyboard](../storyboard/storyboard.PDF#page=2). The [background
+picture](greatest-of-them-all/greatest-of-them-all.jpg) was taken by
+[Ulrike Fischer](https://github.com/u-fischer), and the music is [“Heil
+to the Chief” performed by the United States Navy
+Band](https://commons.wikimedia.org/wiki/File:Four_Ruffles_and_Flourishes_and_Hail_to_the_Chief.ogg).
 
 
 Licence
