@@ -21,7 +21,7 @@ width ?= 1920  # The target width of the video, in pixels.
 height ?= 1080  # The target height of the video, in pixels.
 tex_scale ?= 12  # The size of the PDF pages.
 dri ?= /dev/dri/renderD128  # The graphics card to use for encoding.
-codec ?= hevc_vaapi  # The video codec to use for encoding.
+codec ?= h264_vaapi  # The video codec to use for encoding.
 
 # Derived variables
 tex_width := $(shell echo "${width} / ${tex_scale}" | bc --mathlib)
@@ -37,6 +37,7 @@ dpi := $(shell echo "${tex_scale} * 72" | bc --mathlib)
 define context =
 	# $1: The input ".tex" or ".cld" file.
 	# $2: The output PDF file to generate.
+	echo "Compiling ${1} to ${2}..."
 
 	if [ $(dir ${1}) != $(dir ${2}) ]; then \
 		echo "Error: Input and output files must be in the same directory."
@@ -66,6 +67,7 @@ define video =
 	# $2: The input audio file.
 	# $3: How much to skip in the audio file, in HH:MM:SS.mmm format.
 	# $4: The output video file to generate.
+	echo "Encoding video ${4} from ${1} and ${2}..."
 
 	temp_dir=$$(mktemp -d)
 	trap 'rm -rf "$$temp_dir"' EXIT
@@ -107,6 +109,7 @@ define download =
 	# $1: The URL to download the file from.
 	# $2: The path to the checksum file.
 	# $3: The path to save the downloaded file to.
+	echo "Downloading ${1} to ${3} and verifying checksum..."
 
 	# Save the file to a temporary location to avoid leaving a corrupted
 	# or unverified file at the target location if something goes wrong.
@@ -114,8 +117,17 @@ define download =
 	trap 'rm -rf "$$temp"' EXIT
 	cd "$$temp"
 
+	# Set the user agent to avoid being blocked; see
+	# <https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy>
+	# for more details.
+	user_agent="wget/$$(wget --version | grep -oP '\d+\.\d+\.\d+') TikZlings/2026 (+https://github.com/TikZlings/Extravaganza2026)"
+
 	# Download the file.
-	wget --progress='none' --output-document='$(notdir ${3})' '${1}'
+	wget \
+		--user-agent="$${user_agent}" \
+		--progress='none' \
+		--output-document='$(notdir ${3})' \
+		'${1}'
 
 	# Verify the checksum.
 	cksum --ignore-missing --strict --check '$(abspath ${2})'

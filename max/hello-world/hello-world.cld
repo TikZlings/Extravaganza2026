@@ -8,6 +8,7 @@
 --- Initialization ---
 ----------------------
 
+-- Constants.
 local X <const> = require("common")
 local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
 local sin <const> = math.sin
@@ -16,12 +17,20 @@ local two_pi <const> = 2 * math.pi
 local ht <const> = X.height
 local wd <const> = X.width
 
+-- Set up the background.
 local cow = X.include_image("sys:///cow.pdf", X.width, X.height, true)
 X.set_background(cow)
 
+-- Include the duck image.
 X.var.duck = X.latex([[\duck;]])
 
+
+--------------
+--- Frames ---
+--------------
+
 X.main(function()
+    -- Move the duck in a circle.
     for x, y, scale in X.zip(
         X.animate(10, function(t) return 0.5 * ht * cos(two_pi * t) end),
         X.animate(10, function(t) return 0.4 * ht * sin(two_pi * t) end),
