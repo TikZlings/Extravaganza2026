@@ -1,7 +1,29 @@
+% !TeX document-id = {f0bf63ba-5dae-43c8-8a82-1ce4ce878c12}
+% !TeX program = arara --verbose --max-loops 3 --log % | txs:///view-pdf | txs:///view-log
+% arara: latexmk: {
+% arara: --> engine: pdflatex, 
+% arara: --> options: [
+% arara: -->    '-jobname=@{getBasename(getOriginalReference())}_de',
+% arara: -->    '-synctex=1',
+% arara: -->    '-interaction=nonstopmode',
+% arara: -->    '-pretex="\\def\\mylang{german}"',
+% arara: -->    '-usepretex'
+% arara: -->  ] 
+% arara: --> }
+% arara: latexmk: {
+% arara: --> engine: pdflatex, 
+% arara: --> options: [
+% arara: -->    '-jobname=@{getBasename(getOriginalReference())}_en',
+% arara: -->    '-interaction=nonstopmode',
+% arara: -->    '-pretex="\\def\\mylang{english}"',
+% arara: -->    '-usepretex'
+% arara: -->  ]
+% arara: --> }
+
 % modified from https://tex.my/category/calendar/
 % many thanks to LianTze Lim for creating the template!
 % https://github.com/liantze/cdcalendar
-\documentclass[20pt,german,giant]{cdcalendar-deeng}% 
+\documentclass[20pt,giant,\mylang]{cdcalendar-deeng}% 
 
 \usepackage[rm,t]{roboto}
 \usepackage{graphicx}
