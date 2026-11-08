@@ -30,7 +30,7 @@ X.var.bear = X.latex([[\bear\bearwear[v-neckline];]])
 --------------
 
 X.main(function()
-    -- Spin a bear in the middle.
+    -- Spin a bear in the middle (just a placeholder for now).
     for angle in X.zip(
         X.animate(10, X.range(0, 360, "linear"))
     ) do

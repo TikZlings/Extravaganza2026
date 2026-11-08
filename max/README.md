@@ -33,7 +33,7 @@ $ make pdf
 ```
 
 Compilation should be relatively fast; for example, I can compile a
-10-second long 1080p/25fps video from its TeX source a bit over
+10-second long 1080p/25fps video from its TeX source in a bit over
 4 seconds:
 
 ```console
