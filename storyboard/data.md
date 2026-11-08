@@ -94,4 +94,17 @@ https://pixabay.com/de/photos/bunker-dunkel-untergeschoss-soprum-554239/
 * Abba
 * Fernando
 * https://www.youtube.com/watch?v=40Z5cWP4IqQ
-* Background; alanajordan-ai-generated-8474831_1920 (pixabay.com)
+* Background: alanajordan-ai-generated-8474831_1920 (pixabay.com)
+
+## 15. Tribute to Janosch 1931--2026
+* 0:18-0:36
+* The Day thou gavest ...
+* https://www.youtube.com/watch?v=C--rJVb0tV0
+* Background: tribute-janosch.jpeg (Fischer)
+   Foto Janosch: Dieter Schnöpf, CC BY-SA 3.0, via Wikimedia Commons https://commons.wikimedia.org/wiki/File:Janosch_2002-11.jpg
+
+## 16. Deep Down
+* 0:38-0:53
+* Beatles
+* Yellow Submarine 
+* https://www.youtube.com/watch?v=m2uTFF_3MaA&t=2s
