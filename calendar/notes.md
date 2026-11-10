@@ -83,15 +83,3 @@ license: Creative Commons Attribution 2.0 Generic
 artist: cottonbro studio
 source: https://www.pexels.com/photo/man-and-woman-standing-behind-a-red-curtain-6899771/
 license: https://www.pexels.com/license/
-
-# Panama:
-
-artist: Eisenlicht
-source: https://pixabay.com/photos/spring-bach-nature-water-landscape-4812452/
-license: https://pixabay.com/service/license-summary/
-
-# Innsbruck:
-
-artist: Andrew Bone
-source: https://commons.wikimedia.org/wiki/File:Bergisel_Ski-Jump_(32053673714).jpg
-license: Creative Commons Attribution 2.0 Generic 
