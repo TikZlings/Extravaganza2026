@@ -47,15 +47,14 @@ end)
 
 local function bears(t)
     X.mp([[
-    randomseed := %frame% div 12;
+        randomseed := %frame% div 12;
 
-    vardef bear(expr angle, x, y) =
-        draw %bear%
-            rotated (angle + 1 normaldeviate)
-            shifted (x + 0.25 normaldeviate, y + 0.25 normaldeviate)
-        ;
-    enddef ;
-
+        vardef bear(expr angle, x, y) =
+            draw %bear%
+                rotated (angle + 1 normaldeviate)
+                shifted (x + 0.25 normaldeviate, y + 0.25 normaldeviate)
+            ;
+        enddef ;
 
         bear(%angle%, -0.15 wd, %y1%);
         bear(%angle%,  0.25 wd, %y1%);
