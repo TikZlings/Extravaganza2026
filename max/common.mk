@@ -57,7 +57,7 @@ define context =
 			rm "$(notdir ${2})" 2>/dev/null || true
 			exit 1
 		) ;
-	} #| grep -vP '^.{16}>|run luametatex format|^\s*$$'
+	} | grep -vP '^.{16}>|run luametatex format|^\s*$$'
 
 	echo "PDF generated: ${2}"
 endef

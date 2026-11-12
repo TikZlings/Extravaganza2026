@@ -21,7 +21,11 @@ pdf: greatest-of-them-all.pdf
 bern.svg: checksums.txt
 	$(call download,${bern_url},${<},${@})
 
-greatest-of-them-all.pdf: greatest-of-them-all.cld greatest-of-them-all.jpg
+greatest-of-them-all.pdf: \
+	greatest-of-them-all.cld \
+	greatest-of-them-all.jpg \
+	../common.lua \
+	# (end of prerequisites)
 	$(call context,${<},${@})
 
 greatest-of-them-all.oga: checksums.txt

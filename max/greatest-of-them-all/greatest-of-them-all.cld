@@ -47,26 +47,31 @@ end)
 
 local function bears(t)
     X.mp([[
-        randomseed := %frame% div 12;
-        vardef rand = 1 normaldeviate enddef ;
+    randomseed := %frame% div 12;
 
-        draw %bear% rotated %angle% shifted (-0.35 wd + rand, %y1% + rand);
-        draw %bear% rotated %angle% shifted (-0.20 wd + rand, %y1% + rand);
-        %% omitted
-        draw %bear% rotated %angle% shifted ( 0.25 wd + rand, %y1% + rand);
-        draw %bear% rotated %angle% shifted ( 0.40 wd + rand, %y1% + rand);
+    vardef bear(expr angle, x, y) =
+        draw %bear%
+            rotated (angle + 1 normaldeviate)
+            shifted (x + 0.25 normaldeviate, y + 0.25 normaldeviate)
+        ;
+    enddef ;
 
-        draw %bear% rotated %angle% shifted (-0.35 wd + rand, %y2% + rand);
-        draw %bear% rotated %angle% shifted (-0.20 wd + rand, %y2% + rand);
-        %% omitted
-        draw %bear% rotated %angle% shifted ( 0.25 wd + rand, %y2% + rand);
-        draw %bear% rotated %angle% shifted ( 0.40 wd + rand, %y2% + rand);
 
-        draw %bear% rotated %angle% shifted (-0.35 wd + rand, %y3% + rand);
-        draw %bear% rotated %angle% shifted (-0.20 wd + rand, %y3% + rand);
-        draw %bear% rotated %angle% shifted ( 0.00 wd + rand, %y3% + rand);
-        draw %bear% rotated %angle% shifted ( 0.25 wd + rand, %y3% + rand);
-        draw %bear% rotated %angle% shifted ( 0.40 wd + rand, %y3% + rand);
+        bear(%angle%, -0.15 wd, %y1%);
+        bear(%angle%,  0.25 wd, %y1%);
+        bear(%angle%,  0.40 wd, %y1%);
+
+        bear(%angle%, -0.15 wd, %y2%);
+        bear(%angle%,  0.25 wd, %y2%);
+        bear(%angle%,  0.40 wd, %y2%);
+
+        bear(%angle%, -0.42 wd, %y3%);
+        bear(%angle%, -0.28 wd, %y3%);
+        bear(%angle%, -0.15 wd, %y3%);
+        bear(%angle%, -0.02 wd, %y3%);
+        bear(%angle%,  0.12 wd, %y3%);
+        bear(%angle%,  0.25 wd, %y3%);
+        bear(%angle%,  0.40 wd, %y3%);
     ]], t)
 end
 
@@ -108,7 +113,7 @@ X.main(function()
     -- Rotate the bears and then pause.
     for angle in X.chain(
         X.animate(3, X.range(0, 360, "linear")),
-        X.animate(1, X.constant(0))
+        X.animate(2, X.constant(0))
     ) do
         X.page(function()
             bears {
