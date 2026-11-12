@@ -21,7 +21,8 @@ width ?= 1920  # The target width of the video, in pixels.
 height ?= 1080  # The target height of the video, in pixels.
 tex_scale ?= 12  # The size of the PDF pages.
 dri ?= /dev/dri/renderD128  # The graphics card to use for encoding.
-codec ?= h264_vaapi  # The video codec to use for encoding.
+video_codec ?= h264_vaapi  # The video codec to use for encoding.
+audio_codec ?= aac  # The audio codec to use for encoding.
 
 # Derived variables
 tex_width := $(shell echo "${width} / ${tex_scale}" | bc --mathlib)
@@ -94,8 +95,8 @@ define video =
 		-ss "${3}" \
 		-i "${2}" \
 		-shortest \
-		-c:a copy \
-		-c:v ${codec} \
+		-c:a ${audio_codec} \
+		-c:v ${video_codec} \
 		-compression_level 0 \
 		-vf "format=nv12|vaapi,hwupload" \
 		-movflags +faststart \
