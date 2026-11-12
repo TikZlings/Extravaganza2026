@@ -14,15 +14,61 @@ local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
 local ht <const> = X.height
 local wd <const> = X.width
 local pi <const> = math.pi
+local insert <const> = table.insert
 
 -- Set up the background.
 local background = X.include_image(
-    "greatest-of-them-all.jpg", nil, X.height, true
+    "greatest-of-them-all.jpg", X.width + 2, nil, true
 )
 X.set_background(background)
 
 -- Include the bear image.
-X.var.bear = X.latex([[\bear\bearwear[v-neckline];]])
+X.var.bear = X.latex([[
+    \begin{scope}[scale=1.4]
+        \bear \bearwear[
+            v-neckline,
+            shirt=red!50!black,
+        ]
+    \end{scope}
+]])
+
+-- Include the Bern coat of arms.
+X.var.bern = X.include_image("bern.svg", 0.2 * X.width)
+insert(X.every_page.before, function()
+    X.mp [[
+        draw %bern% shifted (-0.33 wd, 0.20 ht);
+    ]]
+end)
+
+
+------------------------
+--- Helper Functions ---
+------------------------
+
+local function bears(t)
+    X.mp([[
+        randomseed := %frame% div 12;
+        vardef rand = 1 normaldeviate enddef ;
+
+        draw %bear% rotated %angle% shifted (-0.35 wd + rand, %y1% + rand);
+        draw %bear% rotated %angle% shifted (-0.20 wd + rand, %y1% + rand);
+        %% omitted
+        draw %bear% rotated %angle% shifted ( 0.25 wd + rand, %y1% + rand);
+        draw %bear% rotated %angle% shifted ( 0.40 wd + rand, %y1% + rand);
+
+        draw %bear% rotated %angle% shifted (-0.35 wd + rand, %y2% + rand);
+        draw %bear% rotated %angle% shifted (-0.20 wd + rand, %y2% + rand);
+        %% omitted
+        draw %bear% rotated %angle% shifted ( 0.25 wd + rand, %y2% + rand);
+        draw %bear% rotated %angle% shifted ( 0.40 wd + rand, %y2% + rand);
+
+        draw %bear% rotated %angle% shifted (-0.35 wd + rand, %y3% + rand);
+        draw %bear% rotated %angle% shifted (-0.20 wd + rand, %y3% + rand);
+        draw %bear% rotated %angle% shifted ( 0.00 wd + rand, %y3% + rand);
+        draw %bear% rotated %angle% shifted ( 0.25 wd + rand, %y3% + rand);
+        draw %bear% rotated %angle% shifted ( 0.40 wd + rand, %y3% + rand);
+    ]], t)
+end
 
 
 --------------
@@ -30,17 +76,45 @@ X.var.bear = X.latex([[\bear\bearwear[v-neckline];]])
 --------------
 
 X.main(function()
-    -- Spin a bear in the middle (just a placeholder for now).
-    for angle in X.zip(
-        X.animate(10, X.range(0, 360, "linear"))
+    -- Move the bears into the scene.
+    for y1, y2, y3 in X.zip(
+        X.chain(
+            X.animate(0, X.constant(-0.85 * ht)),
+            X.animate(2, X.range(-0.85 * ht, 0.43 * ht, "css")),
+            X.animate(0.5, X.range(0.43 * ht, 0.33 * ht, "css")),
+            X.animate(2, X.constant(0.33 * ht))
+        ),
+        X.chain(
+            X.animate(1, X.constant(-0.85 * ht)),
+            X.animate(2, X.range(-0.85 * ht, 0.10 * ht, "css")),
+            X.animate(0.5, X.range(0.10 * ht, 0.00 * ht, "css")),
+            X.animate(1, X.constant(0.00 * ht))
+        ),
+        X.chain(
+            X.animate(2, X.constant(-0.85 * ht)),
+            X.animate(2, X.range(-0.85 * ht, -0.23 * ht, "css")),
+            X.animate(0.5, X.range(-0.23 * ht, -0.33 * ht, "css")),
+            X.animate(0, X.constant(-0.33 * ht))
+        )
     ) do
         X.page(function()
-            X.mp([[
-                draw %bear% rotated %angle%;
-            ]], {
-                angle = angle,
-            })
+            bears {
+                y1 = y1, y2 = y2, y3 = y3,
+                angle = 0,
+            }
         end)
     end
 
+    -- Rotate the bears and then pause.
+    for angle in X.chain(
+        X.animate(3, X.range(0, 360, "linear")),
+        X.animate(1, X.constant(0))
+    ) do
+        X.page(function()
+            bears {
+                y1 = 0.33 * ht, y2 = 0.00 * ht, y3 = -0.33 * ht,
+                angle = angle,
+            }
+        end)
+    end
 end)

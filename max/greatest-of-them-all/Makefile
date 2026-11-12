@@ -6,15 +6,20 @@
 # Variables
 audio_skip := 00:00:00.000
 height := 1080
-width := 1300
-codec := hevc_vaapi
+width := 1920
+tex_scale := 4
+codec := hevc_vaapi  # h.265 is faster than h.264 on my machine
 audio_url := https://upload.wikimedia.org/wikipedia/commons/9/9c/Four_Ruffles_and_Flourishes_and_Hail_to_the_Chief.ogg
+bern_url := https://upload.wikimedia.org/wikipedia/commons/9/91/CHE_Bern_BE_COA.svg
 
 include ../common.mk
 
 # Targets
 .PHONY: pdf
 pdf: greatest-of-them-all.pdf
+
+bern.svg: checksums.txt
+	$(call download,${bern_url},${<},${@})
 
 greatest-of-them-all.pdf: greatest-of-them-all.cld greatest-of-them-all.jpg
 	$(call context,${<},${@})

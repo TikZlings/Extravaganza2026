@@ -45,16 +45,25 @@ ctx.setupMPpage {
 
 ctx.setupbodyfont { "plex", "sans", bp(X.height / 32) }
 
--- Function used to draw each page
+--- Function used to draw each page
 X.every_page = {  --- @type { before: (fun():nil)[], after: (fun():nil)[] }
     before = {},
     after = {},
 }
 
+--- Variables to make available in MetaPost code.
+--- @type { [string]: string|number }
+X.var = {}
+
+
+--- The frame number
+X.var.frame = 0
+
 --- Render a single page.
 --- @param func fun():nil The function to render the page.
 --- @return nil
 function X.page(func)
+    X.var.frame = X.var.frame + 1
     ctx.startMPpage()
         -- Draw the before functions
         for _, before_func in ipairs(X.every_page.before) do
@@ -67,8 +76,8 @@ function X.page(func)
         -- Align everything properly
         _mp [[
             setbounds currentpicture to unitsquare
-                xyscaled (width, height)
-                shifted (-width/2, -height/2)
+                xyscaled (wd, ht)
+                shifted (-wd/2, -ht/2)
             ;
         ]]
 
@@ -109,10 +118,6 @@ function X.include_image(path, width, height, tex)
     end
 end
 
---- Variables to make available in MetaPost code.
---- @type { [string]: string|number }
-X.var = {}
-
 --- Draw MetaPost code.
 --- @param code string The MetaPost code to draw.
 --- @param extra_vars { [string]: string|number }? Extra variables.
@@ -127,8 +132,8 @@ end
 -- Set up MetaPost
 ctx.startMPinitializations()
     -- Define the width and height variables
-    _mp("numeric width ; width := %0.5f ;", X.width)
-    _mp("numeric height ; height := %0.5f ;", X.height)
+    _mp("numeric wd ; wd := %0.5f ;", X.width)
+    _mp("numeric ht ; ht := %0.5f ;", X.height)
 ctx.stopMPinitializations()
 
 
@@ -275,7 +280,7 @@ sandbox.registerrunner {
 function X.latex(body, width, height)
     local contents = ([[
         \documentclass[tikz]{standalone}
-        \usepackage{tikzducks, tikzlings, bearwear}
+        \usepackage{xcolor, tikzducks, tikzlings, bearwear}
 
         \begin{document}
             \begin{tikzpicture}
