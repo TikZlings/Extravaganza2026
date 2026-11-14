@@ -72,8 +72,15 @@
         \includegraphics[scale=0.75]{bear-happy.pdf}
     };
 
+    % parcels
+    \foreach \x/\y in {2/2,5/0,1/6,7/2.5,10/5,11/3,13/7} {
+        \node[yshift={\insertoverlaynumber*-0.5-2cm}] at (\x,{\y+5}) {
+            \includegraphics[scale=0.125]{christmas-parcel.pdf}
+        };
+    }
+
     % credit for background image
-    \node[white,text width=\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://unsplash.com/de/fotos/baren-spazieren-im-wald-qA8TSE-0BoU} (by Sneha Chandrashekar, Unsplash Licence};
+    \node[white,text width=\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://unsplash.com/de/fotos/baren-spazieren-im-wald-qA8TSE-0BoU} (by Sneha Chandrashekar, Unsplash Licence)};
 
   \end{tikzpicture}
 \end{frame}
