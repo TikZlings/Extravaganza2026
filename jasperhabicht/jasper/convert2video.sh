@@ -2,7 +2,7 @@
 rm jasper.mp4
 
 # convert to images
-pdftoppm -png -r 48 -progress -singlefile -f 10 jasper.pdf jasper
+pdftoppm -png -r 48 -progress -singlefile -f 371 jasper.pdf jasper
 pdftoppm -r 240 -progress jasper.pdf jasper
 
 # convert to video

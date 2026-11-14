@@ -2,7 +2,7 @@
 rm plane.mp4
 
 # convert to images
-pdftoppm -png -r 48 -progress -singlefile -f 10 plane.pdf plane
+pdftoppm -png -r 48 -progress -singlefile -f 252 plane.pdf plane
 pdftoppm -r 240 -progress plane.pdf plane
 
 # convert to video
