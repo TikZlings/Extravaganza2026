@@ -1,138 +1,249 @@
+% !TeX document-id = {f0bf63ba-5dae-43c8-8a82-1ce4ce878c12}
+% !TeX program = arara --verbose --max-loops 3 --log % | txs:///view-pdf "?am)_de.pdf" | txs:///view-log
+% arara: latexmk: {
+% arara: --> engine: pdflatex, 
+% arara: --> options: [
+% arara: -->    '-jobname=@{getBasename(getOriginalReference())}_de',
+% arara: -->    '-interaction=nonstopmode',
+% arara: -->    '-pretex="\\def\\mylang{german}"',
+% arara: -->    '-usepretex'
+% arara: -->  ] 
+% arara: --> }
+% arara: latexmk: {
+% arara: --> engine: pdflatex, 
+% arara: --> options: [
+% arara: -->    '-jobname=@{getBasename(getOriginalReference())}_en',
+% arara: -->    '-interaction=nonstopmode',
+% arara: -->    '-pretex="\\def\\mylang{english}"',
+% arara: -->    '-usepretex'
+% arara: -->  ]
+% arara: --> }
+
 % modified from https://tex.my/category/calendar/
 % many thanks to LianTze Lim for creating the template!
-\documentclass[20pt,british,giant]{cdcalendar}% https://github.com/liantze/cdcalendar
+% https://github.com/liantze/cdcalendar
+\unless\ifdefined\mylang
+  \def\mylang{english}
+\fi
+\documentclass[20pt,giant,\mylang]{cdcalendar-deeng}% 
 
-\usetikzlibrary{matrix}
 \usepackage[rm,t]{roboto}
 \usepackage{graphicx}
-\usepackage{tikzlings,tikzducks}
-
-\dayHeadingStyle{font=\sffamily\color{gray!90}}
-\monthTitleStyle{font={\fontsize{48pt}{50pt}\bfseries}, red!50!RedViolet}
-\setlength{\CalPageMargin}{0.75cm}
-\sundayColor{red!60!black}
-\colorlet{titlescolour}{Emerald!30!RoyalBlue}
-\tikzset{monthTitleOptions/.append style={text=titlescolour}}
-\tikzset{every calendar/.append style={day yshift=2.25em}}
-\captionStyle{align=flush left,font={\fontsize{48pt}{50pt}\bfseries\color{red!60!black}}}
-\eventStyle{\tiny}
-
-\tikzset{
-  page/.style={}
-}
-
-\tikzset{default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20}}
-
-\renewcommand{\illustration}[3][]{%
-  \clearpage
-  \tikz\node[rectangle split, rectangle split parts=2,
-    rectangle split part align={left,left},
-    text width=#2,inner xsep=0pt, inner ysep=1pt, illusCaptionOptions]
-  {#1\strut \nodepart{second}\includegraphics[width=#2]{#3}};\par
-  \vspace*{0.1cm}%
-}
-
-
-\makeatletter
-\pretocmd{\cdc@printmonthname}{\strut}{}{}
-\def\battext{bat}
-\newcommand{\inserttikzlings}{%
-  \begin{tikzpicture}[scale=1.1]
-    \duck
-  \end{tikzpicture}\hfill
-  \foreach \x in \tikzlings@names@clist {%
-    \ifx\x\battext
-    \else
-      \begin{tikzpicture}[scale=1.1]
-        \csname\x\endcsname
-      \end{tikzpicture}\hfill
-    \fi
-  }%
-}
-\makeatother
-
 \usepackage{fancyqr}
 \usepackage[hidelinks]{hyperref}
+\usepackage{dantelogo}
+\usetikzlibrary{matrix}
+\usetikzlibrary{fit}
 
-\newcommand{\timestamp}[1]{
-\begin{tikzpicture}[remember picture,overlay]
-\node at ([xshift=5.4cm,yshift=-2.3cm]current page.center) { \fancyqr[color=titlescolour,size=3cm,hyperlink]{https://vimeo.com/1147001506\##1}};
-\end{tikzpicture}
+\setlength{\CalPageMargin}{0.75cm}
+\dayHeadingStyle{
+  font=\sffamily\color{gray!90},
+  yshift=-0.3cm,
+}
+\monthTitleStyle{
+  font={\fontsize{48pt}{50pt}\bfseries}, 
+  red!50!RedViolet
+}
+\sundayColor{red!60!black}
+\eventStyle{\tiny}
+\captionStyle{
+  align=flush left,
+  font={\fontsize{48pt}{50pt}\bfseries\color{red!60!black}}
+}
+\colorlet{titlescolour}{Emerald!30!RoyalBlue}
+\makeatletter
+\pretocmd{\cdc@printmonthname}{\strut}{}{}
+\makeatother
+
+\tikzset{
+  monthTitleOptions/.append style={text=titlescolour},
+  every calendar/.append style={day yshift=1.9em},
+  page/.style={},
+  default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20}
+}
+
+\renewcommand{\illustration}[4][]{%
+  \clearpage
+  \vspace*{1cm}%
+  \begin{tikzpicture}
+    \node[
+      rectangle split, 
+      rectangle split parts=2,
+      rectangle split part align={left,left},
+      text width=#2,
+      inner xsep=0pt, 
+      inner ysep=1pt, 
+      illusCaptionOptions
+    ]{#1\strut \nodepart{second}\includegraphics[width=#2]{#3}};
+  \end{tikzpicture}%
+  \par
+  \vspace{-0.5cm}%
+  \parbox[t]{\textwidth}{\raggedright\tiny\selectlang{Hintergrundbild:}{Background image:} #4}\par
+  \vspace*{0.4cm}%
 }
 
 \newcommand{\nextyear}{\number\numexpr\the\year+1\relax}
 
+\newcommand{\selectlang}[2]{%
+  \iflanguage{german}{#1}{#2}%
+}
+
 \begin{document}
 
 \begin{tikzpicture}[remember picture,overlay]
-\node at (current page.center) {\includegraphics[width=1.4\paperwidth,height=1.22\paperheight]{./extravaganza-calendar-background.pdf}};
-\node[font=\bfseries\Huge\sffamily\scshape,text width=.8\paperwidth,align=flush center] at ([yshift=4cm]current page.center) {The \\Great \\ Tikzlings \\ Calendar \\ \nextyear\relax };
-\node[text width=\paperwidth,font=\tiny,anchor=south,align=center] at (current page.south) {Whilst every care was taken to ensure the accuracy of the information, we cannot take any responsibility for  errors.};
-\bat[rotate=-30,xshift=14cm,yshift=5cm,scale=1.5]
-%\node[anchor=north west,align=center,font=\tiny,inner sep=0.75cm,white] at (current page.north west) {
-%  \fancyqr[
-%    color=white,
-%    size=3.7cm
-%  ]{https://vimeo.com/1038963018}
-%  \\ \url{vimeo.com/1038963018}
-%};
-\end{tikzpicture}
-\mbox{}\vfill
+  \node at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{./include/0_Dante/dante}};
+  \node[
+    font=\fontsize{48}{56}\bfseries\sffamily\scshape,
+    text width=.8\paperwidth,
+    align=flush center,white
+  ] at ([yshift=9.5cm]current page.center) {\selectlang{Der große Tikzlings Kalender}{The Great Tikzlings Calendar} \nextyear\relax};
+  \node[
+    text width=.93\paperwidth,
+    align=flush center,
+    anchor=south, 
+    white, 
+    font=\tiny
+  ] at (current page.south) (text) {%
+    \selectlang{
+      Zusammengestellt vom Team der TikZlings Extravaganza. 
+      Alle Videos verfügbar unter \url{https://github.com/TikZlings}.
+      Vielen Danke an Lim Lian Tze und die Malaysian LaTeX User Group für die Kalendervorlage. 
+      Alle Angaben ohne Gewähr.
+    }{
+      Created by the TikZlings Extravaganza Team. 
+      All videos are available from \url{https://github.com/TikZlings}.
+      Many thanks to Lim Lian Tze and the Malaysian LaTeX User Group for the calendar class.
+      We cannot take any responsibility for errors.
+    }
+  };
+  \node[
+    anchor=south east,
+    white,font=\bfseries
+  ] at (text.north east) {\dantelogo[40pt]}; 
+  \node[
+    anchor=south west,
+    white,
+    font=\bfseries
+  ] at (text.north west) {%
+    \fancyqr[
+      color=white,
+      size=3.3cm
+    ]{https://github.com/TikZlings}
+  };
+\end{tikzpicture}%
 
-\begin{minipage}{\linewidth}
-\setlength{\baselineskip}{3.1cm}
-\centering
-\inserttikzlings\par
-\end{minipage}
-\vspace{0.15cm}\mbox
-
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Donald E.\ Knuth]{\textwidth}{./include/1_Knuth/knuth}{WOKANDAPIX, \url{https://pixabay.com/photos/classroom-lecture-hall-college-1699745}}
 \begin{monthCalendar}{\nextyear}{01}
+  \oneDayEvent{2027-01-03}{Geburtstag J.R.R.\ Tolkien}{Birthday J.R.R.\ Tolkien}
+  \selectlang{}{
+    % Charlotte Dundas
+    \oneDayEvent{2027-01-04}{}{Anniversary of the first steam tugboat's maiden voyage (1803)}
+  }
+  \oneDayEvent{2027-01-04}{Welt-Braille-Tag}{World Braille Day}
+  \oneDayEvent{2027-01-10}{Geburtstag Donald E.\ Knuth}{Birthday Donald E.\ Knuth}
+  \oneDayEvent{2027-01-13}{Badeententag}{Rubber Ducky Day}
+  \oneDayEvent{2027-01-18}{Winnie-Puuh-Tag}{Winnie the Pooh Day}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[William Wallace]{\textwidth}{./include/2_Wallace/wallace}{Giuseppe Milo, CC BY 2.0, \url{https://flickr.com/photos/87690240@N03/17101840068}}
 \begin{monthCalendar}{\nextyear}{02}
+  \oneDayEvent{2027-02-02}{Murmeltiertag}{Groundhog Day}
+  \oneDayEvent{2027-02-16}{Geburtstag Island of TeX}{Birthday Island of TeX}
+  \oneDayEvent{2027-02-25}{Welttag der Lesezeichen}{World Bookmark Day}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Frida Kahlo]{\textwidth}{./include/3_Kahlo/Frida}{Truly\_by\_me\_N, \url{https://www.pexels.com/photo/cacti-in-house-garden-14519309/}}
 \begin{monthCalendar}{\nextyear}{03}
+  \oneDayEvent{2027-03-14}{Pi Tag}{Pi Day}
+  \oneDayEvent{2027-03-25}{Dantedì (italienischer Dante-Gedenktag)}{Dantedì (Italian Dante commemoration day)}
+  \oneDayEvent{2027-03-31}{Internationaler Tag der Datensicherung}{World Backup Day}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[\selectlang{Der Schneider von Ulm}{The Tailor of Ulm}]{\textwidth}{./include/4_Ulm/ulm}{Daniel, \url{https://www.pexels.com/photo/houses-and-buildings-beside-a-body-of-water-6853153}}
 \begin{monthCalendar}{\nextyear}{04}
-\event{2027-04-07}{2027-04-10}{Dante Frühjahrstagung, Universität Ulm}
+  \event{2027-04-07}{2027-04-10}{%
+    \selectlang{Dante Frühjahrstagung, Universität Ulm}{Dante Spring Meeting, Ulm, Germany}
+  }
+  \oneDayEvent{2027-04-14}{Gründungstag Dante e.V.}{Birthday Dante e.V.\ (German \TeX user group)}
+  \event{2027-04-22}{2027-04-23}{%
+    GuIT Meeting, Fisciano, Salerno, \selectlang{Italien}{Italy}
+  }
+  \oneDayEvent{2027-04-23}{Welttag des Buches}{World Book and Copyright Day}
+  \oneDayEvent{2027-04-27}{Tag des Morsecodes}{National Morse Code Day}
+  \begin{scope}[on background layer]
+    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-5-2027-04-07)(cdCal-5-2027-04-10)] {};
+    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-5-2027-04-22)(cdCal-5-2027-04-23)] {};    
+  \end{scope}%
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+%Dann gibts noch ein GuIT-Meeting 2027: 22./23.4. in Fisciano (Salerno) 
+
+\illustration[Giacomo Casanova]{\textwidth}{./include/5_Casanova/Casanova}{Maurizio Fecchio, \url{https://www.pexels.com/photo/dramatic-evening-at-st-mark-s-square-venice-37157694/}}
 \begin{monthCalendar}{\nextyear}{05}
+  \oneDayEvent{2027-05-22}{Sherlock-Holmes-Tag}{International Sherlock Holmes Day}
+  \oneDayEvent{2027-05-25}{Handtuchtag}{Towel Day}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Leonardo da Vinci]{\textwidth}{./include/6_daVinci/davinci}{Jean-Paul Wettstein, \url{https://www.pexels.com/photo/historic-chateau-in-amboise-france-with-blue-sky-31168628}}
 \begin{monthCalendar}{\nextyear}{06}
+  \oneDayEvent{2027-06-23}{Internationaler Tag der Schreibmaschine}{Typewriter Day}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Marie Curie]{\textwidth}{./include/7_Curie/paris}{Edmondlafoto, \url{https://pixabay.com/photos/paris-montmartre-path-pavement-3193674}}
 \begin{monthCalendar}{\nextyear}{07}
+  \oneDayEvent{2027-07-04}{Alice-im-Wunderland-Tag}{Alice in Wonderland Day}
+  \oneDayEvent{2027-07-20}{Teddybär-Picknick-Tag}{Teddy Bear Picnic Day}
+  \oneDayEvent{2027-07-30}{Internationaler Tag der Freundschaft}{International Day of Friendship}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Julius Caesar]{\textwidth}{./include/8_Caesar/pont}{Jean-Christophe Benoist, CC BY 2.5, \url{https://commons.wikimedia.org/wiki/File:Pont-du-gard.jpg}}
 \begin{monthCalendar}{\nextyear}{08}
+  %\oneDayEvent{2027-08-08}{Internationaler Tag der Katze}{World Cat Day}
+  \oneDayEvent{2027-08-09}{Tag der Bücherfreunde}{Book Lovers Day}
+  %\oneDayEvent{2027-08-15}{Internationaler Tag des Apostrophs}{International Apostrophe Day}
+  \event{2027-08-21}{2027-08-28}{%
+    \selectlang{ConTeXt meeting, Rumein, Schweiz}{ConTeXt meeting, Rumein, Switzerland}
+  }
+  %\oneDayEvent{2027-08-26}{Internationale Hundetag}{International Dog Day}
+  \oneDayEvent{2027-08-30}{Frankenstein-Tag}{Frankenstein Day}
+  \begin{scope}[on background layer]
+    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-23)(cdCal-9-2027-08-28)] {};
+    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-22)] {};  
+    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-28)] {};    
+  \end{scope}%
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Victor Hess]{\textwidth}{./include/9_Hess/victor}{Eva Fessler, University of Innsbruck, CC BY 4.0, \url{https://commons.wikimedia.org/wiki/File:20251022_Hesshuette_mit_teleskop.jpg}}
 \begin{monthCalendar}{\nextyear}{09}
+  \oneDayEvent{2027-09-08}{Weltalphabetisierungstag}{International Literacy Day}
+  \oneDayEvent{2027-09-09}{Teddybärtag}{Teddy Bear Day}
+%  \event{2027-09-17}{2027-09-18}{%
+%    \selectlang{Dante Herbstagung, TU Innsbruck, Österreich}{Dante Autumn Meeting, Innsbruck, Austria}
+%  }
+  \oneDayEvent{2027-09-19}{Sprich-wie-ein-Pirat-Tag}{International Talk Like a Pirate Day}
+  \oneDayEvent{2027-09-22}{Hobbit-Tag}{Hobbit Day}
+%  \begin{scope}[on background layer]
+%    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-10-2027-09-17)(cdCal-10-2027-09-18)] {};
+%  \end{scope}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Florence Nightingale]{\textwidth}{./include/10_Nightingale/Florence}{Pere Romero Alonso, \url{https://www.pexels.com/photo/white-bed-in-a-white-room-9352088}}
 \begin{monthCalendar}{\nextyear}{10}
+  \oneDayEvent{2027-10-08}{Welttag der Buchhandlungen}{World Bookstore Day}
+  \oneDayEvent{2027-10-14}{Nimm-Deinen-Teddybär-mit-zur-Arbeit-Tag}{Bring your Teddy Bear to work Day}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[William Shakespeare]{\textwidth}{./include/11_Shakespeare/globe}{Daniel, CC BY 2.0, \url{https://www.flickr.com/photos/57511216@N04/39593782581/}}
 \begin{monthCalendar}{\nextyear}{11}
+  \oneDayEvent{2027-11-02}{Krümelmonster-Tag}{Cookie Monster Day}
+  \oneDayEvent{2027-11-07}{Umarme-einen-Bären-Tag}{Hug a Bear Day}
+  \oneDayEvent{2027-11-18}{Geburtstag Mickey Mouse}{Mickey Mouse Day}
 \end{monthCalendar}
 
-\illustration[Quack]{\textwidth,page=1}{example-image-duck}
+\illustration[Josephine Baker]{\textwidth}{./include/12_Baker/baker}{Cottonbro studio, \url{https://www.pexels.com/photo/man-and-woman-standing-behind-a-red-curtain-6899771/}}
 \begin{monthCalendar}{\nextyear}{12}
+  \oneDayEvent{2027-12-08}{Gib-vor-ein-Zeitreisender-zu-sein-Tag}{Pretend to be a Time Traveler Day}
+  \oneDayEvent{2027-12-10}{Tag der Menschenrechte}{Human Rights Day}
 \end{monthCalendar}
 
 \end{document}
