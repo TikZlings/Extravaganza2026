@@ -8,7 +8,7 @@
 
 \begin{document}
 
-\begin{frame}<1,50,100,150,200,250,300,350,400,450,500>
+\begin{frame}<1-500>%<1,50,100,150,200,250,300,350,400,450,500>
   \begin{tikzpicture}[
     remember picture,
     overlay
@@ -23,9 +23,17 @@
     \node[
         xshift={\insertoverlaynumber*1.1},
         scale={(550-\insertoverlaynumber)/500*0.95},
-    ] at (-3,2) {
+    ] (p) at (-3,2) {
         \includegraphics[scale=0.75]{duck-in-plane.pdf}
     };
+
+    \coordinate (q) at ([shift={(20pt,22.5pt)}]p) ;
+    \draw<145-150>[white, thick, rotate=-30]
+        (q) +(-5pt,0) -- +(5pt,0)
+        (q) +(0,-5pt) -- +(0,5pt) ;
+    \draw<100>[white, rotate={-30+45}]
+        (q) +(-2.5pt,0) -- +(2.5pt,0)
+        (q) +(0,-2.5pt) -- +(0,2.5pt) ;
 
     \node[
         xshift={\insertoverlaynumber*1.2},

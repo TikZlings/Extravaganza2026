@@ -14,58 +14,78 @@
 
 \begin{document}
     \begin{hawkdraw}
-        \expanded{
-            \noexpand\fill[color fill={bear body}]
-                \mybearbodyarms ;
+        \fill[color fill={bear body}] {
+            \mybearbodyarms
         }
         
-        \fill[color fill={bear bright}]
-            (0cm,0.7cm) ellipse[radius x={0.35cm}, radius y={0.4cm}];
+        \fill[color fill={bear bright}] {
+            (0cm,0.7cm) ellipse[radius x={0.35cm}, radius y={0.4cm}]
+        }
             
-        \fill[color fill={bear body}]
+        \fill[color fill={bear body}] {
             (0.375cm,1.95cm) circle[radius={0.15cm}]
-            (-0.375cm,1.95cm) circle[radius={0.15cm}];
-       \fill[color fill={bear bright}]
+            (-0.375cm,1.95cm) circle[radius={0.15cm}]
+        }
+        \fill[color fill={bear bright}] {
             (0.375cm,1.95cm) circle[radius={0.1cm}]
-            (-0.375cm,1.95cm) circle[radius={0.1cm}];
-        \fill[color fill={bear body}]
-            (0cm,1.55cm) circle[radius={0.5cm}];
+            (-0.375cm,1.95cm) circle[radius={0.1cm}]
+        }
+        \fill[color fill={bear body}] {
+            (0cm,1.55cm) circle[radius={0.5cm}]
+        }
         
-        \fill[color fill={bear bright}]
-            (0cm,1.4cm) ellipse[radius x={0.28cm}, radius y={0.2cm}];
-        \fill[color fill={bear bright!60!red}]
-            (0cm,1.5cm) ellipse[radius x={0.15cm}, radius y={0.08cm}];
+        \fill[color fill={bear bright}] {
+            (0cm,1.4cm) ellipse[radius x={0.28cm}, radius y={0.2cm}]
+        }
+        \fill[color fill={bear bright!60!red}] {
+            (0cm,1.5cm) ellipse[radius x={0.15cm}, radius y={0.08cm}]
+        }
     
-        \fill[color fill={bear body!42!black}]
+        \fill[color fill={bear body!42!black}] {
             (-0.155cm,1.7cm) circle[radius={0.05cm}]
-            (0.155cm,1.7cm) circle[radius={0.05cm}];
+            (0.155cm,1.7cm) circle[radius={0.05cm}]
+        }
     
-        \stroke[color stroke={bear body!42!black}, line width=0.4pt]
-            (0.145cm,1.38cm) arc[angle start={-20}, angle end={-160}, radius={0.16cm}];
+        \stroke[color stroke={bear body!42!black}, line width=0.4pt] {
+            (0.145cm,1.38cm) arc[angle start={-20}, angle end={-160}, radius={0.16cm}]
+        }
     
-        \fill[color fill={bear body}]
+        \fill[color fill={bear body}] {
             (0.425cm,0.3cm) circle[radius={0.28cm}]
-            (-0.425cm,0.3cm) circle[radius={0.28cm}];
-        \fill[color fill={bear bright}]
+            (-0.425cm,0.3cm) circle[radius={0.28cm}]
+        }
+        \fill[color fill={bear bright}] {
             (0.425cm,0.3cm) circle[radius={0.17cm}]
-            (-0.425cm,0.3cm) circle[radius={0.17cm}];
+            (-0.425cm,0.3cm) circle[radius={0.17cm}]
+        }
     
         \begin{scope}
-            \clip (0cm,1.55cm) circle[radius={0.53cm}]
-                (-1cm,0cm) |- (1cm,2.125cm) |- (-1cm,0cm) !;
-            \clip (0.425cm,0.3cm) circle[radius={0.28cm}]
-                (-1cm,0cm) |- (1cm,2.125cm) |- (-1cm,0cm) !;
-            \clip (-0.425cm,0.3cm) circle[radius={0.28cm}]
-                (-1cm,0cm) |- (1cm,2.125cm) |- (-1cm,0cm) !;
-            \clip (-1cm,0.6cm) -- (-0.55cm,0.6cm) -- (-1.5cm,1.6cm)
-                (-1cm,0cm) |- (1cm,2.125cm) |- (-1cm,0cm) !;
-            \clip (1cm,0.6cm) -- (0.55cm,0.6cm) -- (1.5cm,1.6cm)
-                (1cm,0cm) |- (-1cm,2.125cm) |- (1cm,0cm) !;
-            \clip (-1cm,0.5cm) rectangle[corner={(1cm,1.2cm)}];
+            \clip{
+                (0cm,1.55cm) circle[radius={0.53cm}]
+                (-1cm,0cm) |- (1cm,2.125cm) |- (-1cm,0cm) !
+            }
+            \clip{
+                (0.425cm,0.3cm) circle[radius={0.28cm}]
+                (-1cm,0cm) |- (1cm,2.125cm) |- (-1cm,0cm) !
+            }
+            \clip{
+                (-0.425cm,0.3cm) circle[radius={0.28cm}]
+                (-1cm,0cm) |- (1cm,2.125cm) |- (-1cm,0cm) !
+            }
+            \clip{
+                (-1cm,0.6cm) -- (-0.55cm,0.6cm) -- (-1.5cm,1.6cm)
+                (-1cm,0cm) |- (1cm,2.125cm) |- (-1cm,0cm) !
+            }
+            \clip{
+                (1cm,0.6cm) -- (0.55cm,0.6cm) -- (1.5cm,1.6cm)
+                (1cm,0cm) |- (-1cm,2.125cm) |- (1cm,0cm) !
+            }
+            \clip{
+                (-1cm,0.5cm) rectangle[corner={(1cm,1.2cm)}]
+            }
     
-            \expanded{
-                \noexpand\path[shading={conic}, shading colors={red,blue,green}]
-                    \mybearbodyarms ;
+            \path[shading={conic}, shading colors={red,blue,green}] {
+                \mybearbodyarms
             }
         \end{scope}
     \end{hawkdraw}
