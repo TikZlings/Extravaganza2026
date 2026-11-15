@@ -15,15 +15,29 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 (The design was modified from LianTze Lim's fantastic calendar template  https://tex.my/category/calendar/ which made creating this calendar really easy.)
 
-<!-- ## Prologue
+## Jasper
 
-<img align="right" src="./samcarter/globe/globe.png" height="100">
+<img align="right" src="./jasperhabicht/jasper/jasper.png" height="100">
 
-- Sound: "As You Like It" by William Shakespeare,
-  Read by Benedict Cumberbatch,
-  0:00-???,
-  https://www.youtube.com/watch?v=0178jo7Mka0
+- Sound: Phil Harris, Bruce Reitherman - The Bare Necessities (From "The Jungle Book"/Sing-Along),
+  0:00-0:19,
+  https://www.youtube.com/watch?v=6BH-Rxd-NBo
+  
+- Image: https://unsplash.com/de/fotos/baren-spazieren-im-wald-qA8TSE-0BoU 
+  (license https://unsplash.com/de/lizenz)
 
-- Image: https://commons.wikimedia.org/wiki/File:Shakespeare's_Globe_(39593782581).jpg
+- Source Code: [./jasperhabicht/jasper/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/jasper/)
 
-- Source Code: [./samcarter/globe/](https://github.com/TikZlings/Extravaganza2025/tree/main/samcarter/globe/) -->
+## Plane
+
+<img align="right" src="./jasperhabicht/plane/plane.png" height="100">
+
+- Sound: Harold Faltermeyer & Steve Stevens - Top Gun Anthem,
+  1:25-1:40,
+  https://www.youtube.com/watch?v=wpvAKF00VNI
+  
+- Image: https://unsplash.com/de/fotos/ein-sandstrand-mit-wellen-die-ans-ufer-kommen-4Ute18PFivs
+  (license https://unsplash.com/de/lizenz)
+
+- Source Code: [./jasperhabicht/plane/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/plane/)
+
