@@ -16,15 +16,15 @@
 
     \node[
         xshift={\insertoverlaynumber*-0.1},
-    ] at (current page.center) {
-        \includegraphics[scale=0.15]{ronin-4Ute18PFivs-unsplash.jpg}
+    ] at (current page.center) {%
+        \includegraphics[scale=0.15]{ronin-4Ute18PFivs-unsplash.jpg}%
     };
 
     \node[
         xshift={\insertoverlaynumber*1.1},
         scale={(550-\insertoverlaynumber)/500*0.95},
-    ] (p) at (-3,2) {
-        \includegraphics[scale=0.75]{duck-in-plane.pdf}
+    ] (p) at (-3,2) {%
+        \includegraphics[scale=0.75]{duck-in-plane.pdf}%
     };
 
     \coordinate (q) at ([shift={(20pt,22.5pt)}]p) ;
@@ -38,15 +38,15 @@
     \node[
         xshift={\insertoverlaynumber*1.2},
         scale={(550-\insertoverlaynumber)/500*0.95},
-    ] at (-8,1.75) {
-        \includegraphics[scale=0.75]{duck-in-plane.pdf}
+    ] at (-8,1.75) {%
+        \includegraphics[scale=0.75]{duck-in-plane.pdf}%
     };
 
     \node[
         xshift={\insertoverlaynumber*1.5},
         scale={(550-\insertoverlaynumber)/500*0.95},
-    ] at (-12,2.75) {
-        \includegraphics[scale=0.75]{duck-in-plane.pdf}
+    ] at (-12,2.75) {%
+        \includegraphics[scale=0.75]{duck-in-plane.pdf}%
     };
 
     % credit for background image

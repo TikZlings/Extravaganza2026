@@ -25,8 +25,8 @@
     overlay
   ]
   
-    \node[yshift={2.125cm}] at (current page.center) {
-        \includegraphics[scale=0.125]{sneha-chandrashekar-qA8TSE-0BoU-unsplash.jpg}
+    \node[yshift={2.125cm}] at (current page.center) {%
+        \includegraphics[scale=0.125]{sneha-chandrashekar-qA8TSE-0BoU-unsplash.jpg}%
     };
 
     \begin{scope}[rotate={-2.5}, transform shape]
@@ -41,40 +41,41 @@
             };
         \draw[brown!50!black, line width=3.5pt] (sign.south) -- +(0,-1cm);
     \end{scope}
+
     \node<80->[
         rotate={5*\flipornot{\insertoverlaynumber}}
-    ] at (0.75,-2.75) {
-        \includegraphics[scale=0.75]{bear-happy.pdf}
+    ] at (0.75,-2.75) {%
+        \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
 
     \node<160->[
         rotate={5*\flipornot{\insertoverlaynumber}}
-    ] at (2.25,-3) {
-        \includegraphics[scale=0.75]{bear-happy.pdf}
+    ] at (2.25,-3) {%
+        \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
 
     \node<240->[
         rotate={5*\flipornot{\insertoverlaynumber}}
-    ] at (9.75,-3) {
-        \includegraphics[scale=0.75]{bear-happy.pdf}
+    ] at (9.75,-3) {%
+        \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
     
     \node<320->[
         rotate={5*\flipornot{\insertoverlaynumber}}
-    ] at (11.5,-3.5) {
-        \includegraphics[scale=0.75]{bear-happy.pdf}
+    ] at (11.5,-3.5) {%
+        \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
 
     \node<400->[
         rotate={5*\flipornot{\insertoverlaynumber}}
-    ] at (13.5,-2.75) {
-        \includegraphics[scale=0.75]{bear-happy.pdf}
+    ] at (13.5,-2.75) {%
+        \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
 
     % parcels
     \foreach \x/\y in {2/3,5/2,1/6,7/4,10/5,11/3.5,13/7} {
-        \node[yshift={\insertoverlaynumber*-0.5-2cm}] at (\x,{\y+5}) {
-            \includegraphics[scale=0.125]{christmas-parcel.pdf}
+        \node[yshift={\insertoverlaynumber*-0.5-2cm}] at (\x,{\y+5}) {%
+            \includegraphics[scale=0.125]{christmas-parcel.pdf}%
         };
     }
 
@@ -89,8 +90,8 @@
         at (current page.center) {};
     \node<-75>[
         opacity={min(1,(75-\insertoverlaynumber)/5)}
-    ] at (current page.center) {
-        \includegraphics[scale={0.225}]{jasper.jpeg}
+    ] at (current page.center) {%
+        \includegraphics[scale={0.225}]{jasper.jpeg}%
     };
 
 \end{tikzpicture}
