@@ -42,38 +42,38 @@
         \draw[brown!50!black, line width=3.5pt] (sign.south) -- +(0,-1cm);
     \end{scope}
 
-    \node<80->[
+    \node<125->[
         rotate={5*\flipornot{\insertoverlaynumber}}
     ] at (0.75,-2.75) {%
         \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
 
-    \node<160->[
+    \node<200->[
         rotate={5*\flipornot{\insertoverlaynumber}}
     ] at (2.25,-3) {%
         \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
 
-    \node<240->[
+    \node<275->[
         rotate={5*\flipornot{\insertoverlaynumber}}
     ] at (9.75,-3) {%
         \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
     
-    \node<320->[
+    \node<350->[
         rotate={5*\flipornot{\insertoverlaynumber}}
     ] at (11.5,-3.5) {%
         \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
 
-    \node<400->[
+    \node<425->[
         rotate={5*\flipornot{\insertoverlaynumber}}
     ] at (13.5,-2.75) {%
         \includegraphics[scale=0.75]{bear-happy.pdf}%
     };
 
     % parcels
-    \foreach \x/\y in {2/3,5/2,1/6,7/4,10/5,11/3.5,13/7} {
+    \foreach \x/\y in {2/3.5,5/2.5,1/7,7/5,10/6,11/4,13/8} {
         \node[yshift={\insertoverlaynumber*-0.5-2cm}] at (\x,{\y+5}) {%
             \includegraphics[scale=0.125]{christmas-parcel.pdf}%
         };
@@ -84,12 +84,12 @@
         {Image source: \url{https://unsplash.com/de/fotos/baren-spazieren-im-wald-qA8TSE-0BoU} (by Sneha Chandrashekar, Unsplash Licence)};
 
     % intro overlay
-    \node<-75>[
+    \node<-120>[
         text width=\paperwidth, text height=\paperheight, fill=white,
-        opacity={min(0.75,0.75*(75-\insertoverlaynumber)/5)}] 
+        opacity={min(0.75,0.75*(120-\insertoverlaynumber)/10)}] 
         at (current page.center) {};
-    \node<-75>[
-        opacity={min(1,(75-\insertoverlaynumber)/5)}
+    \node<-120>[
+        opacity={min(1,(120-\insertoverlaynumber)/10)}
     ] at (current page.center) {%
         \includegraphics[scale={0.225}]{jasper.jpeg}%
     };
