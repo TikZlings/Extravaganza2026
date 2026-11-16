@@ -3,7 +3,6 @@ Print: https://www.mein-druckservice.de/monatskalender-13-blatt-(12-monate-+-dec
 
 # ToDo
 
-- check date bachotex
 - check date innsbruck
 
 # 0 Dante
