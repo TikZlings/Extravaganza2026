@@ -59,7 +59,9 @@
   monthTitleOptions/.append style={text=titlescolour},
   every calendar/.append style={day yshift=1.9em},
   page/.style={},
-  default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20}
+  default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20},
+  meeting mark/.style={circle,inner sep=0.6em,fill=red!60!black!20},
+  fit style/.style={rounded corners=18pt,fill=red!60!black!20,inner ysep=-1.25ex,inner xsep=-1.7ex}
 }
 
 \renewcommand{\illustration}[4][]{%
@@ -161,28 +163,28 @@
 
 \illustration[\selectlang{Der Schneider von Ulm}{The Tailor of Ulm}]{\textwidth}{./include/4_Ulm/ulm}{Daniel, \url{https://www.pexels.com/photo/houses-and-buildings-beside-a-body-of-water-6853153}}
 \begin{monthCalendar}{\nextyear}{04}
-  \event{2027-04-07}{2027-04-10}{%
+  \event[mark style=meeting mark]{2027-04-07}{2027-04-10}{%
     \selectlang{Dante Frühjahrstagung, Universität Ulm}{Dante Spring Meeting, Ulm, Germany}
   }
   \oneDayEvent{2027-04-14}{Gründungstag Dante e.V.}{Birthday Dante e.V.\ (German \TeX\ user group)}
-  \event{2027-04-22}{2027-04-23}{GuIT Meeting, Fisciano, Salerno, \selectlang{Italien}{Italy}}
+  \event[mark style=meeting mark]{2027-04-22}{2027-04-23}{GuIT Meeting, Fisciano, Salerno, \selectlang{Italien}{Italy}}
   \oneDayEvent{2027-04-23}{Welttag des Buches}{World Book and Copyright Day}
 %  \oneDayEvent{2027-04-27}{Tag des Morsecodes}{National Morse Code Day}
   % https://infosec.exchange/@TeXUsersGroup@techhub.social/117622651922807537
-  \event{2027-04-28}{2027-05-02}{BachoTEX, Bachotek, \selectlang{Polen}{Poland}}
+  \event[mark style=meeting mark]{2027-04-28}{2027-05-02}{BachoTEX, Bachotek, \selectlang{Polen}{Poland}}
   \begin{scope}[on background layer]
-    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-5-2027-04-07)(cdCal-5-2027-04-10)] {};
-    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-5-2027-04-22)(cdCal-5-2027-04-23)] {};  
-    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-5-2027-04-28)(cdCal-5-2027-04-30)] {};        
+    \node [fit style, fit=(cdCal-5-2027-04-07)(cdCal-5-2027-04-10)] {};
+    \node [fit style, fit=(cdCal-5-2027-04-22)(cdCal-5-2027-04-23)] {};  
+    \node [fit style, fit=(cdCal-5-2027-04-28)(cdCal-5-2027-04-30)] {};        
   \end{scope}%
 \end{monthCalendar}
 
 \illustration[Giacomo Casanova]{\textwidth}{./include/5_Casanova/Casanova}{Maurizio Fecchio, \url{https://www.pexels.com/photo/dramatic-evening-at-st-mark-s-square-venice-37157694/}}
 \begin{monthCalendar}{\nextyear}{05}
   % https://infosec.exchange/@TeXUsersGroup@techhub.social/117622651922807537
-  \event{2027-04-28}{2027-05-02}{BachoTEX, Bachotek, \selectlang{Polen}{Poland}}
+  \event[mark style=meeting mark]{2027-04-28}{2027-05-02}{BachoTEX, Bachotek, \selectlang{Polen}{Poland}}
   \begin{scope}[on background layer]
-    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-6-2027-05-01)(cdCal-6-2027-05-02)] {};        
+    \node [fit style, fit=(cdCal-6-2027-05-01)(cdCal-6-2027-05-02)] {};        
   \end{scope}%
   \oneDayEvent{2027-05-22}{Sherlock-Holmes-Tag}{International Sherlock Holmes Day}
   \oneDayEvent{2027-05-25}{Handtuchtag}{Towel Day}
@@ -205,15 +207,15 @@
   %\oneDayEvent{2027-08-08}{Internationaler Tag der Katze}{World Cat Day}
   \oneDayEvent{2027-08-09}{Tag der Bücherfreunde}{Book Lovers Day}
   %\oneDayEvent{2027-08-15}{Internationaler Tag des Apostrophs}{International Apostrophe Day}
-  \event{2027-08-21}{2027-08-28}{%
+  \event[mark style=meeting mark]{2027-08-21}{2027-08-28}{%
     \selectlang{ConTeXt meeting, Rumein, Schweiz}{ConTeXt meeting, Rumein, Switzerland}
   }
   %\oneDayEvent{2027-08-26}{Internationale Hundetag}{International Dog Day}
   \oneDayEvent{2027-08-30}{Frankenstein-Tag}{Frankenstein Day}
   \begin{scope}[on background layer]
-    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-23)(cdCal-9-2027-08-28)] {};
-    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-22)] {};  
-    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-28)] {};    
+    \node [fit style, fit=(cdCal-9-2027-08-23)(cdCal-9-2027-08-28)] {};
+    \node [fit style, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-22)] {};  
+    \node [fit style, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-28)] {};    
   \end{scope}%
 \end{monthCalendar}
 
@@ -221,13 +223,13 @@
 \begin{monthCalendar}{\nextyear}{09}
   \oneDayEvent{2027-09-08}{Weltalphabetisierungstag}{International Literacy Day}
   \oneDayEvent{2027-09-09}{Teddybärtag}{Teddy Bear Day}
-%  \event{2027-09-17}{2027-09-18}{%
+%  \event[mark style=meeting mark]{2027-09-17}{2027-09-18}{%
 %    \selectlang{Dante Herbstagung, TU Innsbruck, Österreich}{Dante Autumn Meeting, Innsbruck, Austria}
 %  }
   \oneDayEvent{2027-09-19}{Sprich-wie-ein-Pirat-Tag}{International Talk Like a Pirate Day}
   \oneDayEvent{2027-09-22}{Hobbit-Tag}{Hobbit Day}
 %  \begin{scope}[on background layer]
-%    \node [rounded corners=18pt,fill=titlescolour!20,inner ysep=-1.25ex,inner xsep=-1.7ex, fit=(cdCal-10-2027-09-17)(cdCal-10-2027-09-18)] {};
+%    \node [fit style, fit=(cdCal-10-2027-09-17)(cdCal-10-2027-09-18)] {};
 %  \end{scope}
 \end{monthCalendar}
 
