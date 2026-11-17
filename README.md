@@ -41,3 +41,12 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 - Source Code: [./jasperhabicht/plane/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/plane/)
 
+## Deep Down
+
+<img align="right" src="./carlatex/DeepDown/DeepDown.png" height="100">
+
+- Sound: Beatles - Yellow Submarine,
+  0:38-0:53,
+  https://www.youtube.com/watch?v=m2uTFF_3MaA
+
+- Source Code: [./carlatex/DeepDown/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/DeepDown/)
