@@ -16,19 +16,14 @@
 \setcounter{maxstep}{500}
 \newcounter{midstep}
 \setcounter{midstep}{250}
-\newcounter{mystep}
-\newcommand{\mygrade}{15}
-\newcommand{\mypage}{1}
+\newcommand{\myimagepage}{1}
 \newcommand{\setstep}{%
-\renewcommand{\mygrade}{-15}
-\renewcommand{\mypage}{2}
-\ifnum \intmodnn{\thepage}{2} = 1
-  \setcounter{mystep}{0}
-  \renewcommand{\mygrade}{15}
-	\renewcommand{\mypage}{1}
-\fi%
-\stepcounter{mystep}%
-}
+	\ifnum \intmodnn{\thepage}{20}<10
+		\renewcommand{\myimagepage}{1}%
+	\else%		
+		\renewcommand{\myimagepage}{2}%
+	\fi%
+	}
 
 % trick taken from https://topanswers.xyz/tex?q=1989
 \tikzset{
@@ -74,7 +69,7 @@
   \setstep
   \begin{tikzpicture}[remember picture, overlay]
 	  \node[anchor=south] at (12.5,-4.85)
-			{\includegraphics[height=2.3cm,page=\mypage]{anemone}};
+			{\includegraphics[height=2.3cm,page=\myimagepage]{anemone}};
 	  \ifnum\thepage<\themidstep
 			\path[decfirst={lionfish}{2}, postaction=decorate] (4, -2) 
 	  		-- (12, -2);
@@ -111,6 +106,7 @@
 			(4,0)   sin
 			(3,1)   cos
 			(2,-2);
+		\node[font=\LARGE, red] {\intmodnn{\thepage}{20}};
   \end{tikzpicture}
   \pause[\themaxstep]
 \end{frame}%
