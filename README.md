@@ -50,3 +50,16 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
   https://www.youtube.com/watch?v=m2uTFF_3MaA
 
 - Source Code: [./carlatex/DeepDown/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/DeepDown/)
+
+## SilentNight
+
+<img align="right" src="./carlatex/SilentNight/SilentNight.png" height="100">
+
+- Sound: Tom Waits - Silent night,
+  0:07-0:34,
+  https://www.youtube.com/watch?v=KYRPhH60MRQ
+  
+- Image: https://pixabay.com/photos/christmas-nativity-scene-crib-2914850/
+  (license https://pixabay.com/service/license-summary/)
+
+- Source Code: [./carlatex/SilentNight/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/SilentNight/)
