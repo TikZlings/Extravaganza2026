@@ -1,0 +1,57 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikzlings}
+\usetikzlibrary{decorations.markings}
+\newcounter{maxstep}
+\setcounter{maxstep}{500}
+
+% Copied from samcarter's "lion" in Extravaganza 2024
+\usepackage{xfp}
+\ExplSyntaxOn
+\let\intmodnn\int_mod:nn
+\ExplSyntaxOff
+\newcommand{\myimagepage}{1}
+\newcommand{\setstep}{%
+	\ifnum \intmodnn{\thepage}{20}<10
+		\renewcommand{\myimagepage}{1}%
+	\else%		
+		\renewcommand{\myimagepage}{2}%
+	\fi%
+	}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{background canvas}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[fill=blue!21!black, minimum width=\paperwidth, align=center, 
+			anchor=south, inner sep=0pt] at (current page.south) 
+			{\includegraphics[height=\paperheight]{garten-gg-christmas-2914850_1280}};
+  \end{tikzpicture}%
+	}%
+\graphicspath{{include/}}
+
+% trick taken from https://topanswers.xyz/tex?q=1989
+\tikzset{
+    use page relative coordinates/.style={
+        shift={(current page.south west)},
+        x={(current page.south east)},
+        y={(current page.north west)}
+    },
+}
+
+
+\begin{document}
+\begin{frame}
+  \setstep
+  \begin{tikzpicture}[remember picture, overlay]
+	  % Copied from samcarter's "lion" in Extravaganza 2024
+		\node[rotate=-9*sin(\thepage*7), anchor=south] at (1.5,-4.5)
+			{\includegraphics[height=4cm, page=\myimagepage]{anteater}};
+		\node[anchor=south] at (2.1,-4.4)
+			{\includegraphics[height=2cm]{microphone}};
+    % credit for background image
+    \node[white,text width=.7\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south)
+      {Image source: \url{https://pixabay.com/de/images/download/garten-gg-christmas-2914850_1920.jpg}};
+  \end{tikzpicture}
+  \pause[\themaxstep]
+\end{frame}%
+\end{document}

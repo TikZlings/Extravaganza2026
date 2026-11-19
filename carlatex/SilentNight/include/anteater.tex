@@ -1,0 +1,28 @@
+\documentclass[border=1pt,tikz]{standalone}
+\usepackage{tikzlings}
+\usetikzlibrary{positioning}
+% Particle Man 2019 per sunglasses
+\colorlet{sunglassescolor}{gray!30!black}
+\tikzset{
+  pics/sunglasses/.style={code={
+ 	  \node[circle,fill=sunglassescolor, inner sep=3pt] (a) at (.3,1.7) {};
+    \node[circle,fill=sunglassescolor, inner sep=3pt,
+			right =.07 of a] (b) {};
+		\draw[sunglassescolor, line width=1pt] ([yshift=-1.5pt]a.north) -- ([yshift=-1.5pt]b.north);
+		\draw[sunglassescolor, line width=1pt] ([yshift=-1.5pt]b.50) -- ++(.1,.1);
+		\draw[sunglassescolor, line width=1pt] ([yshift=-1.5pt]a.130) -- ++(-.1,.1);
+    }},
+	}
+
+\begin{document}
+\begin{tikzpicture}
+  \anteater
+	\pic at (-.5,0) {sunglasses};
+\end{tikzpicture}
+\begin{tikzpicture}
+  \anteater
+	\pic at (-.5,0) {sunglasses};
+	\filldraw[pink] (-0.07,1.045) to[out=-30, in=210] (0.07,1.045) 
+		to[out=-100, in=-80] cycle;
+\end{tikzpicture}
+\end{document}
