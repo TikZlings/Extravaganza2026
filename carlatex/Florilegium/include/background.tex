@@ -1,0 +1,36 @@
+% Compile with lualatex
+\documentclass[border=0pt,tikz]{standalone}
+\usetikzlibrary{florilegium}
+
+\begin{document}
+  \begin{tikzpicture}
+    \pic {florilegium plants={plants={1/rose,
+			1/umbellifer, 1/pea}, 
+			size=10cm}};
+		\pic at (5.75,0) 
+		  {florilegium fern={seed=2, 
+			role=%monocot%, 
+			spray%any%role=hero%
+			, size=7cm %width=3cm, 
+			}};
+    \pic at (11.5,0) {florilegium plants={plants={
+			1/eudicot, 1/heath, 1/iris,
+			}, 
+			size=10cm}};
+  \end{tikzpicture}
+\end{document}
+3/fern
+		
+
+
+    \pic at (3.5,0) {florilegium plant={seed=1, role=eudicot, size=12cm, 
+			traits={compound=simple,
+			leafmargin=palmatelobed}}};
+		\pic at (3,0) {florilegium flower={seed=7, role=hero, size=2.6cm}};
+    \pic at (5.2,9.6) {florilegium visitor={seed=3, role=butterfly, size=2.6cm}};
+\begin{tikzpicture}
+\pic at (3,-1.3) {florilegium leaf={seed=7, role=hero, size=3.4cm}};
+\pic at (6,-1.3) {florilegium inflorescence={seed=20, role=heath, scale=1.3}};
+\pic at (10,0) {florilegium visitor={seed=3, role=butterfly, size=3cm}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth
+	%height=\paperheight
+	]{background}}
+\graphicspath{{include/}}
+
+% Copied from samcarter's "lion" in Extravaganza 2024
+\usepackage{xfp}
+\ExplSyntaxOn
+\let\intmodnn\int_mod:nn
+\ExplSyntaxOff
+
+\newcounter{maxstep}
+\setcounter{maxstep}{500}
+\newcounter{midstep}
+\setcounter{midstep}{250}
+\newcommand{\myimagepage}{1}
+\newcommand{\setstep}{%
+	\ifnum \intmodnn{\thepage}{20}<10
+		\renewcommand{\myimagepage}{1}%
+	\else%		
+		\renewcommand{\myimagepage}{2}%
+	\fi%
+	}
+
+% trick taken from https://topanswers.xyz/tex?q=19989
+\tikzset{
+    use page relative coordinates/.style={
+        shift={(current page.south west)},
+        x={(current page.south east)},
+        y={(current page.north west)}
+    },
+    duckoration/.style n args={3}{
+      decoration={
+        markings,  
+        mark=at position {\thepage/(\themaxstep+1)} 
+			  with {
+				  \node[anchor=center,rotate=#3]
+					  {\includegraphics[height=#2 cm]{#1}};
+				}
+			}
+    },
+    decfirst/.style 2 args={
+      decoration={
+        markings,  
+        mark=at position {\thepage/\themidstep} 
+			  with {
+				  \node[anchor=center]
+					  {\includegraphics[height=#2 cm, page=1]{#1}};
+				}
+			}
+    },
+   decsecond/.style 2 args={
+      decoration={
+        markings,  
+        mark=at position {(\thepage-\themidstep)/(\themaxstep-\themidstep+1)} 
+			  with {
+				  \node[anchor=center]
+					  {\includegraphics[height=#2 cm, page=2]{#1}};
+				}
+			}
+    },
+	}
+
+\begin{document}
+\begin{frame}
+  \setstep
+  \begin{tikzpicture}[remember picture, overlay]
+		\path[duckoration={dragonfly}{1}{-80}, postaction=decorate]  
+			(3,1.5) to[bend left]	(7.5,2);
+		\path[duckoration={moth}{1}{45}, postaction=decorate]  
+			(9,-0.5) to[out=90, in=90]	(4.5,-1);
+		\node[rotate=-9*sin(\thepage*7), anchor=south] at (5,-5.1)
+			{\includegraphics[height=2cm]{bug}};
+ 	  \path[duckoration={bee}{2.2}{45}, postaction=decorate]  
+			(13,-1) cos
+			(12,0)  sin
+			(11,1)  cos
+			(10,-1)  sin
+			(9,-1.5)  cos
+			(7,-2)  sin
+			(5,-1.5)  cos
+			(4,0)   sin
+			(3,1)   cos
+			(2,-2);
+ \end{tikzpicture}
+  \pause[\themaxstep]
+\end{frame}%
+\end{document}
