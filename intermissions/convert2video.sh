@@ -81,9 +81,9 @@ pdftoppm -png -r 150 -progress -singlefile extravaganza-titlepage.pdf icon_large
 repeatconvert title "./extravaganza-titlepage.pdf" 101
 convert2video plane "Plane"
 convert2video jasper "Jasper"
-# convert2video flower-field "A Nature Lover"
-# convert2video StormyWeather "Stormy Weather"
-# convert2video Lumberjack "Lumberjack"
+convert2video DeepDown "DeepDown"
+convert2video SilentNight "SilentNight"
+convert2video Florilegium "Florilegium"
 # convert2video mirage "A Mirage"
 # convert2video commercial "Commercial Break"
 # convert2video HappyChristmas "Happy Christmas"
