@@ -61,7 +61,8 @@
   page/.style={},
   default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20},
   meeting mark/.style={circle,inner sep=0.6em,fill=red!60!black!20},
-  fit style/.style={rounded corners=18pt,fill=red!60!black!20,inner ysep=-1.25ex,inner xsep=-1.7ex}
+  fit style/.style={rounded corners=18pt,fill=red!60!black!20,inner ysep=-1.25ex,inner xsep=-1.7ex},
+  minifit style/.style={fill=red!60!black!20,rounded corners=8pt,inner ysep=0.05ex,inner xsep=-0.3ex,}
 }
 
 \renewcommand{\illustration}[4][]{%
@@ -160,6 +161,11 @@
   \oneDayEvent{2027-03-14}{Pi Tag}{Pi Day}
   \oneDayEvent{2027-03-25}{Dantedì (italienischer Dante-Gedenktag)}{Dantedì (Italian Dante commemoration day)}
   \oneDayEvent{2027-03-31}{Internationaler Tag der Datensicherung}{World Backup Day}
+  \begin{scope}[on background layer]
+    \node [minifit style, fit=(cdCal-p4-2027-04-07)(cdCal-p4-2027-04-10)] {};  
+    \node [minifit style, fit=(cdCal-p4-2027-04-22)(cdCal-p4-2027-04-23)] {};  
+    \node [minifit style, fit=(cdCal-p4-2027-04-28)(cdCal-p4-2027-04-30)] {};               
+  \end{scope}%  
 \end{monthCalendar}
 
 \illustration[\selectlang{Der Schneider von Ulm}{The Tailor of Ulm}]{\textwidth}{./include/4_Ulm/ulm}{Daniel, \url{https://www.pexels.com/photo/houses-and-buildings-beside-a-body-of-water-6853153}}
@@ -169,14 +175,15 @@
   }
   \oneDayEvent{2027-04-14}{Gründungstag Dante e.V.}{Birthday Dante e.V.\ (German \TeX\ user group)}
   \event[mark style=meeting mark]{2027-04-22}{2027-04-23}{GuIT Meeting, Fisciano, Salerno, \selectlang{Italien}{Italy}}
-  \oneDayEvent{2027-04-23}{Welttag des Buches}{World Book and Copyright Day}
+%  \oneDayEvent{2027-04-23}{Welttag des Buches}{World Book and Copyright Day}
 %  \oneDayEvent{2027-04-27}{Tag des Morsecodes}{National Morse Code Day}
   % https://infosec.exchange/@TeXUsersGroup@techhub.social/117622651922807537
   \event[mark style=meeting mark]{2027-04-28}{2027-05-02}{BachoTEX, Bachotek, \selectlang{Polen}{Poland}}
   \begin{scope}[on background layer]
     \node [fit style, fit=(cdCal-5-2027-04-07)(cdCal-5-2027-04-10)] {};
     \node [fit style, fit=(cdCal-5-2027-04-22)(cdCal-5-2027-04-23)] {};  
-    \node [fit style, fit=(cdCal-5-2027-04-28)(cdCal-5-2027-04-30)] {};        
+    \node [fit style, fit=(cdCal-5-2027-04-28)(cdCal-5-2027-04-30)] {};    
+    \node [minifit style, fit=(cdCal-p5-2027-05-01)(cdCal-p5-2027-05-02)] {};        
   \end{scope}%
 \end{monthCalendar}
 
@@ -185,7 +192,10 @@
   % https://infosec.exchange/@TeXUsersGroup@techhub.social/117622651922807537
   \event[mark style=meeting mark]{2027-04-28}{2027-05-02}{BachoTEX, Bachotek, \selectlang{Polen}{Poland}}
   \begin{scope}[on background layer]
-    \node [fit style, fit=(cdCal-6-2027-05-01)(cdCal-6-2027-05-02)] {};        
+    \node [fit style, fit=(cdCal-6-2027-05-01)(cdCal-6-2027-05-02)] {};       
+    \node [minifit style, fit=(cdCal-p6-2027-04-07)(cdCal-p6-2027-04-10)] {};  
+    \node [minifit style, fit=(cdCal-p6-2027-04-22)(cdCal-p6-2027-04-23)] {};  
+    \node [minifit style, fit=(cdCal-p6-2027-04-28)(cdCal-p6-2027-04-30)] {};       
   \end{scope}%
   \oneDayEvent{2027-05-22}{Sherlock-Holmes-Tag}{International Sherlock Holmes Day}
   \oneDayEvent{2027-05-25}{Handtuchtag}{Towel Day}
@@ -194,17 +204,24 @@
 \illustration[Leonardo da Vinci]{\textwidth}{./include/6_daVinci/davinci}{Jean-Paul Wettstein, \url{https://www.pexels.com/photo/historic-chateau-in-amboise-france-with-blue-sky-31168628}}
 \begin{monthCalendar}{\nextyear}{06}
   \oneDayEvent{2027-06-23}{Internationaler Tag der Schreibmaschine}{Typewriter Day}
+  \begin{scope}[on background layer]
+    \node [minifit style, fit=(cdCal-p7-2027-05-01)(cdCal-p7-2027-05-02)] {};     
+    \node [minifit style, fit=(cdCal-p7-2027-07-20)(cdCal-p7-2027-07-23)] {};         
+  \end{scope}%
 \end{monthCalendar}
 
 \illustration[Marie Curie]{\textwidth}{./include/7_Curie/paris}{Edmondlafoto, \url{https://pixabay.com/photos/paris-montmartre-path-pavement-3193674}}
 \begin{monthCalendar}{\nextyear}{07}
   \oneDayEvent{2027-07-04}{Alice-im-Wunderland-Tag}{Alice in Wonderland Day}
 %  \oneDayEvent{2027-07-20}{Teddybär-Picknick-Tag}{Teddy Bear Picnic Day}
-%  \event[mark style=meeting mark]{2027-07-20}{2027-07-23}{TUG \selectlang{Tagung}{Meeting}, Paris, \selectlang{Frankreich}{France}}
+  \event[mark style=meeting mark]{2027-07-20}{2027-07-23}{TUG \selectlang{Tagung}{Meeting}, Paris, \selectlang{Frankreich}{France}}
   \oneDayEvent{2027-07-30}{Internationaler Tag der Freundschaft}{International Day of Friendship}
-%  \begin{scope}[on background layer]
-%    \node [fit style, fit=(cdCal-8-2027-07-20)(cdCal-8-2027-07-23)] {};  
-%  \end{scope}%  
+  \begin{scope}[on background layer]
+    \node [fit style, fit=(cdCal-8-2027-07-20)(cdCal-8-2027-07-23)] {};  
+    \node [minifit style, fit=(cdCal-p8-2027-08-23)(cdCal-p8-2027-08-28)] {};
+    \node [minifit style, fit=(cdCal-p8-2027-08-21)(cdCal-p8-2027-08-22)] {};  
+    \node [minifit style, fit=(cdCal-p8-2027-08-21)(cdCal-p8-2027-08-28)] {};      
+  \end{scope}%  
 \end{monthCalendar}
 
 \illustration[Julius Caesar]{\textwidth}{./include/8_Caesar/pont}{Jean-Christophe Benoist, CC BY 2.5, \url{https://commons.wikimedia.org/wiki/File:Pont-du-gard.jpg}}
@@ -221,27 +238,39 @@
     \node [fit style, fit=(cdCal-9-2027-08-23)(cdCal-9-2027-08-28)] {};
     \node [fit style, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-22)] {};  
     \node [fit style, fit=(cdCal-9-2027-08-21)(cdCal-9-2027-08-28)] {};    
-  \end{scope}%
+    \node [minifit style, fit=(cdCal-p9-2027-07-20)(cdCal-p9-2027-07-23)] {};   
+    % TODO
+%    \node [minifit style, fit=(cdCal-p9-2027-09-17)(cdCal-p9-2027-09-18)] {};        
+  \end{scope}%  
 \end{monthCalendar}
 
 \illustration[Victor Hess]{\textwidth}{./include/9_Hess/victor}{Eva Fessler, University of Innsbruck, CC BY 4.0, \url{https://commons.wikimedia.org/wiki/File:20251022_Hesshuette_mit_teleskop.jpg}}
 \begin{monthCalendar}{\nextyear}{09}
   \oneDayEvent{2027-09-08}{Weltalphabetisierungstag}{International Literacy Day}
   \oneDayEvent{2027-09-09}{Teddybärtag}{Teddy Bear Day}
+  % TODO
 %  \event[mark style=meeting mark]{2027-09-17}{2027-09-18}{%
 %    \selectlang{Dante Herbstagung, TU Innsbruck, Österreich}{Dante Autumn Meeting, Innsbruck, Austria}
 %  }
   \oneDayEvent{2027-09-19}{Sprich-wie-ein-Pirat-Tag}{International Talk Like a Pirate Day}
   \oneDayEvent{2027-09-22}{Hobbit-Tag}{Hobbit Day}
-%  \begin{scope}[on background layer]
+  \begin{scope}[on background layer]
+    % TODO
 %    \node [fit style, fit=(cdCal-10-2027-09-17)(cdCal-10-2027-09-18)] {};
-%  \end{scope}
+    \node [minifit style, fit=(cdCal-p10-2027-08-23)(cdCal-p10-2027-08-28)] {};
+    \node [minifit style, fit=(cdCal-p10-2027-08-21)(cdCal-p10-2027-08-22)] {};  
+    \node [minifit style, fit=(cdCal-p10-2027-08-21)(cdCal-p10-2027-08-28)] {};      
+  \end{scope}%      
 \end{monthCalendar}
 
 \illustration[Florence Nightingale]{\textwidth}{./include/10_Nightingale/Florence}{Pere Romero Alonso, \url{https://www.pexels.com/photo/white-bed-in-a-white-room-9352088}}
 \begin{monthCalendar}{\nextyear}{10}
   \oneDayEvent{2027-10-08}{Welttag der Buchhandlungen}{World Bookstore Day}
   \oneDayEvent{2027-10-14}{Nimm-Deinen-Teddybär-mit-zur-Arbeit-Tag}{Bring your Teddy Bear to work Day}
+  \begin{scope}[on background layer]
+% TODO
+%    \node [minifit style, fit=(cdCal-p11-2027-09-17)(cdCal-p11-2027-09-18)] {};      
+  \end{scope}%    
 \end{monthCalendar}
 
 \illustration[William Shakespeare]{\textwidth}{./include/11_Shakespeare/globe}{Daniel, CC BY 2.0, \url{https://www.flickr.com/photos/57511216@N04/39593782581/}}
