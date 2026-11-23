@@ -63,3 +63,13 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
   (license https://pixabay.com/service/license-summary/)
 
 - Source Code: [./carlatex/SilentNight/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/SilentNight/)
+
+## Florilegium
+
+<img align="right" src="./carlatex/Florilegium/Florilegium.png" height="100">
+
+- Sound: Katia Svizzero - L'Ape Maia (Sigla 1980)
+  0:45-??,
+  https://www.youtube.com/watch?v=cq2FYGQwcWI
+
+- Source Code: [./carlatex/Florilegium/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/Florilegium/)
