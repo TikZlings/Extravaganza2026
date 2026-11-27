@@ -1,0 +1,129 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikzlings}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{decorations.text,fpu}
+\usepackage{worldflags}
+
+\newcounter{maxstep}
+\setcounter{maxstep}{500}
+\newcounter{midstep}
+\setcounter{midstep}{250}
+
+% Copied from Ulrike's "India" in Extravaganza 2024
+\makeatletter
+\newcommand*{\slideinframe}{\number\beamer@slideinframe}
+\makeatother
+
+% Copied from samcarter's "lion" in Extravaganza 2024
+\usepackage{xfp}
+\ExplSyntaxOn
+\let\intmodnn\int_mod:nn
+\ExplSyntaxOff
+\newcommand{\myimagepage}{1}
+\newcommand{\setstep}{%
+	\ifnum \intmodnn{\thepage}{20}<10
+		\renewcommand{\myimagepage}{1}%
+	\else%		
+		\renewcommand{\myimagepage}{2}%
+	\fi%
+	}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{background canvas}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[fill=white, minimum width=\paperwidth, align=center, 
+			anchor=south, inner sep=0pt] at (current page.south) (tug) 
+			{\includegraphics[height=\paperheight] {TUG2027}};
+%		\draw[red, step=.5cm] (tug.south west) grid (tug.north east);
+  \end{tikzpicture}%
+	}%
+\graphicspath{{include/}}
+
+% trick taken from https://topanswers.xyz/tex?q=1989
+\tikzset{
+    use page relative coordinates/.style={
+        shift={(current page.south west)},
+        x={(current page.south east)},
+        y={(current page.north west)}
+    },
+    duckoration/.style 2 args={
+      decoration={
+        markings,  
+        mark=at position {\thepage/\themaxstep} 
+			  with {
+				  \node[anchor=center]
+					  {\includegraphics[height=#2 cm]{#1}};
+				}
+			}
+    },
+	decfirst/.style 2 args={
+      decoration={
+        markings,  
+        mark=at position {\thepage/\themidstep} 
+			  with {
+				  \node[anchor=center]
+					  {\reflectbox{\includegraphics[height=#2 cm]{#1}}};
+				}
+			}
+    },
+   decsecond/.style 2 args={
+      decoration={
+        markings,  
+        mark=at position {(\thepage-\themidstep)/(\themaxstep-\themidstep+1)} 
+			  with {
+				  \node[anchor=center]
+					  {\includegraphics[height=#2 cm]{#1}};
+				}
+			}
+    },
+}
+
+
+\begin{document}
+\begin{frame}
+  \begin{tikzpicture}[
+      remember picture,
+      overlay
+    ]
+		\node[anchor=south] at (12.8,-5.2)
+			{\includegraphics[height=2cm]{vanDuck}};
+  	\node[anchor=south, rotate=-70.7] at (10.2,.7)
+			{\includegraphics[height=1cm]{ape}};
+		\node[anchor=south, rotate=6] at (6.7,-2.4)
+			{\includegraphics[height=1cm]{tikzlings}};
+		\path[duckoration={sign_duck}{.5}, postaction=decorate] (10.25,-.42) --  (9.4,-.437);
+    \ifnum\thepage<\themidstep
+			\path[decfirst={clip_duck}{.5}, postaction=decorate] (7.3,-2.6) -- (6.9,-2.4);
+			\path[decfirst={clip_duck}{.4}, postaction=decorate] (10.2,-3.1) -- (9.5,-2.9);
+		\else
+			\path[decsecond={clip_duck}{.5}, postaction=decorate] (6.9,-2.4) -- (7.3,-2.6);
+			\path[decsecond={clip_duck}{.4}, postaction=decorate] (9.5,-2.9) -- (10.2,-3.1);
+		\fi
+% Copied from samcarter's "Prague" in Extravaganza 2023
+    \begin{scope}[remember picture,overlay,transform canvas={scale=0.5}]
+      \pgfmathparse{35-\slideinframe/\themaxstep*45}
+      \begin{scope}[xshift=\pgfmathresult cm,yshift=4.5cm]
+        \pgfmathparse{cos(3*\slideinframe)*1.5}
+        \coordinate (a) at (0,0);
+        \coordinate (b) at (3,\pgfmathresult);
+        \coordinate (c) at (6,-\pgfmathresult);
+        \coordinate (d) at (9,0);
+        \draw[thick] ([yshift=1cm]a) -- (-2,0.3) -- ([yshift=-0.4cm]a) -- cycle;
+        \node at (-2,0.3) {\includegraphics[width=3cm]{AirDuck}};
+        \fill[white!90!yellow,draw=black,thick] ([yshift=-0.4cm]a) .. 
+					controls ([yshift=-0.4cm]b) and ([yshift=-0.4cm]c) .. 
+					([yshift=-0.4cm]d) -- ([yshift=1cm]d) .. controls 
+					([yshift=1cm]c) and ([yshift=1cm]b) .. 
+					([yshift=1cm]a) -- ([yshift=-0.4cm]a) ;
+        \path [
+          decorate,
+          decoration={text along path,text align=center,
+						text={|\Huge\bfseries|TUG'27 @ Paris}}
+					] (a) .. controls (b) and (c) .. (d);
+      \end{scope}
+    \end{scope}  
+  \end{tikzpicture}  
+  \pause[\themaxstep]
+\end{frame}%
+\end{document}

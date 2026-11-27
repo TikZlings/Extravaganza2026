@@ -1,0 +1,27 @@
+\documentclass[border=1pt,tikz]{standalone}
+\usepackage{tikzlings}
+\usepackage{worldflags}
+\newcommand{\pathclipped}{(-1.5,1)% node {bbbbbb} 
+	-- (-1.5,2.5)  --
+	(2,2.5) -- (1.7,.5)% node {aaaaaaaa} 
+	to[out=175, in=-15] cycle}
+
+\tikzset{
+    flag/.pic = {
+        \node[scale=.4, rotate=-20, inner sep=0pt] (a) {\worldflag{FR}};
+        \begin{scope}
+            \clip ([yshift=.2cm,xshift=-.3cm]a.north west) --  ([yshift=.2cm,xshift=.1cm]a.north west) -- ([yshift=-1.75cm,xshift=.1cm]a.south west)  -- ([yshift=-1.9cm,xshift=-.3cm]a.south west) -- cycle;           
+            \draw[line width=.1cm,brown] ([yshift=.1cm,xshift=-.13cm]a.north west) -- ([yshift=-1.9cm,xshift=-.13cm]a.south west); 
+         \end{scope}
+    },
+}
+
+\begin{document}
+	\begin{tikzpicture}
+		\clip \pathclipped;
+		\ape
+        \pic[scale=.4, rotate=-20] at (1.05,1.9) {flag};
+	%	\draw[red, step=.1] (-1.5,-1) grid (2,2.5);
+%		\draw \pathclipped;
+	\end{tikzpicture}
+\end{document}
