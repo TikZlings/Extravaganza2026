@@ -74,6 +74,18 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 - Source Code: [./carlatex/Florilegium/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/Florilegium/)
 
+## Paris
+
+<img align="right" src="./carlatex/Paris/Paris.png" height="100">
+
+- Sound: Ça Ira,
+  0:05-0:25,
+  https://www.youtube.com/watch?v=j1YU0fj7VrA
+  
+- Image: https://tug.org/tug2027/TUG2027.png
+
+- Source Code: [./carlatex/Paris/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/Paris/)
+
 --------------------------
 
 
@@ -85,12 +97,7 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 * Background mikegoad-rustic-mormon-row-barn-3864498_1920.jpg
   https://pixabay.com/photos/rustic-mormon-row-barn-barn-grand-3864498/
   
-## 2. Commercial Break
 
-* 0:05-0:25
-* Ça Ira
-* https://www.youtube.com/watch?v=j1YU0fj7VrA
-* Background : tug2027.png https://tug.org/tug2027/
 
 ## 3. Slow Christmas
 * 0:55 - 1:15
