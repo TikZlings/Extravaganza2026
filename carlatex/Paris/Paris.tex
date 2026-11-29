@@ -4,6 +4,14 @@
 \usetikzlibrary{decorations.markings}
 \usetikzlibrary{decorations.text,fpu}
 \usepackage{worldflags}
+\usetikzlibrary{shadings}
+\definecolor{flagblue}{RGB}{0, 85, 164}
+\definecolor{flagred}{RGB}{239, 65, 53}
+\pgfdeclarehorizontalshading{threeband}{100bp}{
+  color(0bp)=(flagblue);
+  color(50bp)=(white);
+  color(100bp)=(flagred)
+}
 
 \newcounter{maxstep}
 \setcounter{maxstep}{500}
@@ -86,19 +94,21 @@
       remember picture,
       overlay
     ]
-		\node[anchor=south] at (12.8,-5.2)
+		\node[anchor=south] at (12.8,-5.1)
 			{\includegraphics[height=2cm]{vanDuck}};
-  	\node[anchor=south, rotate=-70.7] at (10.2,.7)
+		\node[anchor=south] at (0,-4.7)
+			{\reflectbox{\includegraphics[height=1.8cm]{French_duck}}};
+  	\node[anchor=south, rotate=-70.7] at (10.043,.8)
 			{\includegraphics[height=1cm]{ape}};
-		\node[anchor=south, rotate=6] at (6.7,-2.4)
+		\node[anchor=south, rotate=6] at (6.6,-2.29)
 			{\includegraphics[height=1cm]{tikzlings}};
-		\path[duckoration={sign_duck}{.5}, postaction=decorate] (10.25,-.42) --  (9.4,-.437);
+		\path[duckoration={sign_duck}{.5}, postaction=decorate] (10,-.25) --  (9.25,-.267);
     \ifnum\thepage<\themidstep
-			\path[decfirst={clip_duck}{.5}, postaction=decorate] (7.3,-2.6) -- (6.9,-2.4);
-			\path[decfirst={clip_duck}{.4}, postaction=decorate] (10.2,-3.1) -- (9.5,-2.9);
+			\path[decfirst={clip_duck}{.5}, postaction=decorate] (7.2,-2.5) -- (7,-2.3);
+			\path[decfirst={clip_duck}{.4}, postaction=decorate] (10.05,-3) -- (9.45,-2.8);
 		\else
-			\path[decsecond={clip_duck}{.5}, postaction=decorate] (6.9,-2.4) -- (7.3,-2.6);
-			\path[decsecond={clip_duck}{.4}, postaction=decorate] (9.5,-2.9) -- (10.2,-3.1);
+			\path[decsecond={clip_duck}{.5}, postaction=decorate] (7,-2.3) -- (7.2,-2.5);
+			\path[decsecond={clip_duck}{.4}, postaction=decorate] (9.45,-2.8) -- (10.05,-3);
 		\fi
 % Copied from samcarter's "Prague" in Extravaganza 2023
     \begin{scope}[remember picture,overlay,transform canvas={scale=0.5}]
@@ -111,7 +121,8 @@
         \coordinate (d) at (9,0);
         \draw[thick] ([yshift=1cm]a) -- (-2,0.3) -- ([yshift=-0.4cm]a) -- cycle;
         \node at (-2,0.3) {\includegraphics[width=3cm]{AirDuck}};
-        \fill[white!90!yellow,draw=black,thick] ([yshift=-0.4cm]a) .. 
+        \fill[shading=threeband,%green!90!white,
+					draw=black,thick] ([yshift=-0.4cm]a) .. 
 					controls ([yshift=-0.4cm]b) and ([yshift=-0.4cm]c) .. 
 					([yshift=-0.4cm]d) -- ([yshift=1cm]d) .. controls 
 					([yshift=1cm]c) and ([yshift=1cm]b) .. 
@@ -119,7 +130,7 @@
         \path [
           decorate,
           decoration={text along path,text align=center,
-						text={|\Huge\bfseries|TUG'27 @ Paris}}
+						text={|\LARGE\bfseries|du 20 au 23 juillet 2026}}
 					] (a) .. controls (b) and (c) .. (d);
       \end{scope}
     \end{scope}  
