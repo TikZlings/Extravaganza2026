@@ -38,14 +38,14 @@
 \setlength{\CalPageMargin}{0.75cm}
 \dayHeadingStyle{
   font=\sffamily\color{gray!90},
-  yshift=-0.3cm,
+%  yshift=-0.3cm,
 }
 \monthTitleStyle{
   font={\fontsize{48pt}{50pt}\bfseries}, 
   red!50!RedViolet
 }
 \sundayColor{red!60!black}
-\eventStyle{\tiny}
+\eventStyle{\scriptsize}
 \captionStyle{
   align=flush left,
   font={\fontsize{48pt}{50pt}\bfseries\color{red!60!black}}
@@ -57,7 +57,7 @@
 
 \tikzset{
   monthTitleOptions/.append style={text=titlescolour},
-  every calendar/.append style={day yshift=1.9em},
+  every calendar/.append style={day yshift=2.2em},
   page/.style={},
   default mark/.style={circle,inner sep=0.6em,fill=titlescolour!20},
   meeting mark/.style={circle,inner sep=0.6em,fill=red!60!black!20},
@@ -67,7 +67,7 @@
 
 \renewcommand{\illustration}[4][]{%
   \clearpage
-  \vspace*{1cm}%
+  \vspace*{0.5cm}%
   \begin{tikzpicture}
     \node[
       rectangle split, 
@@ -91,6 +91,8 @@
   \iflanguage{german}{#1}{#2}%
 }
 
+\geometry{a4paper}
+
 \begin{document}
 
 \begin{tikzpicture}[remember picture,overlay]
@@ -99,7 +101,7 @@
     font=\fontsize{48}{56}\bfseries\sffamily\scshape,
     text width=.8\paperwidth,
     align=flush center,white
-  ] at ([yshift=9.5cm]current page.center) {\selectlang{Der große Tikzlings Kalender}{The Great Tikzlings Calendar} \nextyear\relax};
+  ] at ([yshift=10.25cm]current page.center) {\selectlang{Der große Tikzlings Kalender}{The Great Tikzlings Calendar} \nextyear\relax};
   \node[
     text width=.93\paperwidth,
     align=flush center,
@@ -110,7 +112,7 @@
     \selectlang{
       Zusammengestellt vom Team der TikZlings Extravaganza. 
       Alle Videos verfügbar unter \url{https://github.com/TikZlings}.
-      Vielen Danke an Lim Lian Tze und die Malaysian LaTeX User Group für die Kalendervorlage. 
+      Vielen Danke an Lim Lian Tze/Malaysian LaTeX User Group für die Kalendervorlage. 
       Alle Angaben ohne Gewähr.
     }{
       Created by the TikZlings Extravaganza Team. 

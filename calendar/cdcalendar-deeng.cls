@@ -447,7 +447,7 @@
       % dayHeadingsOptions/.append style={yshift=0.25em},
       dayHeadingsOptions/.style={font=\sffamily\bfseries,gray!90},
       every day/.append style={align=center,font={\mdseries\sffamily},text width=1.5em},every month/.append style={font=\sffamily\mdseries}}
-    \matrix[row sep=2em,matrix anchor=south east,left=0pt of mainMonthHead.south east,yshift=\CalPageMargin]{%
+    \matrix[row sep=2em,matrix anchor=south east,left=-0.8cm of mainMonthHead.south east,yshift=\CalPageMargin]{%
       \pgfmathsetmacro{\tmpmonth}{int(\number#2-1)}%
       \calendar (cdCal-p\thepage) [dates=#1-\tmpmonth-01 to #1-\tmpmonth-last];\\
       \pgfmathsetmacro{\tmpmonth}{int(\number#2+1)}%
