@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\begin{frame}<1,50,100,150,200,250,300,350,400,450,500>
+\begin{frame}<1-500>%<1,50,100,150,200,250,300,350,400,450,500>
   \begin{tikzpicture}[
     remember picture,
     overlay
@@ -73,7 +73,7 @@
         \foreach \i in {0,...,9} {
             \begin{scope}[
                 xshift={\i*3cm+12cm},
-                yshift={rand*10pt}
+                yshift={sin(360/9*\i+\insertoverlaynumber)*10pt}
             ]
                 \duck[
                     bobblehat=orange!70!black,
