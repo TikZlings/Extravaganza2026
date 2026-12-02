@@ -86,8 +86,20 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 - Source Code: [./carlatex/Paris/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/Paris/)
 
---------------------------
+## Janosch 
 
+<img align="right" src="./jasperhabicht/janosch/janosch.png" height="100">
+
+- Sound: The Day thou gavest...,
+  0:18-0:36,
+  https://www.youtube.com/watch?v=C--rJVb0tV0
+
+- Image: https://commons.wikimedia.org/wiki/File:Janosch_2002-11.jpg
+  (license Dieter Schnöpf, CC BY-SA 3.0)
+
+- Source Code: [./jasperhabicht/janosch/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/janosch/)
+
+--------------------------
 
 # Music + Pictures
 ## 1. Country Folk
@@ -160,9 +172,3 @@ https://pixabay.com/de/photos/bunker-dunkel-untergeschoss-soprum-554239/
 * https://www.youtube.com/watch?v=40Z5cWP4IqQ
 * Background: alanajordan-ai-generated-8474831_1920 (pixabay.com)
 
-## 15. Tribute to Janosch 1931--2026
-* 0:18-0:36
-* The Day thou gavest ...
-* https://www.youtube.com/watch?v=C--rJVb0tV0
-* Background: tribute-janosch.jpeg (Fischer)
-   Foto Janosch: Dieter Schnöpf, CC BY-SA 3.0, via Wikimedia Commons https://commons.wikimedia.org/wiki/File:Janosch_2002-11.jpg
