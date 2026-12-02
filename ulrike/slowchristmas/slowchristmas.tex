@@ -1,0 +1,224 @@
+% !Mode:: "TeX:DE:UTF-8:Main"
+\PassOptionsToPackage{svgnames,x11names}{xcolor}
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikzlings}
+\usetikzlibrary{shapes.geometric,calc}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{background}{}
+\setbeamertemplate{background canvas}{}
+
+\graphicspath{{include/}}
+
+% trick taken from https://topanswers.xyz/tex?q=1989
+\tikzset{
+    use page relative coordinates/.style={
+        shift={(current page.south west)},
+        x={(current page.south east)},
+        y={(current page.north west)}
+    },
+}
+
+\ExplSyntaxOn
+\let\intmodnn\int_mod:nn
+\newcommand\mousepagetestTF{
+    \bool_if:nTF 
+       {
+        (\int_compare_p:n{\value{page}>70} && \int_compare_p:n{\value{page}<100})
+        ||
+        (\int_compare_p:n{\value{page}>170} && \int_compare_p:n{\value{page}<201})
+       }}
+\ExplSyntaxOff
+\ExplSyntaxOn
+\newcommand\slothhead
+ { 
+   \int_compare:nNnTF {\int_mod:nn {\xi}{7}}<{2}
+     {\includegraphics[width=1.6cm]{sloth_head} }
+     {\includegraphics[width=1.6cm]{sloth-mouth} }
+ }  
+\ExplSyntaxOff	
+\definecolor{sloth}{RGB}{137,126,88}
+
+
+\tikzstyle{witchstars}=[star, star points=5, star point ratio=2.25, draw,inner sep=1.3pt,anchor=outer point 3]
+
+\makeatletter
+
+\newcommand{\mystar}{%
+    \pgfmathsetmacro\xposition{16*rnd}
+    \pgfmathsetmacro\yposition{4.5*rnd+4.5}
+    \pgfmathsetmacro\starsize{0.1+1.5*rnd}
+    \pgfmathsetmacro\starcolor{random(10,75)}
+    \ifodd\c@page
+    \node[witchstars,fill=yellow!\starcolor!white,inner sep=\starsize pt] at (\xposition,\yposition) {};
+    \else
+    \node[witchstars,fill=white!\starcolor!yellow,inner sep=\starsize pt] at (\xposition,\yposition) {};
+    \fi
+    }
+\makeatother
+\usepackage{eso-pic}
+
+\AddToShipoutPictureBG{%
+ \AtPageLowerLeft{%
+ \begin{tikzpicture}[overlay,remember picture]
+ \fill[DeepSkyBlue4!30!black] (0,0) rectangle (\paperwidth,\paperheight);
+ \pgfmathsetseed{2}
+ \foreach \x in {1,2,...,50}{\mystar}
+ %\fill[white] (0,0) rectangle (\paperwidth,3.5cm);
+ \fill[top color=white,bottom color=LightCyan3] plot[smooth,variable=\x,domain=-1:16,samples=82] ({\x},{3.8+0.3*sin(30*(\x-0.5*1/10))})--(16,0)--(0,0)--(-1,0);
+ \begin{scope}[xshift=5.5cm,yshift=3.6cm]
+ \begin{scope}[scale=0.3]
+ \filldraw[DarkGoldenrod4!50!black] (-.5,-.5) rectangle ++(1,1.5);
+	\filldraw[Green4!50!black] (0,1)
+	to[bend right] ++(4,0)
+	to[bend left] ++(-3,2)
+	to[bend right] ++(2,0)
+	to[bend left] ++(-2.5,2)
+	to[bend right] ++(1,0)
+	to[bend left] ++(-1.5,2)
+	-- cycle;
+	\filldraw[Green4!50!black] (0,1)
+	to[bend left] ++(-4,0)
+	to[bend right] ++(3,2)
+	to[bend left] ++(-2,0)
+	to[bend right] ++(2.5,2)
+	to[bend left] ++(-1,0)
+	to[bend right] ++(1.5,2)
+	-- cycle;
+\end{scope}
+\end{scope}
+\begin{scope}[xshift=8.5cm,yshift=2.6cm]
+ \begin{scope}[scale=0.3]
+ \filldraw[DarkGoldenrod4!50!black] (-.5,-.5) rectangle ++(1,1.5);
+	\filldraw[Green4!50!black] (0,1)
+	to[bend right] ++(4,0)
+	to[bend left] ++(-3,2)
+	to[bend right] ++(2,0)
+	to[bend left] ++(-2.5,2)
+	to[bend right] ++(1,0)
+	to[bend left] ++(-1.5,2)
+	-- cycle;
+	\filldraw[Green4!50!black] (0,1)
+	to[bend left] ++(-4,0)
+	to[bend right] ++(3,2)
+	to[bend left] ++(-2,0)
+	to[bend right] ++(2.5,2)
+	to[bend left] ++(-1,0)
+	to[bend right] ++(1.5,2)
+	-- cycle;
+\end{scope}
+\end{scope}
+\begin{scope}[xshift=10.5cm,yshift=3.0cm]
+ \begin{scope}[scale=0.3]
+ \filldraw[DarkGoldenrod4!50!black] (-.5,-.5) rectangle ++(1,1.5);
+	\filldraw[Green4!50!black] (0,1)
+	to[bend right] ++(4,0)
+	to[bend left] ++(-3,2)
+	to[bend right] ++(2,0)
+	to[bend left] ++(-2.5,2)
+	to[bend right] ++(1,0)
+	to[bend left] ++(-1.5,2)
+	-- cycle;
+	\filldraw[Green4!50!black] (0,1)
+	to[bend left] ++(-4,0)
+	to[bend right] ++(3,2)
+	to[bend left] ++(-2,0)
+	to[bend right] ++(2.5,2)
+	to[bend left] ++(-1,0)
+	to[bend right] ++(1.5,2)
+	-- cycle;
+\end{scope}
+\end{scope}
+ \end{tikzpicture}}}
+\begin{document}
+	
+\begin{frame}
+\begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
+\node[anchor=south west] at (0.13,0.75){\includegraphics[scale=1.4]{rope}};
+\node[anchor=south west] at (-0.05,0){\includegraphics[scale=.7]{tree}};  
+\node[anchor=south east] at (1.1,0){\includegraphics[scale=.7]{tree}};  
+
+\begin{scope}[x=1cm,y=1cm,shift={(-3cm+0.1mm*\value{page},0.88\textheight)}]  
+ \foreach \x [count=\xi] in %{1}  
+ {1,0.995,...,0}
+ {%
+
+	%Body of the sloth
+	\fill<+>[sloth] 
+	(7.177, -0.504) .. controls ( 7.170, -1.471) and (7.144, -2.099) ..
+	(7.566, -2.687) .. controls ( 8.103, -3.436) and (9.188, -3.187) ..
+	(9.754, -2.806) .. controls (10.545, -2.330) and (9.871, -1.241) ..
+	(9.871, -1.241) .. controls ( 9.655, -1.440) and (9.853-\x*0.5, -0.542-\x) ..
+	(9.684-\x*0.7, -0.163-\x*0.5) .. controls ( 9.495-\x*0.7,  0.262-\x*0.5) and (9.227-\x*0.8, -0.049-\x*0.55) ..
+	(9.219-\x*0.7, -0.205-\x*0.55) .. controls ( 9.577-\x*0.36, -1.771) and (8.413, -2.548) ..
+	%(8.395, -0.901) -- (8.069, -0.950)
+  (8.395, -0.695) -- (8.069, -0.695) 
+  .. controls ( 8.073, -1.333) and (8.130, -1.661) ..
+	(8.031, -1.697) .. controls ( 7.539, -1.787) and (7.677, -0.756) .. 
+	(7.577, -0.386) .. controls ( 7.516, -0.162) and (7.182, -0.365) .. 
+	(7.177, -0.504) -- cycle;
+
+	% Head
+	\node<.>    at(10.3, -1.7) 
+     {\slothhead };	
+	% front paw	
+	\fill<.>[sloth!40!black,rotate around={10+\x*22:(9.6,-2.5)}] (9.84, 0.02-\x*0.33) ellipse (0.06 and 0.18);
+	\fill<.>[sloth!40!black,rotate around={0+\x*22:(9.6,-2.5)}] (9.55+\x*0.05, 0.05-\x*0.35) ellipse (0.06 and 0.18);
+	\fill<.>[sloth!40!black,rotate around={20+\x*22:(9.6,-2.5)}] (10.12-\x*0.05, -0.08-\x*0.3) ellipse (0.06 and 0.18);		
+		
+}
+
+% back paw
+   \begin{scope}[rotate=10]
+   \fill[sloth!40!black,rotate around={0:(7.21, -1.57)}] (7.21, -1.57) ellipse (0.06 and 0.18);
+   \fill[sloth!40!black,rotate around={-15:(7.37, -1.6)}] (7.37, -1.6) ellipse (0.06 and 0.18);
+   \fill[sloth!40!black,rotate around={10:(7.05, -1.6)}] (7.05, -1.6) ellipse (0.06 and 0.18);	
+   \end{scope}		   
+\end{scope} 
+
+% on all pages    
+% credit for background image
+%\node[white,text width=.7\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{xxx}};  
+ 
+
+ 
+%\setcounter{beamerpauses}{1} 
+%\foreach \x in {1,...,60}{
+\ExplSyntaxOn
+	\node at (0.4,0.15) {   
+		\ifnum \intmodnn{\thepage}{6} > 2
+			\includegraphics[width=2.5cm]{mouse_close}%
+		\else
+      \mousepagetestTF
+			 {\includegraphics[width=2.5cm]{mouse_open}}%
+       {\includegraphics[width=2.5cm]{mouse_close}}%
+		\fi%
+	};	
+	\node at (0.55,.18) {
+		\ifnum \intmodnn{\thepage}{6} > 2
+			\includegraphics[width=2.5cm]{mouse_close}%
+		\else
+			\mousepagetestTF
+			 {\includegraphics[width=2.5cm]{mouse_open}}%
+       {\includegraphics[width=2.5cm]{mouse_close}}%
+		\fi%
+	};
+	\node at (0.65,.16) {
+		\ifnum \intmodnn{\thepage}{6} > 2
+			\includegraphics[width=2.5cm]{mouse_close}%
+		\else
+			\mousepagetestTF
+			 {\includegraphics[width=2.5cm]{mouse_open}}%
+       {\includegraphics[width=2.5cm]{mouse_close}}%
+		\fi%
+	};			
+\ExplSyntaxOff
+%}
+ 
+   
+ 
+  \end{tikzpicture}
+ % \pause[600]
+\end{frame}	
+	
+\end{document} 

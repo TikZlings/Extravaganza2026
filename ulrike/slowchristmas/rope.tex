@@ -1,0 +1,17 @@
+\RequirePackage{pdfmanagement}
+\documentclass{standalone}
+\usepackage{hawkdraw}
+
+\begin{document}
+
+\begin{hawkdraw}
+    \path[
+        shading={linear},
+        shading colors={red,blue},
+        shading rotate={90},
+        shading type={stroke},
+        line width=2pt
+    ]{ (0cm,0cm) .. (4cm,-0.5cm) .. (8cm,0cm) %& (3cm,-1cm) .. (4cm,0cm) 
+    }
+\end{hawkdraw}
+\end{document}
