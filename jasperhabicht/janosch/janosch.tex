@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\begin{frame}<1-500>%<1,50,100,150,200,250,300,350,400,450,500>
+\begin{frame}<1-100>%<1,50,100,150,200,250,300,350,400,450,500>
   \begin{tikzpicture}[
     remember picture,
     overlay
@@ -67,7 +67,7 @@
     \end{scope}
 
     \begin{scope}[
-        xshift={-2.25pt*\insertoverlaynumber},
+        xshift={-2.25pt*\insertoverlaynumber/2},
         yshift={-4.25cm}
     ]
         \foreach \i in {0,...,9} {
