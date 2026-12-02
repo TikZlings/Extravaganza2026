@@ -99,6 +99,16 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 - Source Code: [./jasperhabicht/janosch/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/janosch/)
 
+## slowchristmas 
+
+<img align="right" src="./ulrike/slowchristmas/slowchristmas.png" height="100">
+
+- Sound: Little Drummer Boy - Jonny Cash,
+  0:55 - 1:15,
+  https://www.youtube.com/watch?v=k53FmRho8UQ
+
+- Source Code: [./ulrike/slowchristmas/](https://github.com/TikZlings/Extravaganza2026/tree/main/ulrike/slowchristmas/)
+
 --------------------------
 
 # Music + Pictures
