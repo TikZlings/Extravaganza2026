@@ -1,6 +1,24 @@
 \documentclass[aspectratio=169]{beamer}
 \usepackage{tikzducks}
 
+% === temporary fix until tikzducks v2.3 is released
+\makeatletter
+\duck@ini[acces]{wheels}
+\tikzset{
+  /duck/.cd,
+  wheels/.code              = \duck@wheelstrue
+                              \def\duck@wheels{#1},
+  wheels/.default           = green!50!black!50,
+}
+\AddToHook{tikzducks/foreground}{
+  \ifduck@wheels
+    \fill[\duck@wheels] (0.55,0.25) circle[radius=0.4];
+    \fill[\duck@wheels] (1.65,0.25) circle[radius=0.4];
+  \fi
+}
+\makeatother
+% ===
+
 \setbeamertemplate{navigation symbols}{}
 \graphicspath{{include/}}
 
@@ -66,6 +84,10 @@
             (b.north east) -- cycle;
     \end{scope}
 
+    % credit for portrait image
+    \node[white, text width=\paperwidth, font=\tiny, align=center, opacity=0.5] at ([yshift=0.35cm]current page.south) 
+        {Image source: \url{https://commons.wikimedia.org/wiki/File:Janosch_2002-11.jpg} (by Dieter Schnöpf, CC BY-SA 3.0)};
+
     \begin{scope}[
         xshift={-2.25pt*\insertoverlaynumber/2},
         yshift={-4.25cm}
@@ -102,23 +124,16 @@
                     \begin{scope}[xshift=3.5cm]
                         \duck[
                             scale=0.65,
-                            stripes={\tigerstripes}
+                            stripes={\tigerstripes},
+                            wheels
                         ]
-    
-                        \fill[green!50!black!25]
-                            ([shift={(-5pt,-10pt)}]wing) 
-                                circle[radius=5pt];
-                        \fill[green!50!black!25]
-                            ([shift={(15pt,-10pt)}]wing) 
-                                circle[radius=5pt];
-    
+        
                         \draw[white,thick,y=50pt] (wing) 
                             to[bend right={
                                 35pt-\insertoverlaynumber/15pt
                             }] +(-2cm,10pt);
                     \end{scope}
                 \fi
-
             \end{scope}
         }
     \end{scope}
