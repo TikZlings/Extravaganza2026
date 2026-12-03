@@ -112,8 +112,10 @@
                             ([shift={(15pt,-10pt)}]wing) 
                                 circle[radius=5pt];
     
-                        \draw[white,thick] 
-                            (wing) sin +(-2cm,10pt);
+                        \draw[white,thick,y=50pt] (wing) 
+                            to[bend right={
+                                35pt-\insertoverlaynumber/15pt
+                            }] +(-2cm,10pt);
                     \end{scope}
                 \fi
 
