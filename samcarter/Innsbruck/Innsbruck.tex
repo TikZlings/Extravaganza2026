@@ -1,0 +1,82 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikzlings}
+\usetikzlibrary{decorations.text,fpu}
+
+\setbeamertemplate{navigation symbols}{}
+\graphicspath{{include/}}
+
+% trick taken from https://topanswers.xyz/tex?q=1989
+\tikzset{
+    use page relative coordinates/.style={
+        shift={(current page.south west)},
+        x={(current page.south east)},
+        y={(current page.north west)}
+    },
+}
+
+\begin{document}
+
+\setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth]{bumradio-ski-jump-550221}}
+
+\def\steps{100}
+\begin{frame}
+ \begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
+   
+   \node at (\fpeval{0.45+0.045/\steps*\insertoverlaynumber},\fpeval{-0.3+1.07/\steps*\insertoverlaynumber}) {\includegraphics[height=\fpeval{5-4*\insertoverlaynumber/\steps} cm]{skispringer_back}};
+   
+   \node[black,text width=.9\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://pixabay.com/photos/ski-jump-jump-austria-tirol-550221}(bumradio, via Pixabay)};      
+ \end{tikzpicture}
+ \pause[\steps]
+\end{frame}
+
+\begin{frame}
+\begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
+\fill[black] (0,0) rectangle (1,1);
+\end{tikzpicture}
+\pause[5]
+\end{frame}
+	
+\setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth]{Bergisel_Ski-Jump_(32053673714)}}
+  
+\def\steps{200}
+\begin{frame}<1-\steps>
+  \begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
+    
+    \node at (\fpeval{0.37+0.53/\steps*\insertoverlaynumber},\fpeval{0.85-\insertoverlaynumber*\insertoverlaynumber*1.2/\steps/\steps}) {\includegraphics[height=\fpeval{0.5+5*\insertoverlaynumber/\steps} cm]{skispringer}};
+    
+    \node[black,text width=.9\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://commons.wikimedia.org/wiki/File:Bergisel_Ski-Jump_(32053673714).jpg} (Andrew Bone, CC BY 2.0)};      
+  \end{tikzpicture}
+\end{frame}	
+
+\def\steps{300}
+\begin{frame}
+  \begin{tikzpicture}[
+      remember picture,
+      overlay
+    ]    
+    \begin{scope}[transform canvas={scale=0.5}]
+      \pgfmathparse{35-\insertoverlaynumber/\steps*45}
+      \begin{scope}[xshift=\pgfmathresult cm,yshift=5cm]
+        \pgfmathparse{cos(3*\insertoverlaynumber)*1.5}
+        \coordinate (a) at (0,0);
+        \coordinate (b) at (2.7,\pgfmathresult);
+        \coordinate (c) at (5.4,-\pgfmathresult);
+        \coordinate (d) at (8,0);
+        \draw[thick] ([yshift=1cm]a) -- (-2,0.3) -- ([yshift=-0.4cm]a) -- cycle;
+        \node at (-2,0.3) {\includegraphics[width=3cm]{AirDuck}};
+        \fill[white!90!black,draw=black,thick] ([yshift=-0.4cm]a) .. controls ([yshift=-0.4cm]b) and ([yshift=-0.4cm]c) .. ([yshift=-0.4cm]d) -- ([yshift=1cm]d) .. controls ([yshift=1cm]c) and ([yshift=1cm]b) .. ([yshift=1cm]a) -- ([yshift=-0.4cm]a) ;
+        \path [
+          decorate,
+          decoration={text along path,pre length=0.5cm,text={|\huge\bfseries|Dante'27 @ Innsbruck}}
+        ] (a) .. controls (b) and (c) .. (d);
+      \end{scope}
+    \end{scope}  
+  \end{tikzpicture}  
+  \begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
+    \node[black,text width=.9\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://commons.wikimedia.org/wiki/File:Bergisel_Ski-Jump_(32053673714).jpg} (Andrew Bone, CC BY 2.0)};      
+  \end{tikzpicture}  
+  \pause[\steps]
+\end{frame}
+	
+\end{document}
