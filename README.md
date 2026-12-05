@@ -109,6 +109,22 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 - Source Code: [./ulrike/slowchristmas/](https://github.com/TikZlings/Extravaganza2026/tree/main/ulrike/slowchristmas/)
 
+## Innsbruck
+
+<img align="right" src="./samcarter/Innsbruck/Innsbruck.png" height="100">
+
+- Sound: PUR - Adler Sollen Fliegen (international version)
+  0:55 - 
+  https://www.youtube.com/watch?v=OzygoglznM4
+  
+- Image 1: https://pixabay.com/photos/ski-jump-jump-austria-tirol-550221/ 
+  (bumradio, Pixabay Content License)
+  
+- Image 2: https://commons.wikimedia.org/wiki/File:Bergisel_Ski-Jump_(32053673714).jpg
+  (Andrew Bone, CC BY 2.0) 
+  
+- Source Code: [./samcarter/Innsbruck/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/Innsbruck/)
+
 --------------------------
 
 # Music + Pictures
