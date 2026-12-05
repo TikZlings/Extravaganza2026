@@ -125,7 +125,7 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
   
 - Source Code: [./samcarter/Innsbruck/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/Innsbruck/)
 
-## Innsbruck
+## Blue Bear Group
 
 <img align="right" src="./samcarter/BlueBearGroup/BlueBearGroup.png" height="100">
 
