@@ -2,7 +2,7 @@
 rm Innsbruck.mp4
 
 # convert to images
-pdftoppm -png -r 48 -progress -singlefile -f 218 Innsbruck.pdf Innsbruck
+pdftoppm -png -r 48 -progress -singlefile -f 213 Innsbruck.pdf Innsbruck
 pdftoppm -r 240 -progress Innsbruck.pdf Innsbruck
 
 # convert to video

@@ -30,13 +30,6 @@
  \pause[\steps]
 \end{frame}
 
-\begin{frame}
-\begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
-\fill[black] (0,0) rectangle (1,1);
-\end{tikzpicture}
-\pause[5]
-\end{frame}
-	
 \setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth]{Bergisel_Ski-Jump_(32053673714)}}
   
 \def\steps{200}
@@ -57,7 +50,7 @@
     ]    
     \begin{scope}[transform canvas={scale=0.5}]
       \pgfmathparse{35-\insertoverlaynumber/\steps*45}
-      \begin{scope}[xshift=\pgfmathresult cm,yshift=5cm]
+      \begin{scope}[xshift=\pgfmathresult cm,yshift=3cm]
         \pgfmathparse{cos(3*\insertoverlaynumber)*1.5}
         \coordinate (a) at (0,0);
         \coordinate (b) at (2.7,\pgfmathresult);
