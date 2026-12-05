@@ -1,24 +1,6 @@
 \documentclass[aspectratio=169]{beamer}
 \usepackage{tikzducks}
 
-% === temporary fix until tikzducks v2.3 is released
-\makeatletter
-\duck@ini[acces]{wheels}
-\tikzset{
-  /duck/.cd,
-  wheels/.code              = \duck@wheelstrue
-                              \def\duck@wheels{#1},
-  wheels/.default           = green!50!black!50,
-}
-\AddToHook{tikzducks/foreground}{
-  \ifduck@wheels
-    \fill[\duck@wheels] (0.55,0.25) circle[radius=0.4];
-    \fill[\duck@wheels] (1.65,0.25) circle[radius=0.4];
-  \fi
-}
-\makeatother
-% ===
-
 \setbeamertemplate{navigation symbols}{}
 \graphicspath{{include/}}
 
