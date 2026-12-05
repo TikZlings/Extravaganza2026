@@ -5,7 +5,14 @@
 \usepackage[svgnames,x11names]{xcolor}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{background canvas}{}
-\setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth]{61879-501113751-\thepage}}
+\setbeamertemplate{background canvas}{
+  \ifnum\thepage<301
+    \includegraphics[width=\paperwidth]{61879-501113751-\fpeval{\thepage}}
+  \else
+    \includegraphics[width=\paperwidth]{61879-501113751-\fpeval{601-\thepage}}
+  \fi
+}
+
 
 \graphicspath{{include/}}
 
@@ -29,7 +36,7 @@
 
 \begin{document}
 
-\begin{frame}<1-300>
+\begin{frame}<1-600>
   \begin{tikzpicture}[remember picture, overlay]
   
   \begin{scope}[xshift=-0.7cm]
@@ -49,7 +56,6 @@
     \node at (7,-1.2) {\includegraphics[width=\paperwidth]{pipes2}};    
     \node[white,text width=\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Background source: \url{https://pixabay.com/videos/lights-stage-performance-colorful-61879/} (Whiteboardanimation via pixabay)};
   \end{tikzpicture}%
-  \pause[540]
 \end{frame}
 
 \end{document}
