@@ -1,0 +1,55 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikzlings}
+\usetikzlibrary{tikzlings}
+\usepackage[svgnames,x11names]{xcolor}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{background canvas}{}
+\setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth]{61879-501113751-\thepage}}
+
+\graphicspath{{include/}}
+
+% trick taken from https://topanswers.xyz/tex?q=1989
+\tikzset{
+    use page relative coordinates/.style={
+        shift={(current page.south west)},
+        x={(current page.south east)},
+        y={(current page.north west)}
+    },
+}
+
+\ExplSyntaxOn
+\newcommand\calcmodpage[2]{\int_eval:n{\int_mod:nn{\value{page}+#2}{#1}+1}}
+\newcommand\drumstickrotate{%
+ \int_compare:nNnTF{\int_mod:nn{\value{page}}{8}}<{4}
+  {\def\myrotate{-80}}
+  {\def\myrotate{-100}}}
+\ExplSyntaxOff
+\tikzset{drumstick/.pic={\fill[rounded corners=1] (0,0) rectangle (0.1,0.9);\fill[rounded corners=1,gray!30!black](0,0) rectangle (0.1,0.2);}}
+
+\begin{document}
+
+\begin{frame}<1-300>
+  \begin{tikzpicture}[remember picture, overlay]
+  
+  \begin{scope}[xshift=-0.7cm]
+    \node at (0.47\textwidth,-0.07\textheight) {\includegraphics[height=2.5cm]{BlueBear}};
+    \node at (0.62\textwidth,-0.07\textheight) {\includegraphics[height=2.5cm]{BlueBear}};
+    \node at (0.77\textwidth,-0.07\textheight) {\includegraphics[height=2.5cm]{BlueBear}};
+    \node at (0.33\textwidth,-0.07\textheight) {\includegraphics[height=2.5cm]{BlueBear}};
+  
+    \drumstickrotate
+    \path
+      (0.44\textwidth,-0.11\textheight) pic[yellow,rotate=\myrotate]{drumstick}
+      (0.59\textwidth,-0.11\textheight)pic[green,rotate=\myrotate]{drumstick}
+      (0.74\textwidth,-0.11\textheight) pic[red,rotate=\myrotate]{drumstick}
+      (0.30\textwidth,-0.11\textheight) pic[orange,rotate=\myrotate]{drumstick};
+  \end{scope}      
+    \node at (7,-1.2) {\includegraphics[width=\paperwidth]{pipes}};      
+    \node at (7,-1.2) {\includegraphics[width=\paperwidth]{pipes2}};    
+    \node[white,text width=\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Background source: \url{https://pixabay.com/videos/lights-stage-performance-colorful-61879/} (Whiteboardanimation via pixabay)};
+  \end{tikzpicture}%
+  \pause[540]
+\end{frame}
+
+\end{document}

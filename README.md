@@ -125,6 +125,19 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
   
 - Source Code: [./samcarter/Innsbruck/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/Innsbruck/)
 
+## Innsbruck
+
+<img align="right" src="./samcarter/BlueBearGroup/BlueBearGroup.png" height="100">
+
+- Sound: Blue Man Group
+  2:30 - 
+  https://www.youtube.com/watch?v=4_d2rwACMv4
+  
+- Baackground animation: https://pixabay.com/videos/lights-stage-performance-colorful-61879/
+  (Whiteboardanimation, Pixabay Content License)
+  
+- Source Code: [./samcarter/BlueBearGroup/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/BlueBearGroup/)
+
 --------------------------
 
 # Music + Pictures
