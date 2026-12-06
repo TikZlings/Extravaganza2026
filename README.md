@@ -15,43 +15,21 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 (The design was modified from LianTze Lim's fantastic calendar template  https://tex.my/category/calendar/ which made creating this calendar really easy.)
 
-## Jasper
 
-<img align="right" src="./jasperhabicht/jasper/jasper.png" height="100">
+## Blue Bear Group
 
-- Sound: Phil Harris, Bruce Reitherman - The Bare Necessities (From "The Jungle Book"/Sing-Along),
-  0:00-0:19,
-  https://www.youtube.com/watch?v=6BH-Rxd-NBo
+<img align="right" src="./samcarter/BlueBearGroup/BlueBearGroup.png" height="100">
+
+- Sound: Blue Man Group
+  2:30 - 
+  https://www.youtube.com/watch?v=4_d2rwACMv4
   
-- Image: https://unsplash.com/de/fotos/baren-spazieren-im-wald-qA8TSE-0BoU 
-  (license https://unsplash.com/de/lizenz)
-
-- Source Code: [./jasperhabicht/jasper/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/jasper/)
-
-## Plane
-
-<img align="right" src="./jasperhabicht/plane/plane.png" height="100">
-
-- Sound: Harold Faltermeyer & Steve Stevens - Top Gun Anthem,
-  1:25-1:40,
-  https://www.youtube.com/watch?v=wpvAKF00VNI
+- Background animation: https://pixabay.com/videos/lights-stage-performance-colorful-61879/
+  (Whiteboardanimation, Pixabay Content License)
   
-- Image: https://unsplash.com/de/fotos/ein-sandstrand-mit-wellen-die-ans-ufer-kommen-4Ute18PFivs
-  (license https://unsplash.com/de/lizenz)
+- Source Code: [./samcarter/BlueBearGroup/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/BlueBearGroup/)
 
-- Source Code: [./jasperhabicht/plane/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/plane/)
-
-## Deep Down
-
-<img align="right" src="./carlatex/DeepDown/DeepDown.png" height="100">
-
-- Sound: Beatles - Yellow Submarine,
-  0:38-0:53,
-  https://www.youtube.com/watch?v=m2uTFF_3MaA
-
-- Source Code: [./carlatex/DeepDown/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/DeepDown/)
-
-## SilentNight
+## Silent Night
 
 <img align="right" src="./carlatex/SilentNight/SilentNight.png" height="100">
 
@@ -64,29 +42,25 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 - Source Code: [./carlatex/SilentNight/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/SilentNight/)
 
-## Florilegium
+## Country Folk
 
-<img align="right" src="./carlatex/Florilegium/Florilegium.png" height="100">
+* 0:18 -0:39
+* Oh! Susanna - American Folk Song
+* https://www.youtube.com/watch?v=GUPRVkhBtVA
+* Background mikegoad-rustic-mormon-row-barn-3864498_1920.jpg
+  https://pixabay.com/photos/rustic-mormon-row-barn-barn-grand-3864498/
 
-- Sound: Katia Svizzero - L'Ape Maia (Sigla 1980)
-  0:45-??,
-  https://www.youtube.com/watch?v=cq2FYGQwcWI
+## Deep Down
 
-- Source Code: [./carlatex/Florilegium/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/Florilegium/)
+<img align="right" src="./carlatex/DeepDown/DeepDown.png" height="100">
 
-## Paris
+- Sound: Beatles - Yellow Submarine,
+  0:38-0:53,
+  https://www.youtube.com/watch?v=m2uTFF_3MaA
 
-<img align="right" src="./carlatex/Paris/Paris.png" height="100">
+- Source Code: [./carlatex/DeepDown/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/DeepDown/)
 
-- Sound: Ça Ira,
-  0:05-0:25,
-  https://www.youtube.com/watch?v=j1YU0fj7VrA
-  
-- Image: https://tug.org/tug2027/TUG2027.png
-
-- Source Code: [./carlatex/Paris/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/Paris/)
-
-## Janosch 
+## Tribute to Janosch (1931 - 2026) 
 
 <img align="right" src="./jasperhabicht/janosch/janosch.png" height="100">
 
@@ -99,17 +73,57 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 - Source Code: [./jasperhabicht/janosch/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/janosch/)
 
-## slowchristmas 
+## Commercial Break
 
-<img align="right" src="./ulrike/slowchristmas/slowchristmas.png" height="100">
+<img align="right" src="./carlatex/Paris/Paris.png" height="100">
 
-- Sound: Little Drummer Boy - Jonny Cash,
-  0:55 - 1:15,
-  https://www.youtube.com/watch?v=k53FmRho8UQ
+- Sound: Ça Ira,
+  0:05-0:25,
+  https://www.youtube.com/watch?v=j1YU0fj7VrA
+  
+- Image: https://tug.org/tug2027/TUG2027.png
 
-- Source Code: [./ulrike/slowchristmas/](https://github.com/TikZlings/Extravaganza2026/tree/main/ulrike/slowchristmas/)
+- Source Code: [./carlatex/Paris/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/Paris/)
 
-## Innsbruck
+## At the North Pole
+
+## Top Duck
+
+<img align="right" src="./jasperhabicht/plane/plane.png" height="100">
+
+- Sound: Harold Faltermeyer & Steve Stevens - Top Gun Anthem,
+  1:25-1:40,
+  https://www.youtube.com/watch?v=wpvAKF00VNI
+  
+- Image: https://unsplash.com/de/fotos/ein-sandstrand-mit-wellen-die-ans-ufer-kommen-4Ute18PFivs
+  (license https://unsplash.com/de/lizenz)
+
+- Source Code: [./jasperhabicht/plane/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/plane/)
+
+## Bear Necessities
+
+<img align="right" src="./jasperhabicht/jasper/jasper.png" height="100">
+
+- Sound: Phil Harris, Bruce Reitherman - The Bare Necessities (From "The Jungle Book"/Sing-Along),
+  0:00-0:19,
+  https://www.youtube.com/watch?v=6BH-Rxd-NBo
+  
+- Image: https://unsplash.com/de/fotos/baren-spazieren-im-wald-qA8TSE-0BoU 
+  (license https://unsplash.com/de/lizenz)
+
+- Source Code: [./jasperhabicht/jasper/](https://github.com/TikZlings/Extravaganza2026/tree/main/jasperhabicht/jasper/)
+
+## Vola, Vola
+
+<img align="right" src="./carlatex/Florilegium/Florilegium.png" height="100">
+
+- Sound: Katia Svizzero - L'Ape Maia (Sigla 1980)
+  0:45-??,
+  https://www.youtube.com/watch?v=cq2FYGQwcWI
+
+- Source Code: [./carlatex/Florilegium/](https://github.com/TikZlings/Extravaganza2026/tree/main/carlatex/Florilegium/)
+
+## Commercial Break
 
 <img align="right" src="./samcarter/Innsbruck/Innsbruck.png" height="100">
 
@@ -125,89 +139,28 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
   
 - Source Code: [./samcarter/Innsbruck/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/Innsbruck/)
 
-## Blue Bear Group
+## Slow Christmas 
 
-<img align="right" src="./samcarter/BlueBearGroup/BlueBearGroup.png" height="100">
+<img align="right" src="./ulrike/slowchristmas/slowchristmas.png" height="100">
 
-- Sound: Blue Man Group
-  2:30 - 
-  https://www.youtube.com/watch?v=4_d2rwACMv4
-  
-- Baackground animation: https://pixabay.com/videos/lights-stage-performance-colorful-61879/
-  (Whiteboardanimation, Pixabay Content License)
-  
-- Source Code: [./samcarter/BlueBearGroup/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/BlueBearGroup/)
+- Sound: Little Drummer Boy - Jonny Cash,
+  0:55 - 1:15,
+  https://www.youtube.com/watch?v=k53FmRho8UQ
 
---------------------------
+- Source Code: [./ulrike/slowchristmas/](https://github.com/TikZlings/Extravaganza2026/tree/main/ulrike/slowchristmas/)
 
-# Music + Pictures
-## 1. Country Folk
-* 0:18 -0:39
-* Oh! Susanna - American Folk Song
-* https://www.youtube.com/watch?v=GUPRVkhBtVA
-* Background mikegoad-rustic-mormon-row-barn-3864498_1920.jpg
-  https://pixabay.com/photos/rustic-mormon-row-barn-barn-grand-3864498/
-  
+## The Greatest of Them All
 
-
-## 3. Slow Christmas
-* 0:55 - 1:15
-* Little Drummer Boy
-* Jonny Cash
-* https://www.youtube.com/watch?v=k53FmRho8UQ
-
-## 4. The greatest of them all
-
-* ﻿0:20 - 0:38
+* 0:20 - 0:38
 * Heil to the Chief
 * https://www.youtube.com/watch?v=9AIAKVst7jw
 * Background: greatest.jpeg (Fischer)
 
-## 8. Grand Finale
+## Commercial Break
+
+The Blue Danube
+
+## Grand Finale
 * 0:00 -0.15
 * Eurovision Hymn
 * https://www.youtube.com/watch?v=SkGxxUPWJ28
-  
-## 9. Bats & Bach
-* 0:19 - 0:39
-* Ave Maria
-* Schubert
-* https://www.youtube.com/watch?v=AA5MNbcwt3o
-* Background fietzfotos-church-8615302_1920
-  https://cdn.pixabay.com/photo/2024/03/05/20/48/church-8615302_640.jpg
-
-## 10. Tribute to Bonnie Tyler
-* 0:08-0.28
-* It's a Heartache
-* Bonnie Tyler
-* https://www.youtube.com/watch?v=bEOl38y8Nj8
-
-## Africa
-* 0:28 - 0:48
-* Africa
-* Toto
-* https://www.youtube.com/watch?v=aJ_awpUOhDk
-* Background background-africa.jpeg (Fischer)
-
-## 12. Cats n' Cauldrons
-* 0:25 - 0:40
-* The Witch
-* The Rattles
-* https://www.youtube.com/watch?v=pqmr8hjYqIQ
-* banner: banner-cats.png
-* Background tobbo-bunker-554239_1920 
-https://pixabay.com/de/photos/bunker-dunkel-untergeschoss-soprum-554239/
-
-## 13. Odyssey
-* 0:40-1:02
-* I am sailing
-* Rod Stewart
-* https://www.youtube.com/watch?v=kAoLEHHU6rI
-
-## 14. Band of Brothers
-*  ﻿1:25 - 1:43
-* Abba
-* Fernando
-* https://www.youtube.com/watch?v=40Z5cWP4IqQ
-* Background: alanajordan-ai-generated-8474831_1920 (pixabay.com)
-
