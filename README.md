@@ -87,6 +87,17 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 ## At the North Pole
 
+<img align="right" src="./samcarter/NorthPole/NorthPole.png" height="100">
+
+- Sound: Santa's First Rush - Vasil Yatsevich
+  0:00 - 
+  https://www.youtube.com/watch?v=tyTOCC_88jw
+  
+- Background animation: https://commons.wikimedia.org/wiki/File:Snowy_winter_landscape_-_Riisitunturi_National_Park_-_Posio,_Finland_-_14_March_2016.jpg
+  (Tero Laakso, CC BY SA 2.0)
+  
+- Source Code: [./samcarter/NorthPole/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/NorthPole/)
+
 ## Top Duck
 
 <img align="right" src="./jasperhabicht/plane/plane.png" height="100">

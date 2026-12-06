@@ -24,7 +24,8 @@ video_clips = [
   VideoFileClip("../jasperhabicht/janosch/janosch.mp4"),  
   VideoFileClip("../intermissions/Paris.mp4"),
   VideoFileClip("../carlatex/Paris/Paris.mp4"),  
-# At the North Pole
+  VideoFileClip("../intermissions/NorthPole.mp4"),  
+  VideoFileClip("../samcarter/NorthPole/NorthPole.mp4"),    
   VideoFileClip("../intermissions/plane.mp4"),
   VideoFileClip("../jasperhabicht/plane/plane.mp4"),
   VideoFileClip("../intermissions/jasper.mp4"),

@@ -1,0 +1,29 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikzlings}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth]{Snowy_winter_landscape_-_Riisitunturi_National_Park_-_Posio,_Finland_-_14_March_2016.jpg}}
+
+\begin{document}
+	
+\begin{frame}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[rotate=-20] at (17-0.027*\thepage,0.007*\thepage) {\includegraphics[width=3cm]{rudolf-duck-UF}};
+    \penguin[santa,yshift=-3.9cm,xshift=1.5cm]
+    \snowman[tophat,yshift=-3.5cm,xshift=11.5cm]
+    \begin{scope}[yshift=0.25cm]
+      \clip (current page.south west) rectangle ++(6,3);
+      \node at (33-0.1*\thepage,-4) {\includegraphics[height=1.5cm]{Packages}};
+    \end{scope}
+    \begin{scope}[yshift=0.25cm]
+      \clip (current page.south east) rectangle ++(-6,3);
+      \node at (33-0.1*\thepage,-4) {\includegraphics[height=1.08cm]{Packages_inside}};
+    \end{scope}    
+    \node at (6.95,-1.5) {\includegraphics[width=6.5cm]{wrapping2}};    
+    \node[white,text width=\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Background source: \url{https://commons.wikimedia.org/wiki/File:Snowy_winter_landscape_-_Riisitunturi_National_Park_-_Posio,_Finland_-_14_March_2016.jpg} (Tero Laakso, CC BY SA 2.0)};    
+  \end{tikzpicture}
+  \pause[600]
+\end{frame}	
+	
+\end{document}
