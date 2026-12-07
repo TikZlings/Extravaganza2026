@@ -1,0 +1,34 @@
+\documentclass[tikz,border=1pt]{standalone}
+
+\tikzset{
+  sign/.style={rounded corners=1mm,font=\bfseries\sffamily,minimum height=1.4cm,minimum width=2cm,line width=0.8mm, double distance=0.8mm},
+  pole/.style={line width=2mm,gray}
+}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \draw[pole] (0,0) -- ++(0,-3cm);
+  \node[fill=yellow, draw=yellow, double=black, sign] (sign) {Ulm};
+\end{tikzpicture}
+\begin{tikzpicture}
+  \draw[pole] (0,0) -- ++(0,-3cm);
+  \node[fill=yellow, draw=yellow, double=black, sign] (sign) {Regensburg};
+\end{tikzpicture}
+\begin{tikzpicture}
+  \draw[pole] (0,0) -- ++(0,-3cm);
+  \node[fill=yellow, draw=yellow, double=black, sign] (sign) {Passau};
+\end{tikzpicture}
+\begin{tikzpicture}
+  \draw[pole] (0,0) -- ++(0,-3cm);
+  \node[fill=white, draw=white, double=cyan!20!blue, sign] (sign) {Linz};
+\end{tikzpicture}
+\begin{tikzpicture}
+  \draw[pole] (0,0) -- ++(0,-3cm);
+  \node[fill=white, draw=white, double=cyan!20!blue, sign] (sign) {Wien};
+\end{tikzpicture}
+\begin{tikzpicture}
+  \draw[pole] (0,0) -- ++(0,-3cm);
+  \node[fill=teal!80!green!90!white, draw=teal!80!green!90!white, text=yellow!80!orange, double=yellow!80!orange, sign] (sign) {Budapest};
+\end{tikzpicture}
+\end{document}

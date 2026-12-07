@@ -169,7 +169,31 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 ## Commercial Break
 
-The Blue Danube
+<img align="right" src="./samcarter/Donau/Donau.png" height="100">
+
+- Sound: An der schönen blauen Donau, Wiener Philharmoniker
+  0:00 -
+  https://www.youtube.com/watch?v=HzamukLICm8
+
+- Background Image Budapest: https://pixabay.com/photos/building-parliament-river-history-7379614/
+  Gabor256, Pixabay Content License
+
+- Background Image Wien: https://pixabay.com/photos/vienna-austria-architecture-outlook-2506903/
+  falco, Pixabay Content License
+
+- Background Image Linz: https://commons.wikimedia.org/wiki/File:Brucknerhaus_mit_Alpenblick.jpg
+  Axel Marquard, CC BY SA 3.0
+
+- Background Image Passau: https://pixabay.com/photos/town-travel-tourism-exploration-6781259/
+  Leonhard_Niederwimmer, Pixabay Content License
+
+- Background Image Regensburg: https://www.pexels.com/photo/houses-and-buildings-beside-a-body-of-water-6853153/
+  Daniel, pexels license
+
+- Background Image Ulm: https://pixabay.com/photos/ulm-flow-danube-water-waters-1173805/
+  Hans, Pixabay Content License
+
+- Source Code: [./samcarter/Donau/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/Donau/)
 
 ## Grand Finale
 * 0:00 -0.15
