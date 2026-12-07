@@ -41,7 +41,7 @@
 \setbeamertemplate{background canvas}{\includegraphics[width=\paperwidth]{Bergisel_Ski-Jump_(32053673714)}}
   
 \def\steps{300}
-\begin{frame}<1-\steps>
+\begin{frame}<1-200>[label=foo]
   \begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
     
     \node at (\fpeval{0.37+0.53/\steps*\insertoverlaynumber},\fpeval{0.85-\insertoverlaynumber*\insertoverlaynumber*1.2/\steps/\steps}) {\includegraphics[height=\fpeval{0.5+5*\insertoverlaynumber/\steps} cm]{skispringer}};
@@ -50,12 +50,16 @@
   \end{tikzpicture}
 \end{frame}	
 
-\def\steps{50}
-\begin{frame}
-  \begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
-    \node[black,text width=.9\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://commons.wikimedia.org/wiki/File:Bergisel_Ski-Jump_(32053673714).jpg} (Andrew Bone, CC BY 2.0)};      
-  \end{tikzpicture}  
-  \pause[\steps]
-\end{frame}
+\foreach \macro in {1,...,100}{
+\againframe<200>{foo}
+}
+
+%\def\steps{50}
+%\begin{frame}
+%  \begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
+%    \node[black,text width=.9\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://commons.wikimedia.org/wiki/File:Bergisel_Ski-Jump_(32053673714).jpg} (Andrew Bone, CC BY 2.0)};      
+%  \end{tikzpicture}  
+%  \pause[\steps]
+%\end{frame}
 	
 \end{document}
