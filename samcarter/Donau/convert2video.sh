@@ -1,3 +1,5 @@
+rm cruise_*_raw.mp4
+
 pdftoppm -png -r 48 -progress -singlefile -f 10 cruise_6.pdf Donau
 
 pdftoppm -r 240 -progress cruise_1.pdf cruise_1
