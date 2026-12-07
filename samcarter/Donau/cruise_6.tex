@@ -19,13 +19,35 @@
 
 \setbeamertemplate{background canvas}{\includegraphics[width=1.01\paperwidth]{ulm}}
 
-\def\steps{150}
+\def\steps{200}
 \begin{frame}
  \begin{tikzpicture}[remember picture, overlay,use page relative coordinates]
     \node at (0.6-0.2*\thepage/\steps,{0.18+0.005*sin(5*\thepage)}) {\includegraphics[width=3cm]{boat}};
     \node[rotate=10] at (0.15,0.25) {\includegraphics[height=5cm,page=1]{signs}};  
     \node[white,text width=.9\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Image source: \url{https://pixabay.com/photos/ulm-flow-danube-water-waters-1173805/} (Hans, via Pixabay)};    
- \end{tikzpicture}
+ \end{tikzpicture}%
+ \begin{tikzpicture}[
+     remember picture,
+     overlay
+   ]    
+   \begin{scope}[transform canvas={scale=0.5}]
+     \pgfmathparse{-15+\insertoverlaynumber/\steps*45}
+     \begin{scope}[xshift=\pgfmathresult cm,yshift=3cm]
+       \pgfmathparse{cos(3*\insertoverlaynumber)*1.5}
+       \coordinate (a) at (0,0);
+       \coordinate (b) at (2.7,\pgfmathresult);
+       \coordinate (c) at (5.4,-\pgfmathresult);
+       \coordinate (d) at (8,0);
+       \draw[thick] ([yshift=1cm]d) -- (11,0.3) -- ([yshift=-0.4cm]d) -- cycle;
+       \node[xscale=-1] at (11,0.3) {\includegraphics[width=3cm]{AirDuck}};
+       \fill[white!90!black,draw=black,thick] ([yshift=-0.4cm]a) .. controls ([yshift=-0.4cm]b) and ([yshift=-0.4cm]c) .. ([yshift=-0.4cm]d) -- ([yshift=1cm]d) .. controls ([yshift=1cm]c) and ([yshift=1cm]b) .. ([yshift=1cm]a) -- ([yshift=-0.4cm]a) ;
+       \path [
+         decorate,
+         decoration={text along path,pre length=0.55cm,text={|\Huge\bfseries|Welcome to Ulm}}
+       ] (a) .. controls (b) and (c) .. (d);
+     \end{scope}
+   \end{scope}  
+ \end{tikzpicture}%
  \pause[\steps]
 \end{frame}
 
