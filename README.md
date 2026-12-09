@@ -44,11 +44,16 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 ## Country Folk
 
-* 0:18 -0:39
-* Oh! Susanna - American Folk Song
-* https://www.youtube.com/watch?v=GUPRVkhBtVA
-* Background mikegoad-rustic-mormon-row-barn-3864498_1920.jpg
-  https://pixabay.com/photos/rustic-mormon-row-barn-barn-grand-3864498/
+<img align="right" src="./jaspernice/ohsusanna/ohsusanna.png" height="100">
+
+- Sound: Oh! Susanna - American Folk Song
+  0:18-0:39
+  https://www.youtube.com/watch?v=GUPRVkhBtVA
+  
+- Image: https://pixabay.com/photos/rustic-mormon-row-barn-barn-grand-3864498/
+  (license https://pixabay.com/service/license-summary/)
+  
+- Source Code: [./jaspernice/ohsusanna/](https://github.com/TikZlings/Extravaganza2026/tree/main/jaspernice/ohsusanna/)
 
 ## Deep Down
 

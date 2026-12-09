@@ -81,7 +81,7 @@ pdftoppm -png -r 150 -progress -singlefile extravaganza-titlepage.pdf icon_large
 repeatconvert title "./extravaganza-titlepage.pdf" 101
 convert2video BlueBearGroup "Blue Bear Group"
 convert2video SilentNight "Silent Night"
-# convert2video xxx "Country Folk"
+convert2video ohsusanna "Country Folk"
 convert2video DeepDown "Deep Down\par \medskip \footnotesize featuring the tikzfins package\par" 
 convert2video janosch "Tribute to Janosch (1931 -- 2026)" 
 convert2video Paris "Commercial Break TUG @ Paris" 

@@ -1,3 +1,5 @@
+% !TeX TS-program = lualatex -interaction=nonstopmode % | txs:///view-pdf | txs:///view-log
+
 \documentclass[aspectratio=169]{beamer}
 \setbeamertemplate{navigation symbols}{}
 \usepackage{tikzlings-pigs}
@@ -187,6 +189,9 @@
         {\usebox{\sheepD}}
     ;
 
+\end{tikzpicture}
+\begin{tikzpicture}[remember picture,overlay]
+    \node[white,text width=\paperwidth,font=\tiny,align=center] at ([yshift=0.35cm]current page.south) {Background source: \url{https://pixabay.com/photos/rustic-mormon-row-barn-barn-grand-3864498} (MikeGoad via pixabay)};
 \end{tikzpicture}
 \end{frame}
 }

@@ -17,7 +17,8 @@ video_clips = [
   VideoFileClip("../samcarter/BlueBearGroup/BlueBearGroup.mp4"),
   VideoFileClip("../intermissions/SilentNight.mp4"),
   VideoFileClip("../carlatex/SilentNight/SilentNight.mp4"),
-# country folk
+  VideoFileClip("../intermissions/ohsusanna.mp4"),
+  VideoFileClip("../jaspernice/ohsusanna/ohsusanna.mp4"),
   VideoFileClip("../intermissions/DeepDown.mp4"),
   VideoFileClip("../carlatex/DeepDown/DeepDown.mp4"),
   VideoFileClip("../intermissions/janosch.mp4"),
