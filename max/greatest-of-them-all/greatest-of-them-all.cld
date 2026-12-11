@@ -10,10 +10,8 @@
 
 -- Constants.
 local X <const> = require("common")
-local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
 local ht <const> = X.height
 local wd <const> = X.width
-local pi <const> = math.pi
 local insert <const> = table.insert
 
 -- Set up the background.
@@ -39,78 +37,6 @@ insert(X.every_page.before, function()
         draw %bern% shifted (-0.33 wd, 0.20 ht);
     ]]
 end)
-
--- Define a function to range over notes instead of seconds. Generated with:
---
---     $ aubionotes ./greatest-of-them-all.oga \
---     | cut -f2 --only-delimited \
---     | sed -E 's/^[0-9]\./0\0/' \
---     | sed -z 's/\n/, /g' \
---     | fold -w 76 -s
---
-local _notes <const> = {
-    [0] = 0,
-    00.487619, 00.725624, 00.766258, 00.853333, 00.975238, 01.178413,
-    01.230658, 01.340952, 01.468662, 01.927256, 02.496145, 02.757370,
-    02.867664, 02.995374, 03.256599, 03.355283, 03.477188, 03.964807,
-    04.510476, 04.794920, 04.893605, 05.015510, 05.282540, 05.375420,
-    05.416054, 05.491519, 05.990748, 06.530612, 06.815057, 06.907937,
-    07.041451, 07.314286, 07.418776, 07.563900, 08.063129, 08.602993,
-    09.763991, 10.274830, 10.698594, 10.797279, 11.313923, 11.737687,
-    11.842176, 12.225307, 12.265941, 12.364626, 12.776780, 12.887074,
-    13.455964, 13.984218, 14.483447, 14.930430, 15.029116, 15.568979,
-    15.952108, 15.998549, 16.120453, 16.526802, 16.642902, 17.084082,
-    17.182766, 17.461407, 17.716825, 17.983854, 18.227665, 18.268299,
-    18.750113, 18.790749, 19.191292, 19.313198, 19.835646, 20.253605,
-    20.352291, 20.752834, 20.787664, 20.868935, 21.275284, 21.391384,
-    21.942858, 22.993561, 23.417324, 23.521814, 23.794649, 24.038458,
-    24.311293, 24.560907, 25.100771, 25.483900, 25.518730, 25.658051,
-    26.203718, 26.255964, 26.639093, 26.749388, 27.306667, 27.742041,
-    27.834921, 28.363174, 28.438639, 28.804354, 28.839184, 28.943674,
-    29.350023, 29.466122, 29.872471, 29.994377, 30.598095, 30.992834,
-    31.108934, 31.648798, 32.066757, 32.101589, 32.188663, 32.455692,
-    32.966530, 33.848888, 34.237823, 34.348118, 34.609341, 34.864761,
-    35.114376, 35.393017, 35.903854, 35.938686, 35.979321, 36.327618,
-    36.437912, 36.867481, 36.960361, 37.169342, 37.337688, 37.488617,
-    38.016872, 38.446442, 38.562538, 39.084988, 39.473923, 39.613243,
-    40.019592, 40.054420, 40.141495, 40.425941, 40.663944, 40.942585,
-    41.192200, 41.459229, 41.679817, 41.732063, 41.766895, 42.271927,
-    42.701496, 42.811790, 44.698414,
-    math.huge,
-}
-
-local function notes(start, stop)
-    return _notes[stop] - _notes[start]
-end
-
--- Label the notes and draw the grid.
-do
-    local note_index = 0
-    insert(X.every_page.after, function()
-        if X.var.frame / X.frame_rate >= _notes[note_index + 1] then
-            note_index = note_index + 1
-        end
-        X.mp([[
-            defaultfont := "\truefontname{SansBold}*default" ;
-            draw textext("%note_index%") scaled 5 ;
-
-            for i = -5 step 2 until 5:
-                numeric y ; y := i * 0.1 ht ;
-                draw (-0.5 wd, y) -- (0.5 wd, y) ;
-                draw thelabel.rt (i, (-0.5 wd, y)) withcolor white ;
-                draw thelabel.lft(i, ( 0.5 wd, y)) withcolor white ;
-            endfor ;
-
-            for i = -5 step 2 until 5:
-                numeric x ; x := i * 0.1 wd ;
-                draw (x, -0.5 ht) -- (x, 0.5 ht) ;
-                draw thelabel.bot(i, (x,  0.5 ht)) withcolor white ;
-                draw thelabel.top(i, (x, -0.5 ht)) withcolor white ;
-            endfor ;
-
-        ]], { note_index = note_index })
-    end)
-end
 
 
 ------------------------
@@ -155,22 +81,22 @@ X.main(function()
     -- Move the bears into the scene.
     for y1, y2, y3 in X.zip(
         X.chain(
-            X.animate(notes(00, 01), X.constant(-0.65 * ht)),
-            X.animate(notes(01, 10), X.range   (-0.65 * ht, 0.43 * ht, "css")),
-            X.animate(notes(10, 11), X.range   ( 0.43 * ht, 0.33 * ht, "css")),
-            X.animate(notes(11, 28), X.constant( 0.33 * ht))
+            X.animate(X.notes(00, 01), X.constant(-0.65 * ht)),
+            X.animate(X.notes(01, 10), X.range   (-0.65 * ht, 0.43 * ht, "css")),
+            X.animate(X.notes(10, 11), X.range   ( 0.43 * ht, 0.33 * ht, "css")),
+            X.animate(X.notes(11, 28), X.constant( 0.33 * ht))
         ),
         X.chain(
-            X.animate(notes(00, 11), X.constant(-0.65 * ht)),
-            X.animate(notes(11, 18), X.range   (-0.65 * ht, 0.15 * ht, "css")),
-            X.animate(notes(18, 19), X.range   ( 0.15 * ht, 0.00 * ht, "css")),
-            X.animate(notes(19, 28), X.constant( 0.00 * ht))
+            X.animate(X.notes(00, 11), X.constant(-0.65 * ht)),
+            X.animate(X.notes(11, 18), X.range   (-0.65 * ht, 0.15 * ht, "css")),
+            X.animate(X.notes(18, 19), X.range   ( 0.15 * ht, 0.00 * ht, "css")),
+            X.animate(X.notes(19, 28), X.constant( 0.00 * ht))
         ),
         X.chain(
-            X.animate(notes(00, 19), X.constant(-0.65 * ht)),
-            X.animate(notes(19, 27), X.range   (-0.65 * ht, -0.13 * ht, "css")),
-            X.animate(notes(27, 28), X.range   (-0.13 * ht, -0.33 * ht, "css")),
-            X.animate(notes(28, 28), X.constant(-0.33 * ht))
+            X.animate(X.notes(00, 19), X.constant(-0.65 * ht)),
+            X.animate(X.notes(19, 27), X.range   (-0.65 * ht, -0.13 * ht, "css")),
+            X.animate(X.notes(27, 28), X.range   (-0.13 * ht, -0.33 * ht, "css")),
+            X.animate(X.notes(28, 28), X.constant(-0.33 * ht))
         )
     ) do
         X.page(function()
@@ -183,8 +109,8 @@ X.main(function()
 
     -- Rotate the bears and then pause.
     for angle in X.chain(
-        X.animate(notes(28, 36), X.range(0, 360, "linear")),
-        X.animate(notes(36, 37), X.constant(0))
+        X.animate(X.notes(28, 36), X.range(0, 360, "linear")),
+        X.animate(X.notes(36, 37), X.constant(0))
     ) do
         X.page(function()
             bears {

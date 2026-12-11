@@ -17,9 +17,11 @@ Compiling
 
 Provided that you have the necessary tools installed (`context` from
 TeX Live 2026, `ffmpeg`, `bc`, and `wget`), you should just need to `cd`
-to the directory for the relevant segment and run `make`. If you're not
-using Max's computer, you may need to manually set the GPU used for
-encoding by setting the `dri` parameter; for example:
+to the directory for the relevant segment and run `make mode=final`. For
+faster compilation, instead run `make mode=draft`.
+
+If you're not using Max's computer, you may need to manually set the GPU
+used for encoding by setting the `dri` parameter; for example:
 
 ```console
 $ make dri=/dev/dri/renderD128
@@ -38,7 +40,7 @@ Compilation should be relatively fast; for example, I can compile a
 
 ```console
 $ touch greatest-of-them-all.cld
-$ make | ts -s -- '%.s'
+$ make mode=draft | ts -s -- '%.s'
 0.000008 Compiling example.cld to example.pdf...
 1.009904 system          | total runtime: 0.888 seconds of 1.017 seconds
 1.010141 PDF generated: example.pdf

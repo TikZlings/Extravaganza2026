@@ -21,6 +21,7 @@ local yield <const> = coroutine.yield
 X.frame_rate = document.getargument("frame-rate") --- @type number
 X.height = document.getargument("height") --- @type number
 X.width = document.getargument("width") --- @type number
+X.draft_mode = document.getargument("mode") == "draft"
 
 -- Setup the page
 ctx.setupcolors {
@@ -257,6 +258,20 @@ function X.range(start_value, end_value, ease)
     end
 end
 
+-- Synchronize the animation with the audio.
+local notes <const> = { [0] = 0 }
+if file.is_readable(file.addsuffix(tex.jobname, "notes")) then
+    local data = assert(io.loaddata(file.addsuffix(tex.jobname, "notes")))
+    for note in data:gmatch("[^\n]+") do
+        table.insert(notes, tonumber(note))
+    end
+end
+table.insert(notes, math.huge)
+
+function X.notes(start, stop)
+    return notes[stop] - notes[start]
+end
+
 
 ---------------------
 --- Document Body ---
@@ -309,4 +324,34 @@ function X.main(func)
     ctx.stoptext()
 end
 
+-- Label the notes and draw the grid when in draft mode.
+if X.draft_mode then
+    local note_index = 0
+    table.insert(X.every_page.after, function()
+        if X.var.frame / X.frame_rate >= notes[note_index + 1] then
+            note_index = note_index + 1
+        end
+        X.mp([[
+            defaultfont := "\truefontname{SansBold}*default" ;
+            draw textext("%note_index%") scaled 5 ;
+
+            for i = -5 step 2 until 5:
+                numeric y ; y := i * 0.1 ht ;
+                draw (-0.5 wd, y) -- (0.5 wd, y) ;
+                draw thelabel.rt (i, (-0.5 wd, y)) withcolor white ;
+                draw thelabel.lft(i, ( 0.5 wd, y)) withcolor white ;
+            endfor ;
+
+            for i = -5 step 2 until 5:
+                numeric x ; x := i * 0.1 wd ;
+                draw (x, -0.5 ht) -- (x, 0.5 ht) ;
+                draw thelabel.bot(i, (x,  0.5 ht)) withcolor white ;
+                draw thelabel.top(i, (x, -0.5 ht)) withcolor white ;
+            endfor ;
+
+        ]], { note_index = note_index })
+    end)
+end
+
+-- Return the module table.
 return X
