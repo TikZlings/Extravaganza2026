@@ -20,18 +20,11 @@ TeX Live 2026, `ffmpeg`, `bc`, and `wget`), you should just need to `cd`
 to the directory for the relevant segment and run `make mode=final`. For
 faster compilation, instead run `make mode=draft`.
 
-If you're not using Max's computer, you may need to manually set the GPU
-used for encoding by setting the `dri` parameter; for example:
-
-```console
-$ make dri=/dev/dri/renderD128
-```
-
 Alternatively, if you want to create the video using your own scripts,
 you can compile only the PDFs by running:
 
 ```console
-$ make pdf
+$ make pdf mode=final
 ```
 
 Compilation should be relatively fast; for example, I can compile a

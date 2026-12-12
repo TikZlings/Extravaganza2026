@@ -22,13 +22,26 @@ ifndef mode
 endif
 
 ifeq "${mode}" "draft"
+	# Use hardware encoding, which is the fastest option.
 	video_codec ?= hevc_vaapi  # h.265 is faster than h.264 on my machine.
 	audio_codec ?= copy  # Just copying is the fastest option.
-	compression_level ?= 0
+	ffmpeg_pre_flags ?= \
+		-vaapi_device '/dev/dri/renderD128' \
+		-hwaccel 'vaapi' \
+		# (end of variable)
+	ffmpeg_post_flags ?= \
+		-compression_level '0' \
+		-vf 'format=nv12|vaapi,hwupload' \
+		# (end of variable)
 else ifeq "${mode}" "final"
-	video_codec ?= h264_vaapi  # h.264 is the most widely supported codec.
+	# Use software encoding, which is more compatible and higher quality.
+	video_codec ?= libx264  # h.264 is the most widely supported codec.
 	audio_codec ?= aac  # Ditto.
-	compression_level ?= 1
+	ffmpeg_pre_flags ?=
+	ffmpeg_post_flags ?= \
+		-tune 'animation' \
+		-preset 'slow' \
+		# (end of variable)
 else
     $(error "Invalid mode: ${mode}")
 endif
@@ -38,7 +51,6 @@ frame_rate ?= 25  # The target frame rate, in FPS.
 width ?= 1920  # The target width of the video, in pixels.
 height ?= 1080  # The target height of the video, in pixels.
 tex_scale ?= 12  # The size of the PDF pages.
-dri ?= /dev/dri/renderD128  # The graphics card to use for encoding.
 
 # Derived variables
 tex_width := $(shell echo "${width} / ${tex_scale}" | bc --mathlib)
@@ -100,8 +112,7 @@ define video =
 	DRI_PRIME=1 ffmpeg \
 		-hide_banner -loglevel error \
 		-y \
-		-vaapi_device ${dri} \
-		-hwaccel vaapi \
+		${ffmpeg_pre_flags} \
 		-framerate '${frame_rate}' \
 		-i "$$temp_dir/out-$$pattern.ppm" \
 		-ss '${3}' \
@@ -109,8 +120,7 @@ define video =
 		-shortest \
 		-c:a ${audio_codec} \
 		-c:v ${video_codec} \
-		-compression_level '${compression_level}' \
-		-vf "format=nv12|vaapi,hwupload" \
+		${ffmpeg_post_flags} \
 		-movflags +faststart \
 		"${4}"
 
