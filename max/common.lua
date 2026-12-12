@@ -268,6 +268,10 @@ if file.is_readable(file.addsuffix(tex.jobname, "notes")) then
 end
 table.insert(notes, math.huge)
 
+--- Get the duration between two notes
+--- @param start integer The starting note index
+--- @param stop integer The ending note index
+--- @return number seconds The duration between the two notes
 function X.notes(start, stop)
     return notes[stop] - notes[start]
 end
@@ -328,7 +332,7 @@ end
 if X.draft_mode then
     local note_index = 0
     table.insert(X.every_page.after, function()
-        if X.var.frame / X.frame_rate >= notes[note_index + 1] then
+        while X.var.frame / X.frame_rate >= notes[note_index + 1] do
             note_index = note_index + 1
         end
         X.mp([[

@@ -44,7 +44,7 @@ end)
 ------------------------
 
 -- Define the list of bear positions.
-local bears = {
+local bears <const> = {
     { x = -0.15 * wd, y =  0.33 * ht },
     { x =  0.25 * wd, y =  0.33 * ht },
     { x =  0.40 * wd, y =  0.33 * ht },
@@ -60,7 +60,7 @@ local bears = {
     { x =  0.40 * wd, y = -0.33 * ht },
 }
 
-local by_row, rows = {}, {}
+local by_row <const>, rows <const> = {}, {}
 for _, bear in ipairs(bears) do
     if not by_row[bear.y] then
         by_row[bear.y] = {}
@@ -70,7 +70,7 @@ for _, bear in ipairs(bears) do
 end
 table.sort(rows, function(a, b) return a > b end)
 
-local by_column, columns = {}, {}
+local by_column <const>, columns <const> = {}, {}
 for _, bear in ipairs(bears) do
     if not by_column[bear.x] then
         by_column[bear.x] = {}
@@ -80,14 +80,19 @@ for _, bear in ipairs(bears) do
 end
 table.sort(columns)
 
--- Draw a bear at the given position.
-local function bear(x, y, angle)
+--- Draw a bear
+--- @param x number
+--- @param y number
+--- @param angle number
+--- @param scale number
+local function bear(x, y, angle, scale)
     X.mp([[
         draw %bear%
+            scaled %scale%
             rotated %angle%
             shifted (%x%, %y%)
         ;
-    ]], { x = x, y = y, angle = angle })
+    ]], { x = x, y = y, angle = angle, scale = scale })
 end
 
 
@@ -119,13 +124,13 @@ X.main(function()
     ) do
         X.page(function()
             for _, x in ipairs(by_row[rows[1]]) do
-                bear(x, y1, 0)
+                bear(x, y1, 0, 1)
             end
             for _, x in ipairs(by_row[rows[2]]) do
-                bear(x, y2, 0)
+                bear(x, y2, 0, 1)
             end
             for _, x in ipairs(by_row[rows[3]]) do
-                bear(x, y3, 0)
+                bear(x, y3, 0, 1)
             end
         end)
     end
@@ -133,17 +138,46 @@ X.main(function()
     -- Rotate the bears and then pause.
     for angle in X.chain(
         X.animate(X.notes(28, 36), X.range(0, 360, "linear")),
-        X.animate(X.notes(36, 37), X.constant(0))
+        X.animate(X.notes(36, 38), X.constant(0))
     ) do
         X.page(function()
             for _, b in ipairs(bears) do
-                bear(b.x, b.y, angle)
+                bear(b.x, b.y, angle, 1)
             end
         end)
     end
 
+    -- Have each bear jump up, column-by-column.
+    for i, timings in ipairs {
+        { 38, 40, 41, 43, 44 },
+        { 44, 46, 47, 49, 50 },
+        { 50, 52, 53, 55, 56 },
+        { 56, 58, 59, 61, 62 },
+        { 62, 64, 65, 67, 68 },
+        { 68, 70, 71, 73, 74 },
+        { 74, 76, 77, 79, 80 },
+    } do
+        for timing in X.chain(
+            X.animate(X.notes(timings[1], timings[2]), X.range(0, 1, "css")),
+            X.animate(X.notes(timings[2], timings[3]), X.constant(1)),
+            X.animate(X.notes(timings[3], timings[4]), X.range(1, 0, "css")),
+            X.animate(X.notes(timings[4], timings[5]), X.constant(0))
+        ) do
+            X.page(function()
+                for _, b in ipairs(bears) do
+                    local y_offset, scale = 0, 1
+                    if b.x == columns[i] then
+                        y_offset = timing * 0.15 * ht
+                        scale = 1 + timing * 0.25
+                    end
+                    bear(b.x, b.y + y_offset, 0, scale)
+                end
+            end)
+        end
+    end
+
     -- Stall so that we can see the notes.
-    for _ in X.animate(X.notes(37, 153), X.constant(0)) do
+    for _ in X.animate(5, X.constant(0)) do
         X.page(function() end)
     end
 end)
