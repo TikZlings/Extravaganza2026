@@ -13,7 +13,7 @@ aspectratio=169
 
 \makeatletter
 \def\battext{bat}
-\def\myscale{0.275}
+\def\myscale{0.26}
 \newcommand{\inserttikzlings}{
   \pretocmd{\tikzlings@names@clist}{duck,}{}{}%
   \foreach \x in \tikzlings@names@clist {
@@ -34,11 +34,12 @@ aspectratio=169
 
 % title
 \node[font=\bfseries\Huge\sffamily\scshape,text width=7.5cm,align=center] at (current page.center) {The \\Great \\ Tikzlings \\ Christmas \\Extravaganza \\ \the\year };
+\node[rotate=-20] at (13.7,4.5) {\includegraphics[width=4.5cm]{10years}};
 \end{tikzpicture}
 
-\hspace*{3cm}\tikz[rotate=-20,scale=0.275]{\bat}
+\hspace*{3cm}\tikz[rotate=-20,scale=0.26]{\bat}
 
-\hfill\inserttikzlings
+\hfill\includegraphics[height=0.5cm]{Cheetah}\inserttikzlings
 
 \end{frame}
 
