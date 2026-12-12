@@ -43,33 +43,51 @@ end)
 --- Helper Functions ---
 ------------------------
 
-local function bears(t)
+-- Define the list of bear positions.
+local bears = {
+    { x = -0.15 * wd, y =  0.33 * ht },
+    { x =  0.25 * wd, y =  0.33 * ht },
+    { x =  0.40 * wd, y =  0.33 * ht },
+    { x = -0.15 * wd, y =  0.00 * ht },
+    { x =  0.25 * wd, y =  0.00 * ht },
+    { x =  0.40 * wd, y =  0.00 * ht },
+    { x = -0.42 * wd, y = -0.33 * ht },
+    { x = -0.28 * wd, y = -0.33 * ht },
+    { x = -0.15 * wd, y = -0.33 * ht },
+    { x = -0.02 * wd, y = -0.33 * ht },
+    { x =  0.12 * wd, y = -0.33 * ht },
+    { x =  0.25 * wd, y = -0.33 * ht },
+    { x =  0.40 * wd, y = -0.33 * ht },
+}
+
+local by_row, rows = {}, {}
+for _, bear in ipairs(bears) do
+    if not by_row[bear.y] then
+        by_row[bear.y] = {}
+        insert(rows, bear.y)
+    end
+    insert(by_row[bear.y], bear.x)
+end
+table.sort(rows, function(a, b) return a > b end)
+
+local by_column, columns = {}, {}
+for _, bear in ipairs(bears) do
+    if not by_column[bear.x] then
+        by_column[bear.x] = {}
+        insert(columns, bear.x)
+    end
+    insert(by_column[bear.x], bear.y)
+end
+table.sort(columns)
+
+-- Draw a bear at the given position.
+local function bear(x, y, angle)
     X.mp([[
-        randomseed := %frame% div 12;
-
-        vardef bear(expr angle, x, y) =
-            draw %bear%
-                rotated (angle + 1 normaldeviate)
-                shifted (x + 0.25 normaldeviate, y + 0.25 normaldeviate)
-            ;
-        enddef ;
-
-        bear(%angle%, -0.15 wd, %y1%);
-        bear(%angle%,  0.25 wd, %y1%);
-        bear(%angle%,  0.40 wd, %y1%);
-
-        bear(%angle%, -0.15 wd, %y2%);
-        bear(%angle%,  0.25 wd, %y2%);
-        bear(%angle%,  0.40 wd, %y2%);
-
-        bear(%angle%, -0.42 wd, %y3%);
-        bear(%angle%, -0.28 wd, %y3%);
-        bear(%angle%, -0.15 wd, %y3%);
-        bear(%angle%, -0.02 wd, %y3%);
-        bear(%angle%,  0.12 wd, %y3%);
-        bear(%angle%,  0.25 wd, %y3%);
-        bear(%angle%,  0.40 wd, %y3%);
-    ]], t)
+        draw %bear%
+            rotated %angle%
+            shifted (%x%, %y%)
+        ;
+    ]], { x = x, y = y, angle = angle })
 end
 
 
@@ -83,27 +101,32 @@ X.main(function()
         X.chain(
             X.animate(X.notes(00, 01), X.constant(-0.65 * ht)),
             X.animate(X.notes(01, 10), X.range   (-0.65 * ht, 0.43 * ht, "css")),
-            X.animate(X.notes(10, 11), X.range   ( 0.43 * ht, 0.33 * ht, "css")),
-            X.animate(X.notes(11, 28), X.constant( 0.33 * ht))
+            X.animate(X.notes(10, 11), X.range   ( 0.43 * ht, rows[1], "css")),
+            X.animate(X.notes(11, 28), X.constant(rows[1]))
         ),
         X.chain(
             X.animate(X.notes(00, 11), X.constant(-0.65 * ht)),
             X.animate(X.notes(11, 18), X.range   (-0.65 * ht, 0.15 * ht, "css")),
-            X.animate(X.notes(18, 19), X.range   ( 0.15 * ht, 0.00 * ht, "css")),
-            X.animate(X.notes(19, 28), X.constant( 0.00 * ht))
+            X.animate(X.notes(18, 19), X.range   ( 0.15 * ht, rows[2], "css")),
+            X.animate(X.notes(19, 28), X.constant(rows[2]))
         ),
         X.chain(
             X.animate(X.notes(00, 19), X.constant(-0.65 * ht)),
             X.animate(X.notes(19, 27), X.range   (-0.65 * ht, -0.13 * ht, "css")),
-            X.animate(X.notes(27, 28), X.range   (-0.13 * ht, -0.33 * ht, "css")),
-            X.animate(X.notes(28, 28), X.constant(-0.33 * ht))
+            X.animate(X.notes(27, 28), X.range   (-0.13 * ht, rows[3], "css")),
+            X.animate(X.notes(28, 28), X.constant(rows[3]))
         )
     ) do
         X.page(function()
-            bears {
-                y1 = y1, y2 = y2, y3 = y3,
-                angle = 0,
-            }
+            for _, x in ipairs(by_row[rows[1]]) do
+                bear(x, y1, 0)
+            end
+            for _, x in ipairs(by_row[rows[2]]) do
+                bear(x, y2, 0)
+            end
+            for _, x in ipairs(by_row[rows[3]]) do
+                bear(x, y3, 0)
+            end
         end)
     end
 
@@ -113,10 +136,14 @@ X.main(function()
         X.animate(X.notes(36, 37), X.constant(0))
     ) do
         X.page(function()
-            bears {
-                y1 = 0.33 * ht, y2 = 0.00 * ht, y3 = -0.33 * ht,
-                angle = angle,
-            }
+            for _, b in ipairs(bears) do
+                bear(b.x, b.y, angle)
+            end
         end)
+    end
+
+    -- Stall so that we can see the notes.
+    for _ in X.animate(X.notes(37, 153), X.constant(0)) do
+        X.page(function() end)
     end
 end)

@@ -105,6 +105,7 @@ define video =
 	if [ "$$pages" -lt 10 ]; then pattern="%01d"
 	elif [ "$$pages" -lt 100 ]; then pattern="%02d"
 	elif [ "$$pages" -lt 1000 ]; then pattern="%03d"
+	elif [ "$$pages" -lt 10000 ]; then pattern="%04d"
 	else echo "Error: Too many pages in PDF file."
 		exit 1
 	fi
