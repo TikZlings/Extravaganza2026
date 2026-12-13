@@ -31,9 +31,10 @@ greatest-of-them-all.oga: checksums.txt
 	$(call download,${audio_url},${<},${@})
 
 greatest-of-them-all.notes: greatest-of-them-all.oga
-	aubionotes '${<}' \
-	| cut --fields=2 --only-delimited \
-	> '${@}'
+	# We mark the ".notes" file as an order-only dependency and commit it to Git
+	# so that users can still compile the video even if they don't have
+	# aubionotes installed.
+	aubionotes '${<}' > '${@}'
 
 .DEFAULT_GOAL := greatest-of-them-all.mp4
 greatest-of-them-all.mp4: \

@@ -11,11 +11,13 @@
 local X <const> = {}
 
 -- Shorthands
-local bp <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
-local ctx <const> = context
-local _mp <const> = ctx.metafun --- @type fun(s: string, ...: any): nil
+local bp     <const> = string.formatters["%0.5fbp"] --- @type fun(n:number):string
+local ctx    <const> = context
+local _mp    <const> = ctx.metafun --- @type fun(s: string, ...: any): nil
 local unpack <const> = table.unpack
-local yield <const> = coroutine.yield
+local yield  <const> = coroutine.yield
+local insert <const> = table.insert
+local round  <const> = math.round
 
 -- Get the document parameters
 X.frame_rate = document.getargument("frame-rate") --- @type number
@@ -259,21 +261,29 @@ function X.range(start_value, end_value, ease)
 end
 
 -- Synchronize the animation with the audio.
-local notes <const> = { [0] = 0 }
+local beats <const> = { [0] = 0 }  --- @type number[]
+X.notes = {}  --- @type { start: number, stop: number, duration: number, pitch: integer }[]
+
 if file.is_readable(file.addsuffix(tex.jobname, "notes")) then
     local data = assert(io.loaddata(file.addsuffix(tex.jobname, "notes")))
-    for note in data:gmatch("[^\n]+") do
-        table.insert(notes, tonumber(note))
+    for pitch, start, stop in data:gmatch("(%S+)\t(%S+)\t(%S+)\n") do
+        insert(beats, tonumber(start))
+        insert(X.notes, {
+            start    = tonumber(start),
+            stop     = tonumber(stop),
+            duration = tonumber(stop) - tonumber(start),
+            pitch    = math.tointeger(pitch),
+        })
     end
 end
-table.insert(notes, math.huge)
+insert(beats, math.huge)
 
 --- Get the duration between two notes
 --- @param start integer The starting note index
 --- @param stop integer The ending note index
 --- @return number seconds The duration between the two notes
-function X.notes(start, stop)
-    return notes[stop] - notes[start]
+function X.beats(start, stop)
+    return round((beats[stop] - beats[start]) * X.frame_rate) / X.frame_rate
 end
 
 
@@ -331,8 +341,8 @@ end
 -- Label the notes and draw the grid when in draft mode.
 if X.draft_mode then
     local note_index = 0
-    table.insert(X.every_page.after, function()
-        while X.var.frame / X.frame_rate >= notes[note_index + 1] do
+    insert(X.every_page.after, function()
+        while X.var.frame / X.frame_rate >= beats[note_index + 1] do
             note_index = note_index + 1
         end
         X.mp([[
