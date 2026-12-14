@@ -40,8 +40,8 @@ video_clips = [
 # convert2video xxx "The Greatest of Them All"
   VideoFileClip("../intermissions/Donau.mp4"),
   VideoFileClip("../samcarter/Donau/Donau.mp4"),
-# VideoFileClip("../intermissions/finale.mp4"),
-# VideoFileClip("../ulrike/finale/finale.mp4"),
+  VideoFileClip("../intermissions/finale.mp4"),
+  VideoFileClip("../ulrike/finale/finale.mp4"),
   VideoFileClip("../intermissions/credits.mp4"),
 ]
 

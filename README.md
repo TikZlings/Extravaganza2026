@@ -211,6 +211,11 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 - Source Code: [./samcarter/Donau/](https://github.com/TikZlings/Extravaganza2026/tree/main/samcarter/Donau/)
 
 ## Grand Finale
-* 0:00 -0.15
-* Eurovision Hymn
-* https://www.youtube.com/watch?v=SkGxxUPWJ28
+
+<img align="right" src="./ulrike/finale/finale.png" height="100">
+
+- Sound: Eurovision Hymn,
+  0:00 - 0:15,
+  https://www.youtube.com/watch?v=SkGxxUPWJ28
+
+- Source Code: [./ulrike/finale/](https://github.com/TikZlings/Extravaganza2026/tree/main/ulrike/finale/)
