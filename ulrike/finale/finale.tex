@@ -7,7 +7,7 @@
 \usetikzlibrary{tikzlings}
 \usetikzlibrary{ducks}
 \usepackage{tikzfins}
-
+\graphicspath{{include/}}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{background canvas}{}
 \AddToHook{shipout/foreground}
@@ -18,8 +18,8 @@
     \put(0pt,-\paperheight){%
     \begin{tikzpicture}
      \path[use as bounding box](0,0)rectangle(\textwidth,\textheight-1pt);
-     \node at ({5.4+sin(\thepage)},{28.8-0.0772*(\thepage)}) {\includegraphics[width=\paperwidth]{snowflakes}};
-     \node at ({5.4+cos(\thepage)},{28.8-0.0772*(\thepage)}) {\includegraphics[width=\paperwidth,page=2]{snowflakes}};
+     \node at ({5.4+sin(\thepage)},{28.8-0.0702*(\thepage)}) {\includegraphics[width=\paperwidth]{snowflakes}};
+     \node at ({5.4+cos(\thepage)},{28.8-0.0702*(\thepage)}) {\includegraphics[width=\paperwidth,page=2]{snowflakes}};
     \end{tikzpicture}} 
  }
 \ExplSyntaxOn    
