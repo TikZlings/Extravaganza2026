@@ -1,17 +1,27 @@
 # The Great TikZlings Christmas Extravaganza 2026
 
-This repository contains the souce code of the Great TikZlings Extravanganza 2026, brought to you by ...
-<!-- [Ulrike](https://github.com/u-fischer) & [Gert Fischer](https://github.com/g-fischer), [Carla Maggi](https://github.com/CarLaTeX), [Max Chernoff](https://github.com/gucci-on-fleek), [Paulo Cereda](https://github.com/cereda) and [samcarter](https://github.com/samcarter). -->
+This repository contains the souce code of the Great TikZlings Extravanganza 2026, brought to you by 
+[Ulrike](https://github.com/u-fischer) &
+[Gert Fischer](https://github.com/g-fischer),
+[Carla Maggi](https://github.com/CarLaTeX),
+[Max Chernoff](https://github.com/gucci-on-fleek),
+[Jasper Nice](https://github.com/Pseudonym321),
+[Jasper Habicht](https://github.com/jasperhabicht),
+[Paulo Cereda](https://github.com/cereda) and
+[samcarter](https://github.com/samcarter).
 
-The full video is available from ...
-
-<!-- [![](./intermissions/icon_large.png)](https://vimeo.com/1147001506) -->
+The full video is available from [![](./intermissions/icon_large.png)](https://vimeo.com/)
 
 ## Calendar
 
 To shorten the waiting time until the next Extravaganza, we created the exclusive "The Great TikZlings Calendar 2027". It has all important dates from the TeX-World and the Tikzling universe. Stay up to date!
 
-<!-- <a href="https://github.com/TikZlings/Extravaganza2025/blob/main/calendar/extravaganza_calendar.pdf"><img src="./calendar/extravaganza_calendar-preview.png" alt="The Great TikZlings Calendar 2026" height="400"></a> -->
+<a href="https://github.com/TikZlings/.github/tree/main/profile/resources/calendar/27_extravaganza_calendar_en.pdf?raw=true">
+  <img src="https://github.com/TikZlings/.github/tree/main/profile/resources/calendar/27_extravaganza_calendar_en-preview.png" alt="The great TikZlings Calendar 2027" title="The great TikZlings Calendar 2027" height="128">
+</a>
+<a href="https://github.com/TikZlings/.github/tree/main/profile/resources/calendar/27_extravaganza_calendar_de.pdf?raw=true">
+  <img src="https://github.com/TikZlings/.github/tree/main/profile/resources/calendar/27_extravaganza_calendar_de-preview.png" alt="Der große TikZlings Kalender 2027" title="Der große TikZlings Kalender 2027" height="128">
+</a>
 
 (The design was modified from LianTze Lim's fantastic calendar template  https://tex.my/category/calendar/ which made creating this calendar really easy.)
 
