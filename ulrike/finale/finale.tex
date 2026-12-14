@@ -1,0 +1,86 @@
+% !Mode:: "TeX:DE:UTF-8:Main"
+\documentclass[aspectratio=169]{beamer}
+\usepackage[svgnames,x11names]{xcolor}
+\usepackage[osf]{AlegreyaSans}
+\usepackage{tikz}
+\usepackage{tikzlings}
+\usetikzlibrary{tikzlings}
+\usetikzlibrary{ducks}
+\usepackage{tikzfins}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{background canvas}{}
+\AddToHook{shipout/foreground}
+ {%   
+    \put(0pt,-\paperheight){%
+     \includegraphics[height=\paperheight,width=\paperwidth]{foreground}}
+    \put(0.75\textwidth,-6cm){\includegraphics[width=4.5cm,angle=-20]{10years}} 
+    \put(0pt,-\paperheight){%
+    \begin{tikzpicture}
+     \path[use as bounding box](0,0)rectangle(\textwidth,\textheight-1pt);
+     \node at ({5.4+sin(\thepage)},{28.8-0.0772*(\thepage)}) {\includegraphics[width=\paperwidth]{snowflakes}};
+     \node at ({5.4+cos(\thepage)},{28.8-0.0772*(\thepage)}) {\includegraphics[width=\paperwidth,page=2]{snowflakes}};
+    \end{tikzpicture}} 
+ }
+\ExplSyntaxOn    
+\AddToHook{shipout/background}%
+{
+ \put(0,-\paperheight){%
+  \tikz{\fill[NavajoWhite!80!Goldenrod] (0,0) rectangle (\paperwidth,\paperheight);}}
+ \put(0,-0.9\paperheight){\tikz{\fill[red!50!black] (0,0) rectangle (\paperwidth,2cm);}}
+ \put(0.5\paperwidth,-0.5\paperheight)  
+  {\makebox[0pt]
+    {\int_compare:nNnTF{\value{page}}<{101}
+      {\includegraphics[width=0.5\paperwidth,keepaspectratio]{finale-17} }
+      {\includegraphics[page=\inteval{\value{page}-100},width=0.5\paperwidth,keepaspectratio]{finale-gallerie}}
+    }
+  }
+} 
+
+\newcommand\finalepic [4]{\tl_put_right:Nn#4{pic[thing/santa=red!80!black,#2,#3]{#1}}}
+\newcommand\finalepathaux[3]
+ { 
+   \def\YEAR{#1}
+   \tl_clear:N\l_tmpa_tl 
+   \tl_clear:N\l_tmpb_tl 
+   \clist_map_inline:nn 
+     {#3}
+     {\finalepic##1{}\l_tmpa_tl}
+   \clist_map_inline:nn 
+     {#3}
+     {\finalepic##1{thing/signpost=20\YEAR}\l_tmpb_tl} 
+     %\tl_show:N\l_tmpa_tl \tl_show:N\l_tmpb_tl
+ \int_compare:nNnTF{\x}<{46}
+  {
+   \path #2
+    \l_tmpa_tl;
+  }
+  {
+    \int_compare:nNnTF{\x}<{56}    
+     {
+       \begin{scope}[yshift=1cm]
+         \path #2 \l_tmpb_tl;
+       \end{scope}
+     }
+     {
+      \path #2
+       \l_tmpa_tl;
+     }
+  }
+ }    
+\ExplSyntaxOff
+\newcommand\finalepath[3]{
+  \foreach \x in {1,...,100}{
+    \begin{frame}
+    \begin{tikzpicture}[remember picture]
+    \path[use as bounding box](0,0)rectangle(\textwidth,\textheight-1pt);
+    \finalepathaux{#1}{#2}{#3}
+    \end{tikzpicture}
+    \end{frame}
+   }}  
+  
+\tikzset{cheetah/.pic={\node[anchor=south]{\includegraphics{cheetah}};}}
+\tikzset{seahorse/.pic=\seahorse}
+\begin{document}
+\input{finale-data}
+\end{document}
