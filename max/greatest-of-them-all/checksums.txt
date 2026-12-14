@@ -1,0 +1,7 @@
+# The Great TikZlings Christmas Extravaganza 2026 (Max's Files)
+# https://github.com/TikZlings/Extravaganza2026/tree/main/max
+# SPDX-License-Identifier: Zlib OR CC-BY-4.0+
+# SPDX-FileCopyrightText: 2026 Max Chernoff
+
+BLAKE2b (greatest-of-them-all.oga) = a3781d7fdd4734189262fd736fb68a92c9697522e9cbc9996e1643cc303e2d68f0a35436b74c0223b494fd92d304d6369165729932ee9703237b3d7f30f15db1
+BLAKE2b (bern.svg) = 202b120b7b97f15a7a6e3d60fff14f317db7d7a2439b6325b432a35ff0a957b4e03cb56741ea00a5dd115e967754f62a4d234fbb9198c17756277bcd5693a543

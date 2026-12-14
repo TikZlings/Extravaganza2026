@@ -1,0 +1,178 @@
+#!/usr/bin/env -S context --once --forcecld
+-- The Great TikZlings Christmas Extravaganza 2026 (Max's Files)
+-- https://github.com/TikZlings/Extravaganza2026/tree/main/max
+-- SPDX-License-Identifier: Zlib OR CC-BY-4.0+
+-- SPDX-FileCopyrightText: 2026 Max Chernoff
+
+----------------------
+--- Initialization ---
+----------------------
+
+-- Constants.
+local X      <const> = require("common")
+local ht     <const> = X.height
+local wd     <const> = X.width
+local insert <const> = table.insert
+local min    <const> = math.min
+
+-- Set up the background.
+local background = X.include_image(
+    "greatest-of-them-all.jpg", X.width + 2, nil, true
+)
+X.set_background(background)
+
+-- Include the bear image.
+X.var.bear = X.latex [[
+    \begin{scope}[scale=1.4]
+        \bear \bearwear[
+            v-neckline,
+            shirt=red!50!black,
+        ]
+    \end{scope}
+]]
+
+-- Include the Bern coat of arms.
+X.var.bern = X.include_image("bern.svg", 0.2 * X.width)
+insert(X.every_page.before, function()
+    X.mp [[
+        draw %bern% shifted (-0.33 wd, 0.20 ht);
+    ]]
+end)
+
+
+------------------------
+--- Helper Functions ---
+------------------------
+
+-- Define the list of bear positions.
+local bears <const> = {
+    { x = -0.15 * wd, y =  0.33 * ht },
+    { x =  0.25 * wd, y =  0.33 * ht },
+    { x =  0.40 * wd, y =  0.33 * ht },
+    { x = -0.15 * wd, y =  0.00 * ht },
+    { x =  0.25 * wd, y =  0.00 * ht },
+    { x =  0.40 * wd, y =  0.00 * ht },
+    { x = -0.42 * wd, y = -0.33 * ht },
+    { x = -0.28 * wd, y = -0.33 * ht },
+    { x = -0.15 * wd, y = -0.33 * ht },
+    { x = -0.02 * wd, y = -0.33 * ht },
+    { x =  0.12 * wd, y = -0.33 * ht },
+    { x =  0.25 * wd, y = -0.33 * ht },
+    { x =  0.40 * wd, y = -0.33 * ht },
+}
+
+local by_row <const>, rows <const> = {}, {}
+for _, bear in ipairs(bears) do
+    if not by_row[bear.y] then
+        by_row[bear.y] = {}
+        insert(rows, bear.y)
+    end
+    insert(by_row[bear.y], bear.x)
+end
+table.sort(rows, function(a, b) return a > b end)
+
+local by_column <const>, columns <const> = {}, {}
+for _, bear in ipairs(bears) do
+    if not by_column[bear.x] then
+        by_column[bear.x] = {}
+        insert(columns, bear.x)
+    end
+    insert(by_column[bear.x], bear.y)
+end
+table.sort(columns)
+
+--- Draw a bear
+--- @param x number
+--- @param y number
+--- @param angle number
+--- @param scale number
+local function bear(x, y, angle, scale)
+    X.mp([[
+        draw %bear%
+            scaled %scale%
+            rotated %angle%
+            shifted (%x%, %y%)
+        ;
+    ]], { x = x, y = y, angle = angle, scale = scale })
+end
+
+
+--------------
+--- Frames ---
+--------------
+
+X.main(function()
+    -- Move the bears into the scene.
+    for y1, y2, y3 in X.zip(
+        X.chain(
+            X.animate(X.beats(00, 01), X.constant(-0.65 * ht)),
+            X.animate(X.beats(01, 10), X.range   (-0.65 * ht, 0.43 * ht, "css")),
+            X.animate(X.beats(10, 11), X.range   ( 0.43 * ht, rows[1], "css")),
+            X.animate(X.beats(11, 28), X.constant(rows[1]))
+        ),
+        X.chain(
+            X.animate(X.beats(00, 11), X.constant(-0.65 * ht)),
+            X.animate(X.beats(11, 18), X.range   (-0.65 * ht, 0.15 * ht, "css")),
+            X.animate(X.beats(18, 19), X.range   ( 0.15 * ht, rows[2], "css")),
+            X.animate(X.beats(19, 28), X.constant(rows[2]))
+        ),
+        X.chain(
+            X.animate(X.beats(00, 19), X.constant(-0.65 * ht)),
+            X.animate(X.beats(19, 27), X.range   (-0.65 * ht, -0.13 * ht, "css")),
+            X.animate(X.beats(27, 28), X.range   (-0.13 * ht, rows[3], "css")),
+            X.animate(X.beats(28, 28), X.constant(rows[3]))
+        )
+    ) do
+        X.page(function()
+            for _, x in ipairs(by_row[rows[1]]) do
+                bear(x, y1, 0, 1)
+            end
+            for _, x in ipairs(by_row[rows[2]]) do
+                bear(x, y2, 0, 1)
+            end
+            for _, x in ipairs(by_row[rows[3]]) do
+                bear(x, y3, 0, 1)
+            end
+        end)
+    end
+
+    -- Rotate the bears and then pause.
+    for angle in X.chain(
+        X.animate(X.beats(28, 36), X.range(0, 360, "linear")),
+        X.animate(X.beats(36, 38), X.constant(0))
+    ) do
+        X.page(function()
+            for _, b in ipairs(bears) do
+                bear(b.x, b.y, angle, 1)
+            end
+        end)
+    end
+
+    -- Move the bears up and down according to the pitch of the notes.
+    local cumulative = 0
+    for i = 38, 90 + 1 do
+        local note  <const> = X.notes[i]
+        local prev  <const> = X.notes[i - 1]
+        local move  <const> = min(note.duration, X.beats(i, i + 1))
+        local pause <const> = X.beats(i, i + 1) - move
+        local delta <const> = (0.015 * ht) * (note.pitch - prev.pitch)
+
+        for y_offset in X.chain(
+            X.animate(move, X.range(cumulative, cumulative + delta, "cosine")),
+            X.animate(pause, X.constant(cumulative + delta))
+        ) do
+            X.page(function()
+                for _, b in ipairs(bears) do
+                    bear(b.x, b.y + y_offset, 0, 1)
+                end
+            end)
+        end
+
+        cumulative = cumulative + delta
+    end
+
+    -- Stall so that we can see the beats.
+    for _ in X.animate(5, X.constant(0)) do
+        X.page(function() end)
+    end
+end)
