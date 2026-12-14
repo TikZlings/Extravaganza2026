@@ -17,10 +17,10 @@ The full video is available from [![](./intermissions/icon_large.png)](https://v
 To shorten the waiting time until the next Extravaganza, we created the exclusive "The Great TikZlings Calendar 2027". It has all important dates from the TeX-World and the Tikzling universe. Stay up to date!
 
 <a href="https://github.com/TikZlings/.github/tree/main/profile/resources/calendar/27_extravaganza_calendar_en.pdf?raw=true">
-  <img src="https://github.com/TikZlings/.github/tree/main/profile/resources/calendar/27_extravaganza_calendar_en-preview.png" alt="The great TikZlings Calendar 2027" title="The great TikZlings Calendar 2027" height="128">
+  <img src="./calendar/extravaganza_calendar_en-preview.png" alt="The great TikZlings Calendar 2027" title="The great TikZlings Calendar 2027" height="128">
 </a>
 <a href="https://github.com/TikZlings/.github/tree/main/profile/resources/calendar/27_extravaganza_calendar_de.pdf?raw=true">
-  <img src="https://github.com/TikZlings/.github/tree/main/profile/resources/calendar/27_extravaganza_calendar_de-preview.png" alt="Der große TikZlings Kalender 2027" title="Der große TikZlings Kalender 2027" height="128">
+  <img src="./calendar/extravaganza_calendar_de-preview.png" alt="Der große TikZlings Kalender 2027" title="Der große TikZlings Kalender 2027" height="128">
 </a>
 
 (The design was modified from LianTze Lim's fantastic calendar template  https://tex.my/category/calendar/ which made creating this calendar really easy.)
