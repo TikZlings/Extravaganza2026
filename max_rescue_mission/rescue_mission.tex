@@ -1,0 +1,18 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{tikz}
+\setbeamertemplate{navigation symbols}{}
+
+\begin{document}
+
+\begin{frame}[label=foo]
+\begin{tikzpicture}[remember picture,overlay]
+\node at (current page.center) {\includegraphics[width=\paperwidth]{./include/greatest-of-them-all-\insertoverlaynumber}};
+\end{tikzpicture}
+\pause[237]
+\end{frame}
+
+\againframe<112-237>{foo}
+\againframe<112-237>{foo}
+
+\end{document}

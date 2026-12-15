@@ -91,7 +91,7 @@ convert2video jasper "Bear Necessities"
 convert2video Florilegium "Vola, Vola\par \medskip \footnotesize featuring\,\,the\,\,florilegium\,\,package\par"
 convert2video Innsbruck "Commercial Break \mbox{Dante @ Innsbruck}"
 convert2video slowchristmas "Slow Christmas"
-# convert2video xxx "The Greatest of Them All"
+convert2video rescue_mission "The Greatest of Them All"
 convert2video Donau "Commercial Break Dante @ Ulm"
 convert2video finale "Grand Finale"
 repeatconvert credits "./extravaganza-credits.pdf" 150

@@ -37,7 +37,8 @@ video_clips = [
   VideoFileClip("../samcarter/Innsbruck/Innsbruck.mp4"),
   VideoFileClip("../intermissions/slowchristmas.mp4"),
   VideoFileClip("../ulrike/slowchristmas/slowchristmas.mp4"),
-# convert2video xxx "The Greatest of Them All"
+  VideoFileClip("../intermissions/rescue_mission.mp4"),
+  VideoFileClip("../max_rescue_mission/rescue_mission.mp4"),
   VideoFileClip("../intermissions/Donau.mp4"),
   VideoFileClip("../samcarter/Donau/Donau.mp4"),
   VideoFileClip("../intermissions/finale.mp4"),
