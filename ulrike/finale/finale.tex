@@ -41,6 +41,9 @@
 \newcommand\finalepathaux[3]
  { 
    \def\YEAR{#1}
+   \begin{scope}[xshift=0.6\textwidth,yshift=2cm]
+   \thing[signpost=\textbf{20\YEAR}]
+   \end{scope}
    \tl_clear:N\l_tmpa_tl 
    \tl_clear:N\l_tmpb_tl 
    \clist_map_inline:nn 
@@ -48,7 +51,7 @@
      {\finalepic##1{}\l_tmpa_tl}
    \clist_map_inline:nn 
      {#3}
-     {\finalepic##1{thing/signpost=20\YEAR}\l_tmpb_tl} 
+     {\finalepic##1{}\l_tmpb_tl} 
      %\tl_show:N\l_tmpa_tl \tl_show:N\l_tmpb_tl
  \int_compare:nNnTF{\x}<{46}
   {
