@@ -177,10 +177,13 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 ## The Greatest of Them All
 
-* 0:20 - 0:38
-* Heil to the Chief
-* https://www.youtube.com/watch?v=9AIAKVst7jw
-* Background: greatest.jpeg (Fischer)
+<img align="right" src="./max_rescue_mission/rescue_mission.png" height="100">
+
+- Sound: Hail to the Chief
+  0:20 - 0:38
+  https://www.youtube.com/watch?v=9AIAKVst7jw
+
+- Source Code: [./max/greatest-of-them-all/](https://github.com/TikZlings/Extravaganza2026/tree/main/max/greatest-of-them-all/)
 
 ## Commercial Break
 
