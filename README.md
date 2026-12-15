@@ -175,7 +175,7 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 
 - Source Code: [./ulrike/slowchristmas/](https://github.com/TikZlings/Extravaganza2026/tree/main/ulrike/slowchristmas/)
 
-## The Greatest of Them All
+## Hail to the Chief
 
 <img align="right" src="./max_rescue_mission/rescue_mission.png" height="100">
 
