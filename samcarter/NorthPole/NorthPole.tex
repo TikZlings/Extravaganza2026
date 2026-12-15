@@ -10,7 +10,8 @@
 \begin{frame}
   \begin{tikzpicture}[remember picture, overlay]
     \node[rotate=-20] at (17-0.027*\thepage,0.007*\thepage) {\includegraphics[width=3cm]{rudolf-duck-UF}};
-    \penguin[santa,yshift=-3.9cm,xshift=1.5cm]
+    \node[xscale=-1] at (1.8,-2) {\includegraphics[width=3cm]{rudolf}};
+%    \penguin[santa,yshift=-3.9cm,xshift=1.5cm]
     \snowman[tophat,yshift=-3.5cm,xshift=11.5cm]
     \begin{scope}[yshift=0.25cm]
       \clip (current page.south west) rectangle ++(6,3);
