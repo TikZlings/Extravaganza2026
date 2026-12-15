@@ -180,8 +180,8 @@ To shorten the waiting time until the next Extravaganza, we created the exclusiv
 <img align="right" src="./max_rescue_mission/rescue_mission.png" height="100">
 
 - Sound: Hail to the Chief
-  0:20 - 0:38
-  https://www.youtube.com/watch?v=9AIAKVst7jw
+  0:05 -
+  https://commons.wikimedia.org/wiki/File:Four_Ruffles_and_Flourishes_and_Hail_to_the_Chief.ogg
 
 - Source Code: [./max/greatest-of-them-all/](https://github.com/TikZlings/Extravaganza2026/tree/main/max/greatest-of-them-all/)
 
