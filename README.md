@@ -10,7 +10,7 @@ This repository contains the souce code of the Great TikZlings Extravanganza 202
 [Paulo Cereda](https://github.com/cereda) and
 [samcarter](https://github.com/samcarter).
 
-The full video is available from [![](./intermissions/icon_large.png)](https://vimeo.com/)
+The full video is available from [![](./intermissions/icon_large.png)](https://vimeo.com/1255507958)
 
 ## Calendar
 
