@@ -139,6 +139,12 @@ ctx.startMPinitializations()
     _mp("numeric ht ; ht := %0.5f ;", X.height)
 ctx.stopMPinitializations()
 
+--- Checks if a number is finite.
+--- @param x number The number to check.
+--- @return boolean is_finite
+local function is_finite(x)
+    return math.abs(x) < math.huge
+end
 
 -------------------------
 --- Animation Helpers ---
@@ -209,6 +215,9 @@ function X.animate(duration, animation)
         local total_frames = duration * X.frame_rate
         for frame = 0, total_frames - 1 do
             local time_ratio = frame / (total_frames - 1)
+            if not is_finite(time_ratio) then
+                time_ratio = 0
+            end
             yield(animation(time_ratio))
         end
     end)

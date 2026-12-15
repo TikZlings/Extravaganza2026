@@ -18,7 +18,8 @@ Compiling
 Provided that you have the necessary tools installed (`context` from
 TeX Live 2026, `ffmpeg`, `bc`, and `wget`), you should just need to `cd`
 to the directory for the relevant segment and run `make mode=final`. For
-faster compilation, instead run `make mode=draft`.
+faster compilation, instead run `make mode=draft`, which will also draw
+a grid and display the current beat number.
 
 Alternatively, if you want to create the video using your own scripts,
 you can compile only the PDFs by running:
